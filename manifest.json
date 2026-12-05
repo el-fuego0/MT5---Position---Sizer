@@ -1,0 +1,10 @@
+{
+  "name": "MT5 Position Sizer",
+  "short_name": "MT5 Sizer",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080e19",
+  "theme_color": "#0b1220",
+  "description": "Offline lot size calculator for MT5 metals and indices",
+  "icons": []
+}
