@@ -88,4 +88,4 @@ function renderSpecs(){let entries=Object.entries(store.specs);$('specList').inn
 function renderHistory(){$('historyList').innerHTML=store.history.length?store.history.map(r=>`<div class="history-item"><div class="row"><b>${r.symbol} · ${(r.direction||'').toUpperCase()}</b><b style="color:var(--green)">${r.lot} lots</b></div><div class="muted">${new Date(r.date).toLocaleString()} · Entry ${r.entry} · SL ${r.sl}</div><div class="muted">Risk ${r.actual.toFixed(2)} ${r.currency} (${r.riskPct}%) · Balance ${r.balance}</div></div>`).join(''):'<div class="empty">Your calculations will appear here.</div>'}
 $('clearHistory').onclick=()=>{if(confirm('Delete all calculation history?')){store.history=[];save();renderHistory()}};loadSpec();updateRiskLabel();refreshFavorites();
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script></body></html>
+</script><script src="select-ui.js"></script></body></html>
