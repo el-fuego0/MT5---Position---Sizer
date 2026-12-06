@@ -1,4 +1,4 @@
-# El_fuego MT5 Position Sizer
+# El_fuego's MT5 Position Sizer
 
 Mobile-first installable PWA for MT5 position sizing. No build step is required.
 
