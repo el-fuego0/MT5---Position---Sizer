@@ -78,10 +78,6 @@ body{
   cursor:pointer;transition:border-color .15s,color .15s;
 }
 .icon-btn:hover{color:var(--txt);border-color:var(--line-strong)}
-.feed-dot{
-  position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;
-  background:var(--green);border:1px solid var(--surface);
-}
 
 /* Hero Telemetry Card */
 .hero-card{
@@ -260,7 +256,7 @@ input.ctrl:focus{border-color:var(--green)}
 .fav-star-inline:hover{color:var(--txt);border-color:var(--line-strong)}
 .fav-star-inline.saved{color:var(--amber);border-color:#f7b95555;background:#261d0e}
 
-/* Clean Live Price Strip (No Feed Branding) */
+/* On-Demand Reference Price Strip */
 .market-strip{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
   background:#0a111c;border:1px solid var(--line);
@@ -293,41 +289,6 @@ input.ctrl:focus{border-color:var(--green)}
 .mkt-refresh.spin{animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-.saved-custom-bar{
-  display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px;
-}
-.saved-pair-chip{
-  border:1px solid var(--line);background:var(--surface-2);color:var(--muted);
-  border-radius:999px;padding:3px 6px 3px 10px;font-size:11px;font-weight:750;
-  cursor:pointer;display:inline-flex;align-items:center;gap:6px;
-}
-.saved-pair-chip:hover{color:var(--txt);border-color:var(--line-strong)}
-.saved-pair-chip.active{border-color:#22d38a77;background:#102922;color:var(--green)}
-.chip-del{
-  display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;
-  background:#ffffff10;color:var(--muted);font-size:11px;line-height:1;
-}
-.chip-del:hover{background:var(--red);color:#fff}
-
-.entry-type-row{
-  display:grid;grid-template-columns:1fr 1fr;gap:6px;
-  background:var(--surface-2);border:1px solid var(--line);
-  border-radius:10px;padding:3px;margin-bottom:8px;
-}
-.entry-mode-btn{
-  border:1px solid transparent;background:transparent;color:var(--muted);
-  border-radius:7px;padding:6px 8px;font-size:11.5px;font-weight:750;
-  cursor:pointer;transition:all .14s;display:flex;align-items:center;justify-content:center;gap:5px;
-}
-.entry-mode-btn:hover{color:var(--txt)}
-.entry-mode-btn.active{
-  background:var(--surface-3);border-color:var(--line-strong);color:var(--txt);
-  box-shadow:0 1px 3px #0004;
-}
-.entry-mode-btn.active.mkt{
-  background:var(--green-dim);border-color:#22d38a66;color:var(--green);
-}
-
 .trade-pills{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pill-box{
   display:flex;align-items:center;justify-content:space-between;gap:6px;
@@ -351,7 +312,7 @@ input.ctrl:focus{border-color:var(--green)}
 .pill-box.long .dir-toggle{color:var(--green)}
 .pill-box.short .dir-toggle{color:var(--red)}
 
-/* Simplified SL Distance Bar + Neat UI Text */
+/* SL Distance Bar */
 .sl-gauge-wrap{
   display:flex;flex-direction:column;justify-content:center;gap:6px;
   background:var(--surface-2);border:1px solid var(--line);
@@ -437,7 +398,7 @@ input.ctrl:focus{border-color:var(--green)}
   border-radius:7px;padding:3px 8px;font-size:11px;font-weight:700;cursor:pointer;flex:none;
 }
 
-/* Strictly Centered Modals Across All Screens */
+/* Strictly Centered Modal */
 .modal-backdrop{
   position:fixed;inset:0;background:#03070ed9;z-index:60;
   display:none;align-items:center;justify-content:center;padding:16px;
@@ -482,23 +443,6 @@ input.ctrl:focus{border-color:var(--green)}
 .online-match-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .online-match-actions{display:flex;gap:6px}
 
-.provider-card{
-  background:var(--surface-2);border:1px solid var(--line);
-  border-radius:12px;padding:12px;margin-bottom:10px;
-}
-.provider-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.feed-badge{
-  display:inline-flex;align-items:center;gap:5px;
-  font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
-  padding:3px 7px;border-radius:6px;
-}
-.feed-badge.oanda{background:#0f2638;color:#60a5fa;border:1px solid #3b82f644}
-.feed-badge.forexcom{background:#231b38;color:#c084fc;border:1px solid #a855f744}
-.switch-row{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:8px 0;font-size:12.5px;color:var(--txt);
-}
-
 @media(max-width:400px){
   .hero-lots{font-size:31px}
   .telemetry-grid{grid-template-columns:1fr 1fr}
@@ -521,14 +465,10 @@ input.ctrl:focus{border-color:var(--green)}
       <img src="icon-192.png" alt="EF" class="brand-icon">
       <div class="brand-meta">
         <span class="brand-sub">EL_FUEGO'S</span>
-        <div class="brand-title">MT5 POSITION SIZER <span class="ver">v17</span> <span class="badge-pro">PRO</span></div>
+        <div class="brand-title">MT5 POSITION SIZER <span class="ver">v18</span> <span class="badge-pro">PRO</span></div>
       </div>
     </div>
     <div class="top-actions">
-      <button class="icon-btn" id="openFeedsBtn" type="button" title="Background Market Feed Settings" aria-label="Market Feed Settings">
-        <span class="feed-dot" id="feedStatusDot"></span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-      </button>
       <button class="icon-btn" id="quickSpecsBtn" type="button" title="Toggle Broker Specs" aria-label="Toggle Broker Specs">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
@@ -645,17 +585,17 @@ input.ctrl:focus{border-color:var(--green)}
         <button class="nav-arrow" id="nextInst" type="button" aria-label="Next instrument">›</button>
       </div>
 
-      <!-- Clean Live Price Strip (No Feed Source Clutter) -->
-      <div class="market-strip" id="marketStrip" title="Current live price — tap Use Price to fill Entry">
+      <!-- On-Demand Current Price Reference Strip -->
+      <div class="market-strip" id="marketStrip" title="Tap refresh (↻) to check current price, or Use Price to fill Limit Entry">
         <div class="quotes-wrap">
-          <button type="button" class="quote-chip num" id="priceChip" title="Tap to fill current price into Entry">
-            <small>LIVE PRICE</small>
+          <button type="button" class="quote-chip num" id="priceChip" title="Tap to fill current price into Limit Entry">
+            <small>CURRENT PRICE</small>
             <span id="livePrice">—</span>
           </button>
         </div>
         <div class="market-actions">
-          <button type="button" class="mkt-btn" id="atMarketBtn" title="Fill current price into Entry">Use Price</button>
-          <button type="button" class="mkt-refresh" id="refreshQuoteBtn" title="Refresh live price" aria-label="Refresh live price">↻</button>
+          <button type="button" class="mkt-btn" id="atMarketBtn" title="Fill current price into Limit Entry">Use Price</button>
+          <button type="button" class="mkt-refresh" id="refreshQuoteBtn" title="Reload current price" aria-label="Reload current price">↻</button>
         </div>
       </div>
 
@@ -690,21 +630,6 @@ input.ctrl:focus{border-color:var(--green)}
         </optgroup>
       </select>
 
-      <div class="entry-type-row" role="group" aria-label="Entry order type">
-        <button type="button" class="entry-mode-btn active" id="entryModeLimitBtn" data-entry-mode="limit">
-          <span>Limit Entry</span>
-          <span style="font-size:10px;opacity:.8">(Default)</span>
-        </button>
-        <button type="button" class="entry-mode-btn mkt" id="entryModeMarketBtn" data-entry-mode="market">
-          <span>Market Entry</span>
-          <span style="font-size:10px;opacity:.85">@ Live</span>
-        </button>
-      </div>
-      <select id="entryType" class="hidden" aria-hidden="true">
-        <option value="limit" selected>Limit</option>
-        <option value="market">Market</option>
-      </select>
-
       <div class="trade-pills">
         <div class="pill-box long" id="dirPill">
           <span class="pill-tag">Direction:</span>
@@ -717,7 +642,7 @@ input.ctrl:focus{border-color:var(--green)}
 
         <div class="pill-box">
           <span class="pill-tag" id="entryLabelTag">Limit Entry:</span>
-          <input id="entry" class="num" type="number" step="any" placeholder="Entry price">
+          <input id="entry" class="num" type="number" step="any" placeholder="Limit entry price">
         </div>
 
         <div class="pill-box sl-box">
@@ -809,95 +734,20 @@ input.ctrl:focus{border-color:var(--green)}
   </section>
 </main>
 
-<!-- Centered Unified Search & Instrument Picker -->
+<!-- Centered Search & Instrument Picker -->
 <div class="modal-backdrop" id="pickerBackdrop">
   <div class="modal-sheet">
     <div class="modal-head">
       <div>
         <strong style="font-size:14.5px">Search &amp; Choose Instrument</strong>
-        <div style="font-size:11px;color:var(--muted)">Searches saved pairs &amp; online market libraries automatically</div>
+        <div style="font-size:11px;color:var(--muted)">Select a saved instrument or enter any custom pair / symbol</div>
       </div>
       <button class="btn-ghost" id="closePicker" type="button" style="padding:6px 10px">Close</button>
     </div>
     <div class="picker-search">
-      <input id="instrumentSearch" class="ctrl" type="search" placeholder="Type any pair or token (e.g. XAUUSD, BTCUSD, EURCAD, SOLUSD)…">
+      <input id="instrumentSearch" class="ctrl" type="search" placeholder="Type any pair or symbol (e.g. XAUUSD, BTCUSD, EURCAD, SOLUSD)…">
     </div>
     <div class="modal-scroll" id="instrumentChoices"></div>
-  </div>
-</div>
-
-<!-- Centered Feed Settings Modal -->
-<div class="modal-backdrop" id="feedsBackdrop">
-  <div class="modal-sheet">
-    <div class="modal-head">
-      <div>
-        <strong style="font-size:14.5px">Background Feed Settings</strong>
-        <div style="font-size:11px;color:var(--muted)">Optional API credentials for extended institutional symbols</div>
-      </div>
-      <button class="btn-ghost" id="closeFeedsBtn" type="button" style="padding:6px 10px">Done</button>
-    </div>
-
-    <div class="modal-scroll">
-      <div class="provider-card">
-        <div class="provider-card-head">
-          <span class="feed-badge oanda">FOREX FEED</span>
-          <span style="font-size:11px;color:var(--muted)" id="oandaStateLabel">Active</span>
-        </div>
-        <div class="grid-2">
-          <div class="field">
-            <label for="oandaEnv">Environment</label>
-            <select id="oandaEnv" data-select-title="Feed Environment">
-              <option value="practice">Practice</option>
-              <option value="live">Live</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="oandaAccount">Account ID</label>
-            <input id="oandaAccount" class="ctrl" type="text" placeholder="Optional">
-          </div>
-          <div class="field full">
-            <label for="oandaToken">Access Token</label>
-            <input id="oandaToken" class="ctrl" type="password" placeholder="Optional personal access token">
-          </div>
-        </div>
-      </div>
-
-      <div class="provider-card">
-        <div class="provider-card-head">
-          <span class="feed-badge forexcom">METALS, INDICES &amp; CRYPTO</span>
-          <span style="font-size:11px;color:var(--muted)" id="forexcomStateLabel">Active</span>
-        </div>
-        <div class="grid-2">
-          <div class="field">
-            <label for="fcomUser">Username</label>
-            <input id="fcomUser" class="ctrl" type="text" placeholder="Optional">
-          </div>
-          <div class="field">
-            <label for="fcomPass">Password / Key</label>
-            <input id="fcomPass" class="ctrl" type="password" placeholder="Optional">
-          </div>
-        </div>
-      </div>
-
-      <div class="provider-card" style="margin-bottom:12px">
-        <div class="switch-row">
-          <div>
-            <strong style="font-size:13px">Auto-fill Entry in Market mode</strong>
-            <div style="font-size:11px;color:var(--muted)">Limit mode stays prioritised unless Market Entry is selected</div>
-          </div>
-          <input type="checkbox" id="autoMarketEntry" style="width:18px;height:18px;accent-color:var(--green);cursor:pointer">
-        </div>
-        <div class="switch-row" style="border-top:1px solid var(--line);margin-top:6px;padding-top:10px">
-          <div>
-            <strong style="font-size:13px">Automatic live price updates (every 2s)</strong>
-            <div style="font-size:11px;color:var(--muted)">Updates silently in the background when online</div>
-          </div>
-          <input type="checkbox" id="livePollEnabled" checked style="width:18px;height:18px;accent-color:var(--green);cursor:pointer">
-        </div>
-      </div>
-    </div>
-
-    <button class="primary-cta" id="saveFeedsBtn" type="button" style="flex:none;margin-top:6px">SAVE SETTINGS</button>
   </div>
 </div>
 
@@ -916,25 +766,18 @@ input.ctrl:focus{border-color:var(--green)}
 const $ = id => document.getElementById(id);
 const fields = ['tickSize','tickValue','tickCurrency','contractSize','step','minVol','maxVol'];
 const key = 'mt5ps_v1';
-const FEED_KEY = 'mt5ps_feeds_v1';
 const QUOTE_CACHE_KEY = 'mt5ps_quotes_cache_v1';
 
 let store = JSON.parse(localStorage.getItem(key) || '{"specs":{},"history":[],"customPairs":[],"favorites":[]}');
 store.customPairs = store.customPairs || [];
 store.favorites = store.favorites || [];
-let feedCfg = JSON.parse(localStorage.getItem(FEED_KEY) || '{"oandaEnv":"practice","oandaAccount":"","oandaToken":"","fcomUser":"","fcomPass":"","fcomSession":"","autoMarket":false,"poll":true}');
 let quoteCache = JSON.parse(localStorage.getItem(QUOTE_CACHE_KEY) || '{}');
 let latestQuote = null;
-let userEditedEntry = false;
-let pollTimer = null;
-let entryMode = 'limit';
 let lastWarnKey = '';
 let warnHideTimer = null;
-let searchLookupTimer = null;
 
 function save() { localStorage.setItem(key, JSON.stringify(store)); }
-function saveFeeds() { localStorage.setItem(FEED_KEY, JSON.stringify(feedCfg)); }
-function saveQuotes() { localStorage.setItem(QUOTE_CACHE_KEY, JSON.stringify(quoteCache)); }
+function saveQuotes() { try { localStorage.setItem(QUOTE_CACHE_KEY, JSON.stringify(quoteCache)); } catch (_) {} }
 
 function showMildLotWarning(msg, dedupKey = '') {
   if (dedupKey && dedupKey === lastWarnKey) return;
@@ -947,86 +790,69 @@ function showMildLotWarning(msg, dedupKey = '') {
 }
 $('dismissLotWarning').onclick = () => $('mildLotWarning').classList.remove('show');
 
-function setEntryMode(mode, snapIfMarket = false) {
-  entryMode = mode === 'market' ? 'market' : 'limit';
-  $('entryType').value = entryMode;
-  $('entryModeLimitBtn').classList.toggle('active', entryMode === 'limit');
-  $('entryModeMarketBtn').classList.toggle('active', entryMode === 'market');
-  if (entryMode === 'limit') {
-    $('entryLabelTag').textContent = 'Limit Entry:';
-    $('entry').placeholder = 'Entry price';
-  } else {
-    $('entryLabelTag').textContent = 'Market Entry:';
-    $('entry').placeholder = 'Live market price';
-    if (snapIfMarket) applyMarketPriceToEntry();
-  }
-}
-$('entryModeLimitBtn').onclick = () => setEntryMode('limit', false);
-$('entryModeMarketBtn').onclick = () => setEntryMode('market', true);
-
-/* Expanded Online Catalog (Backend OANDA & FOREX.com Library) */
+/* Instrument Catalog */
 const CATALOG = {
-  EURUSD: { provider: 'OANDA', name: 'Euro / US Dollar', kind: 'fx' },
-  GBPUSD: { provider: 'OANDA', name: 'Pound / US Dollar', kind: 'fx' },
-  USDJPY: { provider: 'OANDA', name: 'US Dollar / Japanese Yen', kind: 'fx' },
-  USDCHF: { provider: 'OANDA', name: 'US Dollar / Swiss Franc', kind: 'fx' },
-  USDCAD: { provider: 'OANDA', name: 'US Dollar / Canadian Dollar', kind: 'fx' },
-  AUDUSD: { provider: 'OANDA', name: 'Australian Dollar / US Dollar', kind: 'fx' },
-  NZDUSD: { provider: 'OANDA', name: 'New Zealand Dollar / US Dollar', kind: 'fx' },
-  EURJPY: { provider: 'OANDA', name: 'Euro / Japanese Yen', kind: 'fx' },
-  GBPJPY: { provider: 'OANDA', name: 'Pound / Japanese Yen', kind: 'fx' },
-  EURGBP: { provider: 'OANDA', name: 'Euro / Pound', kind: 'fx' },
-  EURCHF: { provider: 'OANDA', name: 'Euro / Swiss Franc', kind: 'fx' },
-  AUDJPY: { provider: 'OANDA', name: 'Australian Dollar / Japanese Yen', kind: 'fx' },
-  CADJPY: { provider: 'OANDA', name: 'Canadian Dollar / Japanese Yen', kind: 'fx' },
-  NZDJPY: { provider: 'OANDA', name: 'New Zealand Dollar / Japanese Yen', kind: 'fx' },
-  GBPCHF: { provider: 'OANDA', name: 'Pound / Swiss Franc', kind: 'fx' },
-  EURCAD: { provider: 'OANDA', name: 'Euro / Canadian Dollar', kind: 'fx' },
-  EURAUD: { provider: 'OANDA', name: 'Euro / Australian Dollar', kind: 'fx' },
-  EURNZD: { provider: 'OANDA', name: 'Euro / New Zealand Dollar', kind: 'fx' },
-  GBPAUD: { provider: 'OANDA', name: 'Pound / Australian Dollar', kind: 'fx' },
-  GBPCAD: { provider: 'OANDA', name: 'Pound / Canadian Dollar', kind: 'fx' },
-  GBPNZD: { provider: 'OANDA', name: 'Pound / New Zealand Dollar', kind: 'fx' },
-  AUDCAD: { provider: 'OANDA', name: 'Australian Dollar / Canadian Dollar', kind: 'fx' },
-  AUDCHF: { provider: 'OANDA', name: 'Australian Dollar / Swiss Franc', kind: 'fx' },
-  AUDNZD: { provider: 'OANDA', name: 'Australian Dollar / New Zealand Dollar', kind: 'fx' },
-  CADCHF: { provider: 'OANDA', name: 'Canadian Dollar / Swiss Franc', kind: 'fx' },
-  NZDCAD: { provider: 'OANDA', name: 'New Zealand Dollar / Canadian Dollar', kind: 'fx' },
-  NZDCHF: { provider: 'OANDA', name: 'New Zealand Dollar / Swiss Franc', kind: 'fx' },
-  CHFJPY: { provider: 'OANDA', name: 'Swiss Franc / Japanese Yen', kind: 'fx' },
-  SGDJPY: { provider: 'OANDA', name: 'Singapore Dollar / Japanese Yen', kind: 'fx' },
-  USDHKD: { provider: 'OANDA', name: 'US Dollar / Hong Kong Dollar', kind: 'fx' },
-  USDSGD: { provider: 'OANDA', name: 'US Dollar / Singapore Dollar', kind: 'fx' },
-  USDZAR: { provider: 'OANDA', name: 'US Dollar / South African Rand', kind: 'fx' },
-  USDMXN: { provider: 'OANDA', name: 'US Dollar / Mexican Peso', kind: 'fx' },
-  USDTRY: { provider: 'OANDA', name: 'US Dollar / Turkish Lira', kind: 'fx' },
-  EURTRY: { provider: 'OANDA', name: 'Euro / Turkish Lira', kind: 'fx' },
-  USDSEK: { provider: 'OANDA', name: 'US Dollar / Swedish Krona', kind: 'fx' },
-  USDNOK: { provider: 'OANDA', name: 'US Dollar / Norwegian Krone', kind: 'fx' },
+  EURUSD: { name: 'Euro / US Dollar', kind: 'fx' },
+  GBPUSD: { name: 'Pound / US Dollar', kind: 'fx' },
+  USDJPY: { name: 'US Dollar / Japanese Yen', kind: 'fx' },
+  USDCHF: { name: 'US Dollar / Swiss Franc', kind: 'fx' },
+  USDCAD: { name: 'US Dollar / Canadian Dollar', kind: 'fx' },
+  AUDUSD: { name: 'Australian Dollar / US Dollar', kind: 'fx' },
+  NZDUSD: { name: 'New Zealand Dollar / US Dollar', kind: 'fx' },
+  EURJPY: { name: 'Euro / Japanese Yen', kind: 'fx' },
+  GBPJPY: { name: 'Pound / Japanese Yen', kind: 'fx' },
+  EURGBP: { name: 'Euro / Pound', kind: 'fx' },
+  EURCHF: { name: 'Euro / Swiss Franc', kind: 'fx' },
+  AUDJPY: { name: 'Australian Dollar / Japanese Yen', kind: 'fx' },
+  CADJPY: { name: 'Canadian Dollar / Japanese Yen', kind: 'fx' },
+  NZDJPY: { name: 'New Zealand Dollar / Japanese Yen', kind: 'fx' },
+  GBPCHF: { name: 'Pound / Swiss Franc', kind: 'fx' },
+  EURCAD: { name: 'Euro / Canadian Dollar', kind: 'fx' },
+  EURAUD: { name: 'Euro / Australian Dollar', kind: 'fx' },
+  EURNZD: { name: 'Euro / New Zealand Dollar', kind: 'fx' },
+  GBPAUD: { name: 'Pound / Australian Dollar', kind: 'fx' },
+  GBPCAD: { name: 'Pound / Canadian Dollar', kind: 'fx' },
+  GBPNZD: { name: 'Pound / New Zealand Dollar', kind: 'fx' },
+  AUDCAD: { name: 'Australian Dollar / Canadian Dollar', kind: 'fx' },
+  AUDCHF: { name: 'Australian Dollar / Swiss Franc', kind: 'fx' },
+  AUDNZD: { name: 'Australian Dollar / New Zealand Dollar', kind: 'fx' },
+  CADCHF: { name: 'Canadian Dollar / Swiss Franc', kind: 'fx' },
+  NZDCAD: { name: 'New Zealand Dollar / Canadian Dollar', kind: 'fx' },
+  NZDCHF: { name: 'New Zealand Dollar / Swiss Franc', kind: 'fx' },
+  CHFJPY: { name: 'Swiss Franc / Japanese Yen', kind: 'fx' },
+  SGDJPY: { name: 'Singapore Dollar / Japanese Yen', kind: 'fx' },
+  USDHKD: { name: 'US Dollar / Hong Kong Dollar', kind: 'fx' },
+  USDSGD: { name: 'US Dollar / Singapore Dollar', kind: 'fx' },
+  USDZAR: { name: 'US Dollar / South African Rand', kind: 'fx' },
+  USDMXN: { name: 'US Dollar / Mexican Peso', kind: 'fx' },
+  USDTRY: { name: 'US Dollar / Turkish Lira', kind: 'fx' },
+  EURTRY: { name: 'Euro / Turkish Lira', kind: 'fx' },
+  USDSEK: { name: 'US Dollar / Swedish Krona', kind: 'fx' },
+  USDNOK: { name: 'US Dollar / Norwegian Krone', kind: 'fx' },
 
-  XAUUSD: { provider: 'FOREX.com', name: 'Gold Spot vs USD', kind: 'metal' },
-  XAGUSD: { provider: 'FOREX.com', name: 'Silver Spot vs USD', kind: 'metal' },
-  XPTUSD: { provider: 'FOREX.com', name: 'Platinum Spot vs USD', kind: 'metal' },
-  XPDUSD: { provider: 'FOREX.com', name: 'Palladium Spot vs USD', kind: 'metal' },
-  US30: { provider: 'FOREX.com', name: 'Wall Street / Dow 30', kind: 'index' },
-  NAS100: { provider: 'FOREX.com', name: 'US Tech 100 / Nasdaq', kind: 'index' },
-  US500: { provider: 'FOREX.com', name: 'US 500 / S&P 500', kind: 'index' },
-  UK100: { provider: 'FOREX.com', name: 'FTSE 100', kind: 'index' },
-  GER40: { provider: 'FOREX.com', name: 'Germany 40 / DAX', kind: 'index' },
-  JPN225: { provider: 'FOREX.com', name: 'Japan 225 / Nikkei', kind: 'index' },
-  BTCUSD: { provider: 'FOREX.com', name: 'Bitcoin vs USD', kind: 'crypto', binance: 'BTCUSDT', cg: 'bitcoin' },
-  ETHUSD: { provider: 'FOREX.com', name: 'Ethereum vs USD', kind: 'crypto', binance: 'ETHUSDT', cg: 'ethereum' },
-  SOLUSD: { provider: 'FOREX.com', name: 'Solana vs USD', kind: 'crypto', binance: 'SOLUSDT', cg: 'solana' },
-  XRPUSD: { provider: 'FOREX.com', name: 'Ripple vs USD', kind: 'crypto', binance: 'XRPUSDT', cg: 'ripple' },
-  LTCUSD: { provider: 'FOREX.com', name: 'Litecoin vs USD', kind: 'crypto', binance: 'LTCUSDT', cg: 'litecoin' },
-  ADAUSD: { provider: 'FOREX.com', name: 'Cardano vs USD', kind: 'crypto', binance: 'ADAUSDT', cg: 'cardano' },
-  DOGEUSD: { provider: 'FOREX.com', name: 'Dogecoin vs USD', kind: 'crypto', binance: 'DOGEUSDT', cg: 'dogecoin' },
-  AVAXUSD: { provider: 'FOREX.com', name: 'Avalanche vs USD', kind: 'crypto', binance: 'AVAXUSDT', cg: 'avalanche-2' },
-  LINKUSD: { provider: 'FOREX.com', name: 'Chainlink vs USD', kind: 'crypto', binance: 'LINKUSDT', cg: 'chainlink' },
-  DOTUSD: { provider: 'FOREX.com', name: 'Polkadot vs USD', kind: 'crypto', binance: 'DOTUSDT', cg: 'polkadot' },
-  BNBUSD: { provider: 'FOREX.com', name: 'BNB vs USD', kind: 'crypto', binance: 'BNBUSDT', cg: 'binancecoin' },
-  TONUSD: { provider: 'FOREX.com', name: 'Toncoin vs USD', kind: 'crypto', binance: 'TONUSDT', cg: 'the-open-network' },
-  SUIUSD: { provider: 'FOREX.com', name: 'Sui vs USD', kind: 'crypto', binance: 'SUIUSDT', cg: 'sui' }
+  XAUUSD: { name: 'Gold Spot vs USD', kind: 'metal' },
+  XAGUSD: { name: 'Silver Spot vs USD', kind: 'metal' },
+  XPTUSD: { name: 'Platinum Spot vs USD', kind: 'metal' },
+  XPDUSD: { name: 'Palladium Spot vs USD', kind: 'metal' },
+  US30: { name: 'Wall Street / Dow 30', kind: 'index' },
+  NAS100: { name: 'US Tech 100 / Nasdaq', kind: 'index' },
+  US500: { name: 'US 500 / S&P 500', kind: 'index' },
+  UK100: { name: 'FTSE 100', kind: 'index' },
+  GER40: { name: 'Germany 40 / DAX', kind: 'index' },
+  JPN225: { name: 'Japan 225 / Nikkei', kind: 'index' },
+  BTCUSD: { name: 'Bitcoin vs USD', kind: 'crypto', binance: 'BTCUSDT', cg: 'bitcoin' },
+  ETHUSD: { name: 'Ethereum vs USD', kind: 'crypto', binance: 'ETHUSDT', cg: 'ethereum' },
+  SOLUSD: { name: 'Solana vs USD', kind: 'crypto', binance: 'SOLUSDT', cg: 'solana' },
+  XRPUSD: { name: 'Ripple vs USD', kind: 'crypto', binance: 'XRPUSDT', cg: 'ripple' },
+  LTCUSD: { name: 'Litecoin vs USD', kind: 'crypto', binance: 'LTCUSDT', cg: 'litecoin' },
+  ADAUSD: { name: 'Cardano vs USD', kind: 'crypto', binance: 'ADAUSDT', cg: 'cardano' },
+  DOGEUSD: { name: 'Dogecoin vs USD', kind: 'crypto', binance: 'DOGEUSDT', cg: 'dogecoin' },
+  AVAXUSD: { name: 'Avalanche vs USD', kind: 'crypto', binance: 'AVAXUSDT', cg: 'avalanche-2' },
+  LINKUSD: { name: 'Chainlink vs USD', kind: 'crypto', binance: 'LINKUSDT', cg: 'chainlink' },
+  DOTUSD: { name: 'Polkadot vs USD', kind: 'crypto', binance: 'DOTUSDT', cg: 'polkadot' },
+  BNBUSD: { name: 'BNB vs USD', kind: 'crypto', binance: 'BNBUSDT', cg: 'binancecoin' },
+  TONUSD: { name: 'Toncoin vs USD', kind: 'crypto', binance: 'TONUSDT', cg: 'the-open-network' },
+  SUIUSD: { name: 'Sui vs USD', kind: 'crypto', binance: 'SUIUSDT', cg: 'sui' }
 };
 
 const BUILTIN_SYMBOLS = [...$('symbol').options].filter(o => o.value).map(o => o.value);
@@ -1047,7 +873,7 @@ function saveSymbolToLibrary(symbol, alsoFavorite = false) {
   const clean = String(symbol || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (clean.length < 3) return;
   if (!BUILTIN_SYMBOLS.includes(clean)) {
-    const existing = getCustomPairConfig(clean) || { symbol: clean, route: 'auto', manualPrice: 0 };
+    const existing = getCustomPairConfig(clean) || { symbol: clean };
     store.customPairs = [existing, ...(store.customPairs || []).filter(p => p.symbol !== clean)].slice(0, 40);
   }
   if (alsoFavorite && !(store.favorites || []).includes(clean)) {
@@ -1090,23 +916,8 @@ async function getFxRate(from, to) {
   }
 }
 
-const FCOM_MARKET_IDS = {
-  XAUUSD: 401484347,
-  XAGUSD: 401484348,
-  US30: 401484392,
-  NAS100: 401484388,
-  US500: 401484390,
-  JPN225: 401484380,
-  GER40: 401484376
-};
-
 function isForexSymbol(symbol) {
-  const cfg = getCustomPairConfig(symbol);
-  if (cfg) {
-    if (cfg.route === 'oanda') return true;
-    if (cfg.route === 'forexcom' || cfg.route === 'manual') return false;
-  }
-  if (CATALOG[symbol]) return CATALOG[symbol].provider === 'OANDA';
+  if (CATALOG[symbol]) return CATALOG[symbol].kind === 'fx';
   if (/^(BTC|ETH|SOL|XRP|LTC|ADA|DOGE|AVAX|LINK|DOT|BNB|TON|SUI)/.test(symbol)) return false;
   if (['XAUUSD','XAGUSD','XPTUSD','XPDUSD','US30','NAS100','US500','UK100','JPN225','GER40'].includes(symbol)) return false;
   return /^[A-Z]{6}$/.test(symbol) && !symbol.startsWith('XAU') && !symbol.startsWith('XAG') && !symbol.startsWith('XPT') && !symbol.startsWith('XPD');
@@ -1134,37 +945,7 @@ function extractSinglePrice(q) {
   return Number(q.bid) || Number(q.ask) || 0;
 }
 
-let quoteRequestSeq = 0;
-let quoteInFlight = false;
-let lastQuotePersistAt = 0;
-let quotePersistTimer = null;
-let pendingStripFrame = null;
-let pendingStripState = null;
-let cryptoWs = null;
-let cryptoWsSymbol = '';
-let quoteBackoffUntil = 0;
-
-function persistQuotesThrottled(force = false) {
-  const now = Date.now();
-  if (force || now - lastQuotePersistAt >= 1500) {
-    lastQuotePersistAt = now;
-    if (quotePersistTimer) {
-      clearTimeout(quotePersistTimer);
-      quotePersistTimer = null;
-    }
-    try { saveQuotes(); } catch (_) {}
-    return;
-  }
-  if (!quotePersistTimer) {
-    quotePersistTimer = setTimeout(() => {
-      quotePersistTimer = null;
-      lastQuotePersistAt = Date.now();
-      try { saveQuotes(); } catch (_) {}
-    }, 1500 - (now - lastQuotePersistAt));
-  }
-}
-
-function fetchWithTimeout(url, opts = {}, timeoutMs = 1150) {
+function fetchWithTimeout(url, opts = {}, timeoutMs = 2500) {
   const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
   return fetch(url, { ...opts, signal: ctrl ? ctrl.signal : undefined, cache: 'no-store' })
@@ -1204,235 +985,97 @@ function getBinanceSymbol(symbol) {
   return symbol + 'USDT';
 }
 
-function disconnectCryptoStream() {
-  if (cryptoWs) {
-    try {
-      cryptoWs.onopen = null;
-      cryptoWs.onmessage = null;
-      cryptoWs.onerror = null;
-      cryptoWs.onclose = null;
-      cryptoWs.close();
-    } catch (_) {}
-    cryptoWs = null;
-  }
-  cryptoWsSymbol = '';
-}
-
-function connectCryptoStream(symbol) {
-  const isCrypto = !!CATALOG[symbol]?.binance || /^(BTC|ETH|SOL|XRP|LTC|ADA|DOGE|AVAX|LINK|DOT|BNB|TON|SUI)/.test(symbol);
-  if (!isCrypto || !navigator.onLine || typeof WebSocket === 'undefined') {
-    disconnectCryptoStream();
-    return;
-  }
-  const bSym = getBinanceSymbol(symbol).toLowerCase();
-  if (cryptoWs && cryptoWsSymbol === bSym && (cryptoWs.readyState === WebSocket.OPEN || cryptoWs.readyState === WebSocket.CONNECTING)) {
-    return;
-  }
-  disconnectCryptoStream();
-  cryptoWsSymbol = bSym;
-  try {
-    const ws = new WebSocket(`wss://stream.binance.com:9443/ws/${bSym}@trade`);
-    cryptoWs = ws;
-    ws.onmessage = ev => {
-      if (sym() !== symbol) return;
-      try {
-        const msg = JSON.parse(ev.data);
-        const px = Number(msg.p);
-        if (px > 0) {
-          const q = { price: Number(px.toFixed(decimalsForSymbol(symbol))), live: true, ts: Date.now() };
-          latestQuote = q;
-          quoteCache[symbol] = q;
-          persistQuotesThrottled(false);
-          applyIncomingLiveQuote(symbol, q, 'Live');
-        }
-      } catch (_) {}
-    };
-    ws.onerror = () => {};
-  } catch (_) {}
-}
-
-async function fetchOandaQuote(symbol) {
-  const oandaInst = symbol.slice(0, 3) + '_' + symbol.slice(3, 6);
-  const sources = [];
-
-  if (feedCfg.oandaToken && feedCfg.oandaAccount) {
-    const host = feedCfg.oandaEnv === 'live' ? 'https://api-fxtrade.oanda.com' : 'https://api-fxpractice.oanda.com';
-    const url = `${host}/v3/accounts/${encodeURIComponent(feedCfg.oandaAccount)}/pricing?instruments=${encodeURIComponent(oandaInst)}`;
-    sources.push((async () => {
-      const res = await fetchWithTimeout(url, { headers: { 'Authorization': `Bearer ${feedCfg.oandaToken}` } }, 1150);
-      if (!res.ok) throw Error(`OANDA HTTP ${res.status}`);
-      const data = await res.json();
-      const p = data.prices?.[0];
-      const bid = Number(p?.bids?.[0]?.price);
-      const ask = Number(p?.asks?.[0]?.price);
-      const mid = (bid > 0 && ask > 0) ? (bid + ask) / 2 : (bid || ask);
-      if (!(mid > 0)) throw Error('No OANDA price');
-      return { price: Number(mid.toFixed(decimalsForSymbol(symbol))), live: true, ts: Date.now() };
-    })());
-  }
-
+async function fetchFxSpotQuote(symbol) {
   const base = symbol.slice(0, 3);
   const quote = symbol.slice(3, 6);
-
-  sources.push((async () => {
-    const res = await fetchWithTimeout(`https://open.er-api.com/v6/latest/${encodeURIComponent(base)}`, {}, 1150);
-    if (!res.ok) throw Error('er-api unavailable');
-    const data = await res.json();
-    const mid = Number(data.rates?.[quote]);
-    if (!(mid > 0)) throw Error('Pair unavailable');
-    return { price: Number(mid.toFixed(decimalsForSymbol(symbol))), live: true, ts: Date.now() };
-  })());
-
-  sources.push((async () => {
-    const res = await fetchWithTimeout(`https://api.frankfurter.dev/v1/latest?base=${encodeURIComponent(base)}&symbols=${encodeURIComponent(quote)}`, {}, 1150);
-    if (!res.ok) throw Error('frankfurter unavailable');
-    const data = await res.json();
-    const mid = Number(data.rates?.[quote]);
-    if (!(mid > 0)) throw Error('Pair unavailable');
-    return { price: Number(mid.toFixed(decimalsForSymbol(symbol))), live: true, ts: Date.now() };
-  })());
-
-  return await anyPromiseSuccess(sources);
-}
-
-async function ensureForexComSession() {
-  if (feedCfg.fcomSession) return feedCfg.fcomSession;
-  if (!feedCfg.fcomUser || !feedCfg.fcomPass) throw Error('FOREX.com credentials required');
-  const res = await fetchWithTimeout('https://ciapi.cityindex.com/TradingAPI/session', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ UserName: feedCfg.fcomUser, Password: feedCfg.fcomPass, AppKey: 'EL_FUEGO_MT5_SIZER' })
-  }, 1200);
-  if (!res.ok) throw Error('FOREX.com auth failed');
-  const data = await res.json();
-  if (!data.Session) throw Error('No FOREX.com session returned');
-  feedCfg.fcomSession = data.Session;
-  saveFeeds();
-  return data.Session;
-}
-
-async function fetchCryptoSpotQuote(symbol) {
-  const cat = CATALOG[symbol];
-  const binanceSym = getBinanceSymbol(symbol);
   const sources = [
     (async () => {
-      const res = await fetchWithTimeout(`https://api.binance.com/api/v3/ticker/price?symbol=${encodeURIComponent(binanceSym)}`, {}, 1050);
-      if (!res.ok) throw Error('Binance ticker unavailable');
-      const d = await res.json();
-      const px = Number(d.price);
-      if (!(px > 0)) throw Error('Invalid Binance price');
-      return { price: Number(px.toFixed(decimalsForSymbol(symbol))), live: true, ts: Date.now() };
+      const res = await fetchWithTimeout(`https://open.er-api.com/v6/latest/${encodeURIComponent(base)}`, {}, 2500);
+      if (!res.ok) throw Error('er-api unavailable');
+      const data = await res.json();
+      const mid = Number(data.rates?.[quote]);
+      if (!(mid > 0)) throw Error('Pair unavailable');
+      return { price: Number(mid.toFixed(decimalsForSymbol(symbol))), ts: Date.now() };
     })(),
     (async () => {
-      const cgId = cat?.cg || symbol.replace(/USDT?$/, '').toLowerCase();
-      const res = await fetchWithTimeout(`https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(cgId)}&vs_currencies=usd`, {}, 1350);
-      if (!res.ok) throw Error('CoinGecko unavailable');
+      const res = await fetchWithTimeout(`https://api.frankfurter.dev/v1/latest?base=${encodeURIComponent(base)}&symbols=${encodeURIComponent(quote)}`, {}, 2500);
+      if (!res.ok) throw Error('frankfurter unavailable');
       const data = await res.json();
-      const px = Number(data?.[cgId]?.usd);
-      if (!(px > 0)) throw Error('Invalid CoinGecko price');
-      return { price: Number(px.toFixed(decimalsForSymbol(symbol))), live: true, ts: Date.now() };
+      const mid = Number(data.rates?.[quote]);
+      if (!(mid > 0)) throw Error('Pair unavailable');
+      return { price: Number(mid.toFixed(decimalsForSymbol(symbol))), ts: Date.now() };
     })()
   ];
   return await anyPromiseSuccess(sources);
 }
 
-async function fetchForexComQuote(symbol) {
-  const cfg = getCustomPairConfig(symbol);
-  if (cfg?.manualPrice > 0) {
-    return { price: Number(cfg.manualPrice), live: true, ts: Date.now() };
-  }
-  const marketId = FCOM_MARKET_IDS[symbol];
-  if (marketId && feedCfg.fcomUser && feedCfg.fcomPass) {
-    try {
-      let session = await ensureForexComSession();
-      let res = await fetchWithTimeout(`https://ciapi.cityindex.com/TradingAPI/market/${marketId}/tickhistory?PriceTicks=1`, {
-        headers: { 'Session': session, 'UserName': feedCfg.fcomUser }
-      }, 1150);
-      if (res.status === 401) {
-        feedCfg.fcomSession = '';
-        session = await ensureForexComSession();
-        res = await fetchWithTimeout(`https://ciapi.cityindex.com/TradingAPI/market/${marketId}/tickhistory?PriceTicks=1`, {
-          headers: { 'Session': session, 'UserName': feedCfg.fcomUser }
-        }, 1150);
-      }
-      if (res.ok) {
-        const data = await res.json();
-        const price = Number(data.PriceTicks?.[0]?.Price);
-        if (price > 0) {
-          return { price: Number(price.toFixed(decimalsForSymbol(symbol))), live: true, ts: Date.now() };
-        }
-      }
-    } catch (_) {}
-  }
+async function fetchCryptoOrMetalQuote(symbol) {
   if (symbol === 'XAUUSD' || symbol === 'XAGUSD') {
     const metalCode = symbol.slice(0, 3);
-    const res = await fetchWithTimeout(`https://api.gold-api.com/price/${metalCode}`, {}, 1150);
+    const res = await fetchWithTimeout(`https://api.gold-api.com/price/${metalCode}`, {}, 2500);
     if (res.ok) {
       const data = await res.json();
       const px = Number(data.price);
       if (px > 0) {
-        return { price: Number(px.toFixed(decimalsForSymbol(symbol))), live: true, ts: Date.now() };
+        return { price: Number(px.toFixed(decimalsForSymbol(symbol))), ts: Date.now() };
       }
     }
   }
-  return await fetchCryptoSpotQuote(symbol);
+  const cat = CATALOG[symbol];
+  const binanceSym = getBinanceSymbol(symbol);
+  const sources = [
+    (async () => {
+      const res = await fetchWithTimeout(`https://api.binance.com/api/v3/ticker/price?symbol=${encodeURIComponent(binanceSym)}`, {}, 2200);
+      if (!res.ok) throw Error('Binance unavailable');
+      const d = await res.json();
+      const px = Number(d.price);
+      if (!(px > 0)) throw Error('Invalid Binance price');
+      return { price: Number(px.toFixed(decimalsForSymbol(symbol))), ts: Date.now() };
+    })(),
+    (async () => {
+      const cgId = cat?.cg || symbol.replace(/USDT?$/, '').toLowerCase();
+      const res = await fetchWithTimeout(`https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(cgId)}&vs_currencies=usd`, {}, 2600);
+      if (!res.ok) throw Error('CoinGecko unavailable');
+      const data = await res.json();
+      const px = Number(data?.[cgId]?.usd);
+      if (!(px > 0)) throw Error('Invalid CoinGecko price');
+      return { price: Number(px.toFixed(decimalsForSymbol(symbol))), ts: Date.now() };
+    })()
+  ];
+  return await anyPromiseSuccess(sources);
 }
 
-async function fetchQuoteForAnySymbol(symbol) {
+async function fetchQuoteOnDemand(symbol) {
   if (isForexSymbol(symbol)) {
     try {
-      return await fetchOandaQuote(symbol);
+      return await fetchFxSpotQuote(symbol);
     } catch (_) {
-      return await fetchForexComQuote(symbol);
+      return await fetchCryptoOrMetalQuote(symbol);
     }
   } else {
     try {
-      return await fetchForexComQuote(symbol);
+      return await fetchCryptoOrMetalQuote(symbol);
     } catch (e) {
-      if (/^[A-Z]{6}$/.test(symbol)) return await fetchOandaQuote(symbol);
+      if (/^[A-Z]{6}$/.test(symbol)) return await fetchFxSpotQuote(symbol);
       throw e;
     }
   }
 }
 
-function renderMarketStrip(symbol, q, statusNote = '') {
-  pendingStripState = { symbol, q, statusNote };
-  if (pendingStripFrame) return;
-  pendingStripFrame = requestAnimationFrame(() => {
-    pendingStripFrame = null;
-    const state = pendingStripState;
-    if (!state) return;
-    const px = extractSinglePrice(state.q);
-    if (px > 0) {
-      const formatted = formatQuotePrice(px, state.symbol);
-      if ($('livePrice').textContent !== formatted) $('livePrice').textContent = formatted;
-      if ($('atMarketBtn').textContent !== 'Use Price') $('atMarketBtn').textContent = 'Use Price';
-      $('atMarketBtn').title = state.statusNote || 'Fill current price into Entry';
-    } else {
-      if ($('livePrice').textContent !== '—') $('livePrice').textContent = '—';
-      const fallbackTxt = state.statusNote || 'No Feed';
-      if ($('atMarketBtn').textContent !== fallbackTxt) $('atMarketBtn').textContent = fallbackTxt;
-    }
-  });
-}
-
-function applyIncomingLiveQuote(symbol, q, statusNote = 'Live') {
-  if (sym() !== symbol) return;
-  renderMarketStrip(symbol, q, statusNote);
-  if (entryMode === 'market' && feedCfg.autoMarket && !userEditedEntry) {
-    const px = extractSinglePrice(q);
-    if (px > 0) {
-      const nextVal = formatQuotePrice(px, symbol);
-      if ($('entry').value !== nextVal) {
-        $('entry').value = nextVal;
-        updateSlGauge();
-        runCalculation(true);
-      }
-    }
+function renderPriceStrip(symbol, q, statusNote = '') {
+  const px = extractSinglePrice(q);
+  if (px > 0) {
+    $('livePrice').textContent = formatQuotePrice(px, symbol);
+    $('atMarketBtn').textContent = 'Use Price';
+    $('atMarketBtn').title = statusNote || 'Fill current price into Limit Entry';
+  } else {
+    $('livePrice').textContent = '—';
+    $('atMarketBtn').textContent = statusNote || 'Tap ↻';
+    $('atMarketBtn').title = 'Tap refresh (↻) to load current reference price';
   }
 }
 
-function applyMarketPriceToEntry() {
+function applyPriceToLimitEntry() {
   const symbol = sym();
   const q = latestQuote || quoteCache[symbol];
   const px = extractSinglePrice(q);
@@ -1441,121 +1084,52 @@ function applyMarketPriceToEntry() {
     return;
   }
   $('entry').value = formatQuotePrice(px, symbol);
-  userEditedEntry = false;
   $('atMarketBtn').classList.add('active');
-  setTimeout(() => $('atMarketBtn').classList.remove('active'), 450);
+  setTimeout(() => $('atMarketBtn').classList.remove('active'), 400);
   updateSlGauge();
   runCalculation(true);
 }
 
-async function refreshLiveQuote(force = false) {
+/* Strictly manual on-demand price reload when user clicks refresh button */
+let reloadInFlight = false;
+async function reloadCurrentPrice() {
   const symbol = sym();
-  if (!symbol) {
-    latestQuote = null;
-    renderMarketStrip(symbol, null, 'Manual');
-    return;
-  }
-  connectCryptoStream(symbol);
-
-  const cached = quoteCache[symbol];
-  if (cached) {
-    latestQuote = cached;
-    renderMarketStrip(symbol, cached, 'Cached price');
-  } else {
-    renderMarketStrip(symbol, null, 'Syncing…');
-  }
+  if (!symbol || reloadInFlight) return;
 
   if (!navigator.onLine) {
-    renderMarketStrip(symbol, cached || null, cached ? 'Offline cache' : 'Offline');
+    const cached = quoteCache[symbol];
+    latestQuote = cached || null;
+    renderPriceStrip(symbol, cached || null, cached ? 'Offline cache' : 'Offline');
     return;
   }
 
-  if (!force && Date.now() < quoteBackoffUntil) {
-    return;
-  }
-  if (quoteInFlight && !force) {
-    return;
-  }
+  reloadInFlight = true;
+  $('refreshQuoteBtn').classList.add('spin');
+  $('atMarketBtn').textContent = 'Loading…';
 
-  const reqId = ++quoteRequestSeq;
-  quoteInFlight = true;
-  if (force) $('refreshQuoteBtn').classList.add('spin');
   try {
-    const q = await fetchQuoteForAnySymbol(symbol);
-    if (reqId !== quoteRequestSeq || sym() !== symbol) return;
-    quoteBackoffUntil = 0;
-    latestQuote = q;
-    quoteCache[symbol] = q;
-    persistQuotesThrottled(false);
-    applyIncomingLiveQuote(symbol, q, 'Live price');
-  } catch (e) {
-    if (reqId !== quoteRequestSeq || sym() !== symbol) return;
-    quoteBackoffUntil = Date.now() + 3000;
-    renderMarketStrip(symbol, cached || null, cached ? 'Cached' : 'Manual');
-  } finally {
-    if (reqId === quoteRequestSeq) {
-      quoteInFlight = false;
-      $('refreshQuoteBtn').classList.remove('spin');
+    const q = await fetchQuoteOnDemand(symbol);
+    if (sym() === symbol) {
+      latestQuote = q;
+      quoteCache[symbol] = q;
+      saveQuotes();
+      renderPriceStrip(symbol, q, 'Reloaded');
     }
+  } catch (_) {
+    if (sym() === symbol) {
+      const cached = quoteCache[symbol];
+      latestQuote = cached || null;
+      renderPriceStrip(symbol, cached || null, cached ? 'Cached' : 'Manual');
+    }
+  } finally {
+    reloadInFlight = false;
+    $('refreshQuoteBtn').classList.remove('spin');
   }
 }
 
-function startLivePolling() {
-  if (pollTimer) clearInterval(pollTimer);
-  if (feedCfg.poll !== false) {
-    pollTimer = setInterval(() => {
-      if (navigator.onLine && !document.hidden) refreshLiveQuote(false);
-    }, 1200);
-  }
-}
-
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && navigator.onLine) {
-    quoteBackoffUntil = 0;
-    connectCryptoStream(sym());
-    refreshLiveQuote(true);
-  }
-});
-
-function updateFeedModalStatus() {
-  $('oandaStateLabel').textContent = (feedCfg.oandaToken && feedCfg.oandaAccount) ? 'Custom token active' : 'Auto active';
-  $('forexcomStateLabel').textContent = (feedCfg.fcomUser && feedCfg.fcomPass) ? 'Account linked' : 'Auto active';
-}
-
-function openFeedsModal() {
-  $('oandaEnv').value = feedCfg.oandaEnv || 'practice';
-  $('oandaAccount').value = feedCfg.oandaAccount || '';
-  $('oandaToken').value = feedCfg.oandaToken || '';
-  $('fcomUser').value = feedCfg.fcomUser || '';
-  $('fcomPass').value = feedCfg.fcomPass || '';
-  $('autoMarketEntry').checked = !!feedCfg.autoMarket;
-  $('livePollEnabled').checked = feedCfg.poll !== false;
-  updateFeedModalStatus();
-  $('feedsBackdrop').classList.add('open');
-}
-
-$('openFeedsBtn').onclick = openFeedsModal;
-$('closeFeedsBtn').onclick = () => $('feedsBackdrop').classList.remove('open');
-$('feedsBackdrop').onclick = e => { if (e.target === $('feedsBackdrop')) $('feedsBackdrop').classList.remove('open'); };
-$('saveFeedsBtn').onclick = () => {
-  feedCfg.oandaEnv = $('oandaEnv').value;
-  feedCfg.oandaAccount = $('oandaAccount').value.trim();
-  feedCfg.oandaToken = $('oandaToken').value.trim();
-  feedCfg.fcomUser = $('fcomUser').value.trim();
-  feedCfg.fcomPass = $('fcomPass').value;
-  feedCfg.fcomSession = '';
-  feedCfg.autoMarket = $('autoMarketEntry').checked;
-  feedCfg.poll = $('livePollEnabled').checked;
-  saveFeeds();
-  updateFeedModalStatus();
-  startLivePolling();
-  $('feedsBackdrop').classList.remove('open');
-  refreshLiveQuote(true);
-};
-
-$('atMarketBtn').onclick = () => applyMarketPriceToEntry();
-$('priceChip').onclick = () => applyMarketPriceToEntry();
-$('refreshQuoteBtn').onclick = () => refreshLiveQuote(true);
+$('atMarketBtn').onclick = () => applyPriceToLimitEntry();
+$('priceChip').onclick = () => applyPriceToLimitEntry();
+$('refreshQuoteBtn').onclick = () => reloadCurrentPrice();
 
 function updateNetStatus() {
   const online = navigator.onLine;
@@ -1567,7 +1141,7 @@ function updateNetStatus() {
   }
   if (dot) dot.classList.toggle('offline', !online);
 }
-window.addEventListener('online', () => { updateNetStatus(); refreshLiveQuote(true); });
+window.addEventListener('online', updateNetStatus);
 window.addEventListener('offline', updateNetStatus);
 updateNetStatus();
 
@@ -1686,14 +1260,6 @@ function applyAutoDefaultsForSymbol(cleanSym) {
   updateSpecSummary();
 }
 
-function renderSavedCustomChips() {
-  const bar = $('savedCustomBar');
-  if (bar) {
-    bar.classList.add('hidden');
-    bar.innerHTML = '';
-  }
-}
-
 function refreshFavorites() {
   const cur = sym();
   const isFav = (store.favorites || []).includes(cur);
@@ -1703,7 +1269,6 @@ function refreshFavorites() {
   $('deleteActiveCustomBtn').classList.toggle('hidden', !isCustomSaved);
   $('tempBadge').classList.toggle('hidden', isSavedInLibrary(cur));
   renderFavorites();
-  renderSavedCustomChips();
   updateSelectedLabel();
 }
 
@@ -1829,10 +1394,6 @@ $('dirToggleBtn').onclick = () => {
   pill.classList.toggle('long', next === 'long');
   pill.classList.toggle('short', next === 'short');
   $('dirToggleBtn').textContent = next === 'long' ? 'BUY / LONG' : 'SELL / SHORT';
-  if (entryMode === 'market' && feedCfg.autoMarket && !userEditedEntry && latestQuote) {
-    const px = extractSinglePrice(latestQuote);
-    if (px > 0) $('entry').value = formatQuotePrice(px, sym());
-  }
   updateSlGauge();
   runCalculation(true);
 };
@@ -1876,7 +1437,7 @@ const pickerItems = [...$('symbol').options].filter(o => o.value).map(o => ({
   group: o.parentElement?.label || 'Other'
 }));
 
-function getInstantRecommendations(qClean, qLower, alreadySavedSet) {
+function getCatalogMatches(qClean, qLower, alreadySavedSet) {
   if (!qClean) return [];
   const allCatalogEntries = Object.entries(CATALOG);
   const prefixHits = allCatalogEntries.filter(([k]) => k.startsWith(qClean));
@@ -1899,7 +1460,7 @@ function getInstantRecommendations(qClean, qLower, alreadySavedSet) {
     .slice(0, 8);
 }
 
-function renderPicker(query = '', onlineProbe = null) {
+function renderPicker(query = '') {
   const qRaw = query.trim();
   const q = qRaw.toLowerCase();
   const qClean = qRaw.toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -1909,51 +1470,14 @@ function renderPicker(query = '', onlineProbe = null) {
 
   const alreadySavedSet = new Set([...BUILTIN_SYMBOLS, ...(store.customPairs || []).map(p => p.symbol)]);
   const catalogMatches = qClean.length >= 1
-    ? getInstantRecommendations(qClean, q, alreadySavedSet)
+    ? getCatalogMatches(qClean, q, alreadySavedSet)
     : [];
 
   let html = '';
 
   if (catalogMatches.length) {
-    html += `<div class="picker-group">Recommended for "${qClean}"</div><div class="instrument-grid">` + catalogMatches.map(([k, v]) => {
-      const cachedPx = extractSinglePrice(quoteCache[k]);
-      const pxBadge = cachedPx > 0 ? ` · ${formatQuotePrice(cachedPx, k)}` : '';
-      return `
+    html += `<div class="picker-group">Matching Instruments</div><div class="instrument-grid">` + catalogMatches.map(([k, v]) => `
       <div class="instrument-option ${k.startsWith(qClean) ? 'selected' : ''}" data-use-once="${k}">
-        <div style="min-width:0">
-          <strong>${k}<span style="color:#6ee7b7;font-size:10.5px;font-weight:700">${pxBadge}</span></strong>
-          <small>${v.name}</small>
-        </div>
-        <button type="button" class="mkt-btn" style="padding:3px 7px;font-size:10px" data-save-use="${k}">+ Save</button>
-      </div>`;
-    }).join('') + '</div>';
-  }
-
-  if (qClean.length >= 3 && !alreadySavedSet.has(qClean)) {
-    const catInfo = CATALOG[qClean];
-    const desc = catInfo ? catInfo.name : (isForexSymbol(qClean) ? `${qClean.slice(0,3)} / ${qClean.slice(3,6)} Pair` : 'Online Market Symbol');
-    const liveStatus = onlineProbe?.sym === qClean
-      ? (onlineProbe.price > 0 ? `Live Price: ${formatQuotePrice(onlineProbe.price, qClean)}` : onlineProbe.status)
-      : 'Checking live market rate…';
-
-    html += `
-      <div class="online-match-card">
-        <div class="online-match-head">
-          <div>
-            <strong style="font-size:14px;color:var(--txt)">${qClean}</strong>
-            <div style="font-size:11px;color:#93c5fd">${desc} · <span class="num">${liveStatus}</span></div>
-          </div>
-        </div>
-        <div class="online-match-actions">
-          <button type="button" class="mkt-btn" style="flex:1;padding:7px 10px" data-use-once="${qClean}">Use Once</button>
-          <button type="button" class="btn-ghost" style="flex:1;padding:7px 10px;font-size:11.5px" data-save-use="${qClean}">☆ Save &amp; Use</button>
-        </div>
-      </div>`;
-  }
-
-  if (catalogMatches.length) {
-    html += '<div class="picker-group">Online Library Matches</div><div class="instrument-grid">' + catalogMatches.map(([k, v]) => `
-      <div class="instrument-option" data-use-once="${k}">
         <div style="min-width:0">
           <strong>${k}</strong>
           <small>${v.name}</small>
@@ -1961,6 +1485,25 @@ function renderPicker(query = '', onlineProbe = null) {
         <button type="button" class="mkt-btn" style="padding:3px 7px;font-size:10px" data-save-use="${k}">+ Save</button>
       </div>
     `).join('') + '</div>';
+  }
+
+  if (qClean.length >= 3 && !alreadySavedSet.has(qClean)) {
+    const catInfo = CATALOG[qClean];
+    const desc = catInfo ? catInfo.name : (isForexSymbol(qClean) ? `${qClean.slice(0,3)} / ${qClean.slice(3,6)} Pair` : 'Custom Symbol');
+
+    html += `
+      <div class="online-match-card">
+        <div class="online-match-head">
+          <div>
+            <strong style="font-size:14px;color:var(--txt)">${qClean}</strong>
+            <div style="font-size:11px;color:#93c5fd">${desc} · Manual Limit Entry</div>
+          </div>
+        </div>
+        <div class="online-match-actions">
+          <button type="button" class="mkt-btn" style="flex:1;padding:7px 10px" data-use-once="${qClean}">Use Once</button>
+          <button type="button" class="btn-ghost" style="flex:1;padding:7px 10px;font-size:11.5px" data-save-use="${qClean}">☆ Save &amp; Use</button>
+        </div>
+      </div>`;
   }
 
   if (customList.length) {
@@ -1999,7 +1542,7 @@ function renderPicker(query = '', onlineProbe = null) {
   });
 
   if (!html) {
-    html = '<div class="empty">Type at least 3 characters (e.g. BTCUSD, EURCAD, SOLUSD) to search online &amp; local pairs.</div>';
+    html = '<div class="empty">Type any pair or symbol (e.g. BTCUSD, EURCAD, SOLUSD) to select or save it.</div>';
   }
 
   $('instrumentChoices').innerHTML = html;
@@ -2031,37 +1574,10 @@ function renderPicker(query = '', onlineProbe = null) {
   });
 }
 
-function scheduleOnlineSearchProbe(rawQuery) {
-  if (searchLookupTimer) clearTimeout(searchLookupTimer);
-  const qClean = String(rawQuery || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
-  if (qClean.length < 3) return;
-  const alreadySavedSet = new Set([...BUILTIN_SYMBOLS, ...(store.customPairs || []).map(p => p.symbol)]);
-  if (alreadySavedSet.has(qClean)) return;
-
-  searchLookupTimer = setTimeout(async () => {
-    try {
-      const q = await fetchQuoteForAnySymbol(qClean);
-      const px = extractSinglePrice(q);
-      if (px > 0) {
-        quoteCache[qClean] = q;
-        saveQuotes();
-        if ($('pickerBackdrop').classList.contains('open')) {
-          renderPicker($('instrumentSearch').value, { sym: qClean, price: px, status: 'Ready' });
-        }
-      }
-    } catch (_) {
-      if ($('pickerBackdrop').classList.contains('open')) {
-        renderPicker($('instrumentSearch').value, { sym: qClean, price: 0, status: 'Available for manual entry' });
-      }
-    }
-  }, 320);
-}
-
 function selectInstrument(v, persistCustom = false) {
   const clean = String(v || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (!clean) return;
   $('pickerBackdrop').classList.remove('open');
-  userEditedEntry = false;
   activeSymbol = clean;
 
   if (persistCustom) {
@@ -2074,12 +1590,10 @@ function selectInstrument(v, persistCustom = false) {
   loadSpec();
   applyAutoDefaultsForSymbol(clean);
   refreshFavorites();
-  const instantCached = quoteCache[clean];
-  if (instantCached && extractSinglePrice(instantCached) > 0) {
-    latestQuote = instantCached;
-    renderMarketStrip(clean, instantCached, 'Instant price');
-  }
-  refreshLiveQuote(true);
+
+  const cached = quoteCache[clean] || null;
+  latestQuote = cached;
+  renderPriceStrip(clean, cached, cached ? 'Cached price (tap ↻ to reload)' : 'Tap ↻ to load price');
   runCalculation(true);
 }
 
@@ -2091,44 +1605,12 @@ $('openPicker').onclick = () => {
 };
 $('closePicker').onclick = () => $('pickerBackdrop').classList.remove('open');
 $('pickerBackdrop').onclick = e => { if (e.target === $('pickerBackdrop')) $('pickerBackdrop').classList.remove('open'); };
-function prewarmSearchMatch(rawQuery) {
-  const qClean = String(rawQuery || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
-  if (!qClean || !navigator.onLine) return;
-  const candidates = [];
-  if (CATALOG[qClean]) candidates.push(qClean);
-  for (const k of Object.keys(CATALOG)) {
-    if (k.startsWith(qClean) && !candidates.includes(k)) candidates.push(k);
-    if (candidates.length >= 2) break;
-  }
-  if (!candidates.length && qClean.length >= 3) candidates.push(qClean);
-  candidates.forEach(symCand => {
-    if (quoteCache[symCand] && (Date.now() - (quoteCache[symCand].ts || 0)) < 2500) return;
-    fetchQuoteForAnySymbol(symCand).then(q => {
-      if (q && extractSinglePrice(q) > 0) {
-        quoteCache[symCand] = q;
-        persistQuotesThrottled(false);
-        if ($('pickerBackdrop').classList.contains('open')) {
-          renderPicker($('instrumentSearch').value);
-        }
-        if (sym() === symCand) {
-          latestQuote = q;
-          applyIncomingLiveQuote(symCand, q, 'Live price');
-        }
-      }
-    }).catch(() => {});
-  });
-}
-
-$('instrumentSearch').oninput = e => {
-  renderPicker(e.target.value);
-  prewarmSearchMatch(e.target.value);
-  scheduleOnlineSearchProbe(e.target.value);
-};
+$('instrumentSearch').oninput = e => renderPicker(e.target.value);
 
 $('riskMode').onchange = () => { updateRiskLabel(); runCalculation(true); };
 $('balance').oninput = () => { updateRiskLabel(); runCalculation(true); };
 $('currency').onchange = () => { updateRiskLabel(); runCalculation(true); };
-$('entry').oninput = () => { userEditedEntry = true; updateSlGauge(); runCalculation(true); };
+$('entry').oninput = () => { updateSlGauge(); runCalculation(true); };
 $('sl').oninput = () => { updateSlGauge(); runCalculation(true); };
 fields.forEach(k => $(k).addEventListener('input', () => { updateSpecSummary(); runCalculation(true); }));
 fields.forEach(k => $(k).addEventListener('change', () => { updateSpecSummary(); runCalculation(true); }));
@@ -2268,7 +1750,7 @@ async function runCalculation(silent = false) {
 
   const copyBtn = $('copyResult');
   copyBtn.classList.remove('hidden');
-  const summaryStr = `${sym()} ${direction.toUpperCase()} (${entryMode.toUpperCase()}) | ${lotText} lots | Risk ${actual.toFixed(2)} ${cur} | Entry ${entry} | SL ${sl}`;
+  const summaryStr = `${sym()} ${direction.toUpperCase()} (LIMIT) | ${lotText} lots | Risk ${actual.toFixed(2)} ${cur} | Entry ${entry} | SL ${sl}`;
   copyBtn.onclick = () => {
     navigator.clipboard?.writeText(summaryStr);
     copyBtn.textContent = 'Copied ✓';
@@ -2280,7 +1762,7 @@ async function runCalculation(silent = false) {
       date: new Date().toISOString(),
       symbol: sym(),
       direction,
-      entryMode,
+      entryMode: 'limit',
       entry,
       sl,
       lot: rounded,
@@ -2315,7 +1797,7 @@ function renderHistory() {
   $('historyList').innerHTML = store.history.length ? store.history.map(r => `
     <div class="list-row">
       <div>
-        <b>${r.symbol} · <span style="color:${r.direction === 'short' ? 'var(--red)' : 'var(--green)'}">${(r.direction || '').toUpperCase()}</span> <span style="font-size:10.5px;color:var(--muted)">(${(r.entryMode || 'limit').toUpperCase()})</span></b>
+        <b>${r.symbol} · <span style="color:${r.direction === 'short' ? 'var(--red)' : 'var(--green)'}">${(r.direction || '').toUpperCase()}</span> <span style="font-size:10.5px;color:var(--muted)">(LIMIT)</span></b>
         <div class="list-sub num">${new Date(r.date).toLocaleString()} · Entry ${r.entry} · SL ${r.sl}</div>
         <div class="list-sub num">Risk ${r.actual.toFixed(2)} ${r.currency} (${r.riskPct}%) · Bal ${r.balance}</div>
       </div>
@@ -2333,15 +1815,15 @@ $('clearHistory').onclick = () => {
   }
 };
 
-setEntryMode('limit', false);
 $('symbol').value = 'XAUUSD';
 activeSymbol = 'XAUUSD';
 loadSpec();
 updateRiskLabel();
 refreshFavorites();
 updateHistoryBadge();
-refreshLiveQuote(true);
-startLivePolling();
+const initialCached = quoteCache['XAUUSD'] || null;
+latestQuote = initialCached;
+renderPriceStrip('XAUUSD', initialCached, initialCached ? 'Cached price (tap ↻ to reload)' : 'Tap ↻ to load price');
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }

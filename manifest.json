@@ -1,7 +1,7 @@
 {
   "name": "El_fuego's MT5 Position Sizer",
   "short_name": "MT5 Sizer",
-  "description": "Precision MT5 position size and risk calculator with background OANDA & FOREX.com live price feeds.",
+  "description": "Precision MT5 position size and risk calculator with manual limit entry and on-demand reference price reload.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#070c14",
