@@ -1,9 +1,9 @@
-# El_fuego's MT5 Position Sizer (v16 — Smooth Live Prices & Instant Search Suggestions)
+# El_fuego's MT5 Position Sizer (v17 — Instant Price Upload on Selection & Search)
 
-### What's New in v16
-- **Smooth, Non-Blocking Live Price Engine**:
-  - Removed synchronous `localStorage` writes on every single incoming WebSocket tick (`saveQuotes()` is now throttled to at most once every `1500ms`) so rapid crypto ticks never choke the main thread.
-  - Coalesced DOM updates via `requestAnimationFrame` (`scheduleMarketStripPaint`) so high-frequency price updates render smoothly at display refresh rate.
-  - Added smart backoff & in-flight deduplication (`quoteInFlight`) so overlapping requests never pile up when network latency spikes.
-- **TradingView-Style Instant Search Suggestions (Even Before Typing Full Ticker)**:
-  - Typing even 1–2 characters (like `BT` -> `BTCUSD`, `ET` -> `ETHUSD`, `SO` -> `SOLUSD`, `XA` -> `XAUUSD`, `EU` -> `EURUSD`) immediately surfaces matching recommendations and smart prefix completions from the catalog, saved pairs, and common tickers without waiting for 3+ characters or slow network probes.
+### What's New in v17
+- **Instant Price on Selection**:
+  - Clicking a pair/coin/token (like `BTCUSD` / `BTC/USD`, `ETHUSD`, `SOLUSD`, `XAUUSD`, `EURUSD`) now immediately shows a cached or last-known price on frame 1 with zero waiting, while racing fast parallel spot/FX endpoints (`1150ms` timeout) in the background to update to the live tick.
+- **Pre-Warming During Search**:
+  - As soon as you type or see a matching pair/token in the search modal, the app pre-warms its price in the background so clicking it has the price ready right away.
+- **Faster Polling & Tighter Timeouts**:
+  - Reduced background polling interval from `2000ms` to `1200ms` and trimmed endpoint timeouts (`1050ms–1350ms`) so slow endpoints don't stall price updates.

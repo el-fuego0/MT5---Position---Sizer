@@ -521,7 +521,7 @@ input.ctrl:focus{border-color:var(--green)}
       <img src="icon-192.png" alt="EF" class="brand-icon">
       <div class="brand-meta">
         <span class="brand-sub">EL_FUEGO'S</span>
-        <div class="brand-title">MT5 POSITION SIZER <span class="ver">v16</span> <span class="badge-pro">PRO</span></div>
+        <div class="brand-title">MT5 POSITION SIZER <span class="ver">v17</span> <span class="badge-pro">PRO</span></div>
       </div>
     </div>
     <div class="top-actions">
@@ -1164,7 +1164,7 @@ function persistQuotesThrottled(force = false) {
   }
 }
 
-function fetchWithTimeout(url, opts = {}, timeoutMs = 2000) {
+function fetchWithTimeout(url, opts = {}, timeoutMs = 1150) {
   const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
   return fetch(url, { ...opts, signal: ctrl ? ctrl.signal : undefined, cache: 'no-store' })
@@ -1259,7 +1259,7 @@ async function fetchOandaQuote(symbol) {
     const host = feedCfg.oandaEnv === 'live' ? 'https://api-fxtrade.oanda.com' : 'https://api-fxpractice.oanda.com';
     const url = `${host}/v3/accounts/${encodeURIComponent(feedCfg.oandaAccount)}/pricing?instruments=${encodeURIComponent(oandaInst)}`;
     sources.push((async () => {
-      const res = await fetchWithTimeout(url, { headers: { 'Authorization': `Bearer ${feedCfg.oandaToken}` } }, 1800);
+      const res = await fetchWithTimeout(url, { headers: { 'Authorization': `Bearer ${feedCfg.oandaToken}` } }, 1150);
       if (!res.ok) throw Error(`OANDA HTTP ${res.status}`);
       const data = await res.json();
       const p = data.prices?.[0];
@@ -1275,7 +1275,7 @@ async function fetchOandaQuote(symbol) {
   const quote = symbol.slice(3, 6);
 
   sources.push((async () => {
-    const res = await fetchWithTimeout(`https://open.er-api.com/v6/latest/${encodeURIComponent(base)}`, {}, 1800);
+    const res = await fetchWithTimeout(`https://open.er-api.com/v6/latest/${encodeURIComponent(base)}`, {}, 1150);
     if (!res.ok) throw Error('er-api unavailable');
     const data = await res.json();
     const mid = Number(data.rates?.[quote]);
@@ -1284,7 +1284,7 @@ async function fetchOandaQuote(symbol) {
   })());
 
   sources.push((async () => {
-    const res = await fetchWithTimeout(`https://api.frankfurter.dev/v1/latest?base=${encodeURIComponent(base)}&symbols=${encodeURIComponent(quote)}`, {}, 1800);
+    const res = await fetchWithTimeout(`https://api.frankfurter.dev/v1/latest?base=${encodeURIComponent(base)}&symbols=${encodeURIComponent(quote)}`, {}, 1150);
     if (!res.ok) throw Error('frankfurter unavailable');
     const data = await res.json();
     const mid = Number(data.rates?.[quote]);
@@ -1302,7 +1302,7 @@ async function ensureForexComSession() {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ UserName: feedCfg.fcomUser, Password: feedCfg.fcomPass, AppKey: 'EL_FUEGO_MT5_SIZER' })
-  }, 2000);
+  }, 1200);
   if (!res.ok) throw Error('FOREX.com auth failed');
   const data = await res.json();
   if (!data.Session) throw Error('No FOREX.com session returned');
@@ -1316,7 +1316,7 @@ async function fetchCryptoSpotQuote(symbol) {
   const binanceSym = getBinanceSymbol(symbol);
   const sources = [
     (async () => {
-      const res = await fetchWithTimeout(`https://api.binance.com/api/v3/ticker/price?symbol=${encodeURIComponent(binanceSym)}`, {}, 1500);
+      const res = await fetchWithTimeout(`https://api.binance.com/api/v3/ticker/price?symbol=${encodeURIComponent(binanceSym)}`, {}, 1050);
       if (!res.ok) throw Error('Binance ticker unavailable');
       const d = await res.json();
       const px = Number(d.price);
@@ -1325,7 +1325,7 @@ async function fetchCryptoSpotQuote(symbol) {
     })(),
     (async () => {
       const cgId = cat?.cg || symbol.replace(/USDT?$/, '').toLowerCase();
-      const res = await fetchWithTimeout(`https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(cgId)}&vs_currencies=usd`, {}, 2000);
+      const res = await fetchWithTimeout(`https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(cgId)}&vs_currencies=usd`, {}, 1350);
       if (!res.ok) throw Error('CoinGecko unavailable');
       const data = await res.json();
       const px = Number(data?.[cgId]?.usd);
@@ -1347,13 +1347,13 @@ async function fetchForexComQuote(symbol) {
       let session = await ensureForexComSession();
       let res = await fetchWithTimeout(`https://ciapi.cityindex.com/TradingAPI/market/${marketId}/tickhistory?PriceTicks=1`, {
         headers: { 'Session': session, 'UserName': feedCfg.fcomUser }
-      }, 1800);
+      }, 1150);
       if (res.status === 401) {
         feedCfg.fcomSession = '';
         session = await ensureForexComSession();
         res = await fetchWithTimeout(`https://ciapi.cityindex.com/TradingAPI/market/${marketId}/tickhistory?PriceTicks=1`, {
           headers: { 'Session': session, 'UserName': feedCfg.fcomUser }
-        }, 1800);
+        }, 1150);
       }
       if (res.ok) {
         const data = await res.json();
@@ -1366,7 +1366,7 @@ async function fetchForexComQuote(symbol) {
   }
   if (symbol === 'XAUUSD' || symbol === 'XAGUSD') {
     const metalCode = symbol.slice(0, 3);
-    const res = await fetchWithTimeout(`https://api.gold-api.com/price/${metalCode}`, {}, 1700);
+    const res = await fetchWithTimeout(`https://api.gold-api.com/price/${metalCode}`, {}, 1150);
     if (res.ok) {
       const data = await res.json();
       const px = Number(data.price);
@@ -1490,7 +1490,7 @@ async function refreshLiveQuote(force = false) {
     applyIncomingLiveQuote(symbol, q, 'Live price');
   } catch (e) {
     if (reqId !== quoteRequestSeq || sym() !== symbol) return;
-    quoteBackoffUntil = Date.now() + 4000;
+    quoteBackoffUntil = Date.now() + 3000;
     renderMarketStrip(symbol, cached || null, cached ? 'Cached' : 'Manual');
   } finally {
     if (reqId === quoteRequestSeq) {
@@ -1505,7 +1505,7 @@ function startLivePolling() {
   if (feedCfg.poll !== false) {
     pollTimer = setInterval(() => {
       if (navigator.onLine && !document.hidden) refreshLiveQuote(false);
-    }, 2000);
+    }, 1200);
   }
 }
 
@@ -2074,6 +2074,11 @@ function selectInstrument(v, persistCustom = false) {
   loadSpec();
   applyAutoDefaultsForSymbol(clean);
   refreshFavorites();
+  const instantCached = quoteCache[clean];
+  if (instantCached && extractSinglePrice(instantCached) > 0) {
+    latestQuote = instantCached;
+    renderMarketStrip(clean, instantCached, 'Instant price');
+  }
   refreshLiveQuote(true);
   runCalculation(true);
 }
@@ -2086,8 +2091,37 @@ $('openPicker').onclick = () => {
 };
 $('closePicker').onclick = () => $('pickerBackdrop').classList.remove('open');
 $('pickerBackdrop').onclick = e => { if (e.target === $('pickerBackdrop')) $('pickerBackdrop').classList.remove('open'); };
+function prewarmSearchMatch(rawQuery) {
+  const qClean = String(rawQuery || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!qClean || !navigator.onLine) return;
+  const candidates = [];
+  if (CATALOG[qClean]) candidates.push(qClean);
+  for (const k of Object.keys(CATALOG)) {
+    if (k.startsWith(qClean) && !candidates.includes(k)) candidates.push(k);
+    if (candidates.length >= 2) break;
+  }
+  if (!candidates.length && qClean.length >= 3) candidates.push(qClean);
+  candidates.forEach(symCand => {
+    if (quoteCache[symCand] && (Date.now() - (quoteCache[symCand].ts || 0)) < 2500) return;
+    fetchQuoteForAnySymbol(symCand).then(q => {
+      if (q && extractSinglePrice(q) > 0) {
+        quoteCache[symCand] = q;
+        persistQuotesThrottled(false);
+        if ($('pickerBackdrop').classList.contains('open')) {
+          renderPicker($('instrumentSearch').value);
+        }
+        if (sym() === symCand) {
+          latestQuote = q;
+          applyIncomingLiveQuote(symCand, q, 'Live price');
+        }
+      }
+    }).catch(() => {});
+  });
+}
+
 $('instrumentSearch').oninput = e => {
   renderPicker(e.target.value);
+  prewarmSearchMatch(e.target.value);
   scheduleOnlineSearchProbe(e.target.value);
 };
 
