@@ -131,7 +131,7 @@ body{
 
 /* Navigation Tabs */
 .tabs{
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;
   background:var(--surface);border:1px solid var(--line);
   padding:4px;border-radius:12px;margin-bottom:14px;
 }
@@ -473,6 +473,44 @@ input.ctrl:focus{border-color:var(--green)}
 .news-empty{padding:18px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:9px}
 .news-source{font-size:10px;color:var(--muted);line-height:1.5;margin:12px 0 0}
 @media(min-width:520px){.news-toolbar{grid-template-columns:minmax(0,1fr) auto;align-items:end}.news-legend{padding-bottom:10px}}
+
+/* Focused usability refinements — preserve the existing dark visual system */
+.risk-alert-setting{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.risk-alert-setting .ctrl{max-width:180px;font-weight:750;color:var(--txt)}
+.spec-actions{display:flex;gap:8px;margin-top:10px}
+.spec-actions button:last-child{flex:1}
+.spec-list-row{align-items:center;gap:10px}
+.spec-list-info{min-width:0;flex:1}
+.spec-row-actions{display:flex;gap:6px;flex:none}
+.spec-row-actions button{padding:6px 9px;font-size:10.5px}
+.ff-day{margin-top:12px;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--surface-2)}
+.ff-day:first-child{margin-top:0}
+.ff-day-heading{padding:10px 12px;background:var(--surface-3);color:var(--txt);font-size:12px;font-weight:800;letter-spacing:.25px}
+.ff-calendar-head,.ff-calendar-row{display:grid;grid-template-columns:62px 48px 66px minmax(0,1fr);gap:8px;align-items:start}
+.ff-calendar-head{padding:7px 10px;background:#0a111c;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.55px}
+.ff-calendar-row{padding:9px 10px;border-top:1px solid var(--line);font-size:11px}
+.ff-calendar-row:nth-child(even){background:#ffffff03}
+.ff-time{color:var(--muted);font-weight:700}
+.ff-currency{color:#c6d5e8;font-weight:800}
+.ff-event{min-width:0}
+.ff-event-title{color:var(--txt);font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+.ff-event-details{margin-top:3px;color:var(--muted);font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+.ff-calendar-row.is-holiday{background:#152033}
+.news-impact{display:inline-flex;align-items:center;border-radius:4px;padding:2px 5px;font-size:8.5px;font-weight:850;letter-spacing:.35px;white-space:nowrap}
+.news-impact.high{background:#3b171d;color:#ff7c88}
+.news-impact.medium{background:#3b2c14;color:#f7c66c}
+.news-impact.holiday{background:#182d48;color:#8fc1ff}
+@media(max-width:390px){
+  .ff-calendar-head,.ff-calendar-row{grid-template-columns:49px 38px 55px minmax(0,1fr);gap:5px;padding-left:7px;padding-right:7px}
+  .ff-calendar-head{font-size:8px}
+  .ff-event-title{font-size:10.5px}
+  .ff-event-details{font-size:9.5px}
+  .spec-row-actions button{padding:5px 7px}
+}
+
+/* Quick-glance emphasis for the two most-used account inputs */
+#balance{font-size:17px!important;font-weight:850!important;letter-spacing:.1px}
+.input-combo:has(#balance){border-color:var(--line-strong);background:var(--surface-3)}
 </style>
 </head>
 <body>
@@ -534,7 +572,6 @@ input.ctrl:focus{border-color:var(--green)}
 
   <nav class="tabs" role="tablist">
     <button class="tab active" data-tab="calc" type="button">Calculator</button>
-    <button class="tab" data-tab="favorites" type="button">Saved Pairs</button>
     <button class="tab" data-tab="specs" type="button">Broker Specs</button>
     <button class="tab" data-tab="history" type="button" id="historyTabBtn">History</button>
     <button class="tab" data-tab="news" type="button">News</button>
@@ -587,6 +624,11 @@ input.ctrl:focus{border-color:var(--green)}
           </div>
           <span class="risk-eq num" id="riskEquivalent">$50.00 USD</span>
         </div>
+      </div>
+      <div class="field risk-alert-setting">
+        <label for="riskAlertThreshold">Risk alert threshold (%)</label>
+        <input id="riskAlertThreshold" class="ctrl num" type="number" min="0.05" max="10" step="0.05" value="0.8" inputmode="decimal">
+        <div class="note">A gentle warning appears when calculated risk exceeds this level. Adjust it to your prop-firm rules.</div>
       </div>
     </div>
 
@@ -654,7 +696,7 @@ input.ctrl:focus{border-color:var(--green)}
 
         <div class="pill-box">
           <span class="pill-tag" id="entryLabelTag">Entry Price:</span>
-          <input id="entry" class="num" type="number" step="any" placeholder="Limit entry price">
+          <input id="entry" class="num" type="number" step="any" placeholder="Market or limit entry price">
         </div>
 
         <div class="pill-box sl-box">
@@ -708,7 +750,10 @@ input.ctrl:focus{border-color:var(--green)}
           <div class="field full"><label for="maxVol">Maximum volume</label><input id="maxVol" class="ctrl num" type="number" step="any" value="100"></div>
         </div>
         <div class="note" id="fxStatus">Currency conversion rate will be checked when needed.</div>
-        <button class="btn-ghost" id="saveSpec" type="button" style="width:100%;margin-top:10px">Save specs for selected instrument</button>
+        <div class="spec-actions">
+          <button class="btn-ghost" id="clearSpecFields" type="button">Clear fields</button>
+          <button class="btn-ghost" id="saveSpec" type="button">Save specs for selected instrument</button>
+        </div>
       </div>
     </div>
 
@@ -718,13 +763,6 @@ input.ctrl:focus{border-color:var(--green)}
     </button>
 
     <p class="note" style="text-align:center">Verify broker contract specs in MT5 before placing orders. Excludes commissions, swaps &amp; slippage.</p>
-  </section>
-
-  <section id="favorites" class="hidden">
-    <div class="panel">
-      <div class="panel-head"><h2 class="panel-title">SAVED &amp; FAVOURITE PAIRS</h2></div>
-      <div id="favoritesList"></div>
-    </div>
   </section>
 
   <section id="specs" class="hidden">
@@ -751,7 +789,7 @@ input.ctrl:focus{border-color:var(--green)}
         <h2 class="panel-title">ECONOMIC CALENDAR</h2>
         <button class="btn-ghost" id="newsRefresh" type="button" style="padding:5px 10px;font-size:11.5px">Refresh</button>
       </div>
-      <p class="news-intro">This week's economic releases and market holidays. Times are shown in your device's local time.</p>
+      <p class="news-intro">This week's scheduled releases, grouped by day. Times are shown in your device's local time.</p>
       <div class="news-toolbar">
         <div class="field">
           <label for="newsFilter">Show events</label>
@@ -767,13 +805,13 @@ input.ctrl:focus{border-color:var(--green)}
         </div>
         <div class="news-legend">
           <span><i class="impact-dot high"></i> High</span>
-          <span><i class="impact-dot medium"></i> Medium</span><span><i class="impact-dot low"></i> Low</span>
+          <span><i class="impact-dot medium"></i> Medium</span>
           <span><i class="impact-dot holiday"></i> Holiday</span>
         </div>
       </div>
       <div class="news-status" id="newsStatus" role="status">Calendar has not been loaded yet.</div>
       <div id="newsEvents" class="news-events"><div class="empty">Open this tab to load the economic calendar.</div></div>
-      <p class="news-source">Source: Forex Factory weekly JSON mirror (third-party public feed; current week only). Verify critical event times with the official release source.</p>
+      <p class="news-source">Source: Forex Factory public weekly JSON feed via Cloudflare Worker proxy. Low-impact events are hidden. Verify critical event times with the official release source.</p>
     </div>
   </section>
 </main>
@@ -799,9 +837,9 @@ input.ctrl:focus{border-color:var(--green)}
   <div>
     <div class="mild-warn-title">
       <span>⚠</span>
-      <span>Lot Size Above 0.8% Account Threshold</span>
+      <span id="mildLotWarningTitle">Risk Threshold Exceeded</span>
     </div>
-    <div class="mild-warn-body" id="mildLotWarningText">Calculated lot size exceeds 0.8% of your account balance.</div>
+    <div class="mild-warn-body" id="mildLotWarningText">Calculated risk exceeds your selected alert threshold.</div>
   </div>
   <button type="button" class="mild-warn-close" id="dismissLotWarning">OK</button>
 </div>
@@ -814,6 +852,9 @@ const key = 'mt5ps_v1';
 let store = JSON.parse(localStorage.getItem(key) || '{"specs":{},"history":[],"customPairs":[],"favorites":[]}');
 store.customPairs = store.customPairs || [];
 store.favorites = store.favorites || [];
+store.specs = store.specs || {};
+store.settings = store.settings || {};
+if (!Number.isFinite(Number(store.settings.riskAlertThreshold))) store.settings.riskAlertThreshold = 0.8;
 let lastWarnKey = '';
 let warnHideTimer = null;
 
@@ -829,6 +870,20 @@ function showMildLotWarning(msg, dedupKey = '') {
   warnHideTimer = setTimeout(() => el.classList.remove('show'), 5500);
 }
 $('dismissLotWarning').onclick = () => $('mildLotWarning').classList.remove('show');
+const riskAlertInput = $('riskAlertThreshold');
+riskAlertInput.value = String(store.settings.riskAlertThreshold);
+riskAlertInput.addEventListener('change', () => {
+  const value = Number(riskAlertInput.value);
+  if (!Number.isFinite(value) || value < 0.05 || value > 10) {
+    riskAlertInput.value = String(store.settings.riskAlertThreshold);
+    return;
+  }
+  store.settings.riskAlertThreshold = value;
+  save();
+  lastWarnKey = '';
+  $('mildLotWarning').classList.remove('show');
+  runCalculation(true);
+});
 
 /* Instrument Catalog */
 const CATALOG = {
@@ -1030,7 +1085,7 @@ function normalizeCalendarEvent(ev, index) {
   const title = String(ev.title || ev.event || 'Economic event');
   const impactRaw = String(ev.impact || '').toLowerCase();
   const holiday = /holiday|bank closed|market closed|banking holiday/i.test(title) || impactRaw.includes('holiday');
-  let impact = 'medium';
+  let impact = 'low';
   if (holiday) impact = 'holiday';
   else if (impactRaw === 'high' || impactRaw === 'red' || impactRaw === '3') impact = 'high';
   else if (impactRaw === 'medium' || impactRaw === 'yellow' || impactRaw === '2') impact = 'medium';
@@ -1061,9 +1116,8 @@ function renderEconomicNews() {
   if (!list) return;
   const filter = $('newsFilter')?.value || 'ACTIVE';
   const watched = getCalendarCurrencies();
-  const now = Date.now();
   const filtered = calendarEvents.filter(ev => {
-    if (!ev.date || ev.date.getTime() < now - 60 * 60 * 1000) return false;
+    if (!ev.date || ev.impact === 'low') return false;
     if (filter === 'ALL') return true;
     if (filter === 'ACTIVE') return watched.has(ev.currency) || ev.currency === 'All';
     if (filter === 'Other') return !['USD','EUR','GBP','JPY','AUD','NZD','CAD','CHF','CNY'].includes(ev.currency);
@@ -1072,28 +1126,42 @@ function renderEconomicNews() {
 
   if (!filtered.length) {
     list.innerHTML = calendarLoadedAt
-      ? '<div class="news-empty">No upcoming events match this filter in the available calendar feed.</div>'
+      ? '<div class="news-empty">No high- or medium-impact events or holidays match this filter in the current weekly feed.</div>'
       : '<div class="news-empty">Calendar data is not available yet. Try refreshing when connected to the internet.</div>';
     return;
   }
 
-  list.innerHTML = filtered.map(ev => {
-    const dateLabel = ev.date.toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric'});
-    const timeLabel = ev.date.toLocaleTimeString(undefined, {hour:'2-digit', minute:'2-digit'});
-    const impactLabel = ev.impact === 'high' ? 'HIGH' : ev.impact === 'holiday' ? 'HOLIDAY' : ev.impact === 'medium' ? 'MEDIUM' : 'LOW';
-    const details = [
-      ev.actual != null && ev.actual !== '' ? `Actual: ${ev.actual}` : '',
-      ev.forecast != null && ev.forecast !== '' ? `Forecast: ${ev.forecast}` : '',
-      ev.previous != null && ev.previous !== '' ? `Previous: ${ev.previous}` : ''
-    ].filter(Boolean).join(' · ');
-    return `<article class="news-event">
-      <div class="news-event-date">${escapeNewsText(dateLabel)}<br>${escapeNewsText(timeLabel)}</div>
-      <div class="news-event-main">
-        <div class="news-event-meta"><span class="news-currency">${escapeNewsText(ev.currency || '—')}</span><span class="news-impact ${ev.impact}">${impactLabel}</span></div>
-        <div class="news-event-title">${escapeNewsText(ev.title)}</div>
-        ${details ? `<div class="news-event-details">${escapeNewsText(details)}</div>` : ''}
-      </div>
-    </article>`;
+  const dayKey = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const groups = new Map();
+  filtered.forEach(ev => {
+    const key = dayKey(ev.date);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(ev);
+  });
+
+  list.innerHTML = [...groups.entries()].map(([key, events]) => {
+    const heading = events[0].date.toLocaleDateString(undefined, {weekday:'long', month:'long', day:'numeric'});
+    const rows = events.map(ev => {
+      const timeLabel = ev.date.toLocaleTimeString(undefined, {hour:'2-digit', minute:'2-digit'});
+      const impactLabel = ev.impact === 'high' ? 'HIGH' : ev.impact === 'holiday' ? 'HOLIDAY' : 'MEDIUM';
+      const details = [
+        ev.actual != null && ev.actual !== '' ? `Actual ${ev.actual}` : '',
+        ev.forecast != null && ev.forecast !== '' ? `Forecast ${ev.forecast}` : '',
+        ev.previous != null && ev.previous !== '' ? `Previous ${ev.previous}` : ''
+      ].filter(Boolean).join('  ·  ');
+      return `<div class="ff-calendar-row ${ev.impact === 'holiday' ? 'is-holiday' : ''}">
+        <div class="ff-time num">${escapeNewsText(timeLabel)}</div>
+        <div class="ff-currency">${escapeNewsText(ev.currency || '—')}</div>
+        <div class="ff-impact"><span class="news-impact ${ev.impact}">${impactLabel}</span></div>
+        <div class="ff-event">
+          <div class="ff-event-title">${escapeNewsText(ev.title)}</div>
+          ${details ? `<div class="ff-event-details">${escapeNewsText(details)}</div>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+    return `<section class="ff-day"><div class="ff-day-heading">${escapeNewsText(heading)}</div>
+      <div class="ff-calendar-head"><span>TIME</span><span>CCY</span><span>IMPACT</span><span>EVENT / RESULTS</span></div>
+      ${rows}</section>`;
   }).join('');
 }
 
@@ -1364,10 +1432,9 @@ function loadSpec() {
 
 function showTab(t) {
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
-  ['calc','favorites','specs','history','news'].forEach(x => $(x).classList.toggle('hidden', x !== t));
+  ['calc','specs','history','news'].forEach(x => $(x).classList.toggle('hidden', x !== t));
   if (t === 'specs') renderSpecs();
   if (t === 'history') renderHistory();
-  if (t === 'favorites') renderFavorites();
   if (t === 'news') loadEconomicNews();
 }
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => showTab(b.dataset.tab));
@@ -1623,6 +1690,12 @@ $('sl').oninput = () => { updateSlGauge(); runCalculation(true); };
 fields.forEach(k => $(k).addEventListener('input', () => { updateSpecSummary(); runCalculation(true); }));
 fields.forEach(k => $(k).addEventListener('change', () => { updateSpecSummary(); runCalculation(true); }));
 
+$('clearSpecFields').onclick = () => {
+  fields.forEach(k => $(k).value = '');
+  updateSpecSummary();
+  resetHeroIdle();
+};
+
 $('saveSpec').onclick = () => {
   const selected = currentSelection();
   if (!selected) return alert('Select a valid instrument first.');
@@ -1748,17 +1821,19 @@ async function runCalculation(silent = false) {
   $('teleLoss').textContent = `${actual.toFixed(2)} ${cur}`;
   $('teleStop').textContent = `${stopDist.toFixed(stopDist < 1 ? 5 : 2)} pts`;
 
-  const lotThreshold = bal * 0.008;
-  if (rounded > lotThreshold) {
+  const alertThreshold = Number(store.settings?.riskAlertThreshold ?? 0.8);
+  const effectiveRiskPct = (actual / bal) * 100;
+  if (effectiveRiskPct > alertThreshold + 1e-9) {
+    $('mildLotWarningTitle').textContent = `Risk Above ${alertThreshold.toFixed(2)}% Alert`;
     showMildLotWarning(
-      `${lotText} lots is above 0.8% of your ${bal.toLocaleString()} ${cur} account (${lotThreshold.toFixed(4)}).`,
-      `${sym()}_${lotText}_${bal}`
+      `This calculation risks ${effectiveRiskPct.toFixed(2)}% of your ${bal.toLocaleString()} ${cur} account, above your ${alertThreshold.toFixed(2)}% alert setting.`,
+      `${sym()}_${lotText}_${bal}_${effectiveRiskPct.toFixed(3)}_${alertThreshold}`
     );
   }
 
   const copyBtn = $('copyResult');
   copyBtn.classList.remove('hidden');
-  const summaryStr = `${sym()} ${direction.toUpperCase()} (LIMIT) | ${lotText} lots | Risk ${actual.toFixed(2)} ${cur} | Entry ${entry} | SL ${sl}`;
+  const summaryStr = `${sym()} ${direction.toUpperCase()} | ${lotText} lots | Risk ${actual.toFixed(2)} ${cur} | Entry ${entry} | SL ${sl}`;
   copyBtn.onclick = () => {
     navigator.clipboard?.writeText(summaryStr);
     copyBtn.textContent = 'Copied ✓';
@@ -1770,7 +1845,7 @@ async function runCalculation(silent = false) {
       date: new Date().toISOString(),
       symbol: sym(),
       direction,
-      entryMode: 'limit',
+      entryMode: 'manual',
       entry,
       sl,
       lot: rounded,
@@ -1790,22 +1865,48 @@ async function runCalculation(silent = false) {
 $('calculate').onclick = () => runCalculation(false);
 
 function renderSpecs() {
-  let entries = Object.entries(store.specs);
+  const entries = Object.entries(store.specs || {});
   $('specList').innerHTML = entries.length ? entries.map(([s, v]) => `
-    <div class="list-row">
-      <div>
-        <b>${s}</b>
-        <div class="list-sub num">Tick ${v.tickSize} · Val ${v.tickValue} ${v.tickCurrency} · Contract ${v.contractSize} · Step ${v.step} · Min/Max ${v.minVol}–${v.maxVol}</div>
+    <div class="list-row spec-list-row">
+      <div class="spec-list-info">
+        <b>${escapeNewsText(s)}</b>
+        <div class="list-sub num">Tick ${escapeNewsText(v.tickSize)} · Val ${escapeNewsText(v.tickValue)} ${escapeNewsText(v.tickCurrency)} · Contract ${escapeNewsText(v.contractSize)} · Step ${escapeNewsText(v.step)} · Min/Max ${escapeNewsText(v.minVol)}–${escapeNewsText(v.maxVol)}</div>
+      </div>
+      <div class="spec-row-actions">
+        <button class="btn-ghost" type="button" data-edit-spec="${escapeNewsText(s)}">Edit</button>
+        <button class="btn-danger-ghost" type="button" data-clear-spec="${escapeNewsText(s)}">Clear</button>
       </div>
     </div>
   `).join('') : '<div class="empty">No saved broker specifications yet.</div>';
+
+  $('specList').querySelectorAll('[data-edit-spec]').forEach(btn => {
+    btn.onclick = () => {
+      selectInstrument(btn.dataset.editSpec, false);
+      showTab('calc');
+      toggleDrawer(true);
+    };
+  });
+  $('specList').querySelectorAll('[data-clear-spec]').forEach(btn => {
+    btn.onclick = () => {
+      const symbol = btn.dataset.clearSpec;
+      if (!confirm(`Clear saved broker specifications for ${symbol}?`)) return;
+      delete store.specs[symbol];
+      save();
+      if (sym() === symbol) {
+        fields.forEach(k => $(k).value = '');
+        updateSpecSummary();
+        resetHeroIdle();
+      }
+      renderSpecs();
+    };
+  });
 }
 
 function renderHistory() {
   $('historyList').innerHTML = store.history.length ? store.history.map(r => `
     <div class="list-row">
       <div>
-        <b>${r.symbol} · <span style="color:${r.direction === 'short' ? 'var(--red)' : 'var(--green)'}">${(r.direction || '').toUpperCase()}</span> <span style="font-size:10.5px;color:var(--muted)">(LIMIT)</span></b>
+        <b>${r.symbol} · <span style="color:${r.direction === 'short' ? 'var(--red)' : 'var(--green)'}">${(r.direction || '').toUpperCase()}</span></b>
         <div class="list-sub num">${new Date(r.date).toLocaleString()} · Entry ${r.entry} · SL ${r.sl}</div>
         <div class="list-sub num">Risk ${r.actual.toFixed(2)} ${r.currency} (${r.riskPct}%) · Bal ${r.balance}</div>
       </div>

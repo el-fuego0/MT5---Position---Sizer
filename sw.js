@@ -1,4 +1,4 @@
-const CACHE = 'mt5-position-sizer-v20';
+const CACHE = 'mt5-position-sizer-v21';
 const ASSETS = [
   './',
   './index.html',

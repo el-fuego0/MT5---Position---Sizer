@@ -1,46 +1,46 @@
-# El_fuego's MT5 Position Sizer (v20)
+# El_fuego's MT5 Position Sizer (v21)
 
-A mobile-friendly, installable MT5 position-size calculator. This update keeps the existing calculator and removes the online quote strip, price reload and “Use Price” controls. Enter your own Entry Price and Stop Loss; the calculator sizes the position from the broker specifications and risk settings already in the app.
+A mobile-friendly, installable MT5 position-size calculator. This update preserves the existing calculator and visual identity while making targeted usability improvements.
 
-## What's updated in v20
+## What's updated in v21
 
-- Removed the online current-price display, quote refresh, cached quote data and “Use Price” action. No online price is inserted into Entry Price.
-- Entry Price and Stop Loss remain manual inputs. The calculator remains independent of the news panel.
-- Added a separate Economic Calendar tab with high-impact events (red), medium-impact events (amber), low-impact events (neutral) and bank/market holidays (blue, where classified by the feed).
-- Added active-instrument and saved-instrument currency filtering, plus all-currency and individual-currency filters.
-- Event times are converted to the device's local time. The calendar has a refresh control and 15-minute caching.
-- Preserved the existing saved pairs, broker specifications, calculation history, favorites, custom instrument search and calculator layout.
-- Updated the PWA service-worker cache revision.
+- Keeps the calculator manual: enter the price you intend to use (market or pending/limit) and the stop loss. No live quote is inserted into either field and no deviation-protection workflow is added.
+- Economic calendar is presented in a Forex Factory-style weekly table, grouped by day, with time, currency, impact, event and available actual/forecast/previous values.
+- High-impact (red), medium-impact (yellow) and bank-holiday events are displayed. Low-impact events are hidden.
+- The calendar filters by the active instrument and saved instruments, all currencies, or an individual currency.
+- Calendar times use the device's local timezone. Refresh and 15-minute caching remain available, with local saved-calendar fallback when offline.
+- Risk warning threshold is user-adjustable (0.05%–10%) and saved on the device. The warning is non-blocking.
+- The risk warning now compares the calculated monetary loss as a percentage of account balance; it no longer compares lot count to a cash threshold.
+- Broker specifications can be edited by selecting Edit in the saved-specifications list, cleared individually, or cleared from the current editor before saving.
+- Removed the separate Saved Pairs tab because favourites and saved custom pairs remain accessible through the instrument picker.
+- Preserved the core sizing engine, broker specification fields, favorites/custom symbol search, history, risk presets and existing design.
+- Updated the service-worker cache revision.
 
 ## Economic calendar source and limitations
 
-The calendar uses the public weekly JSON feed:
+The calendar uses:
 
 `https://nfs.faireconomy.media/ff_calendar_thisweek.json`
 
-The feed is a third-party public mirror associated with the Forex Factory calendar, not an official supported Forex Factory API. It covers the current calendar week, is not a tick-by-tick live market feed, and can be temporarily unavailable or delayed. The Worker proxies it through the same origin to avoid browser CORS restrictions and caches it for 15 minutes. The app also keeps a local copy for offline fallback.
+This is a publicly accessible third-party weekly JSON mirror associated with Forex Factory, not an official supported Forex Factory API. It provides the current week only; this build does not claim to provide a full-month or next-month calendar. It includes event title, currency, scheduled date/time, impact, forecast and previous values when available. Actual values are shown if the feed supplies them.
 
-The impact classification is supplied by the feed. Holiday display depends on the feed's own holiday classification/title. Always verify important release times and holidays with the relevant central bank, statistical agency, or exchange.
+The Cloudflare Worker proxies the feed through the same origin to avoid browser CORS restrictions and caches it for 15 minutes. The app also keeps a local copy for offline fallback. Low-impact events are excluded from display. Bank-holiday display depends on the feed's own classification/title. Confirm critical event times and market closures with the relevant official publisher or exchange.
 
 ## Active files
 
-- `index.html` — active application, including calculator and economic-calendar interface.
+- `index.html` — active application, calculator and economic-calendar interface.
 - `_worker.js` — same-origin calendar proxy and static-asset fallback.
 - `wrangler.jsonc` — Cloudflare Workers Static Assets configuration.
-- `.assetsignore` — prevents deployment-only and legacy source files from being published as website assets.
+- `.assetsignore` — deployment asset exclusions.
 - `select-ui.js`, `sw.js`, `manifest.json`, `icon-192.png`, `icon-512.png` — UI controls, PWA service worker, manifest and icons.
 
-The repository's old `app.js`, `offline-limit-sizer.js`, `offline-sizer-search.js` and `style.css` are retained in the ZIP for reference, but are not loaded by the active `index.html` and are excluded from the deployment asset bundle.
+The legacy `app.js`, `offline-limit-sizer.js`, `offline-sizer-search.js` and `style.css` files are retained for reference and are not loaded by the active `index.html`.
 
-## Deploying to Cloudflare Workers
-
-This ZIP now includes a Worker entry point because the calendar provider does not allow browser-side cross-origin reads.
+## Deploying to Cloudflare
 
 1. Extract the ZIP.
-2. Deploy the extracted project with Wrangler from the project folder:
-   `npx wrangler deploy`
-3. The configuration targets the existing Worker name `mt5---position---sizer`. Confirm that this is the intended Worker before deploying. Do not deploy if you want to keep the current production Worker unchanged.
+2. Review the project before deployment.
+3. Deploy from the project directory using `npx wrangler deploy`.
+4. Confirm `wrangler.jsonc` points to the intended Worker name before deployment.
 
-The `wrangler.jsonc` file serves the existing static app files and runs `_worker.js` for `/api/*` requests. No calendar API key or paid subscription is required for this feed.
-
-If you use a different Worker name, change the `name` value in `wrangler.jsonc` before deployment. Do not upload `_worker.js` as a normal public asset or deploy only `index.html`; the news proxy requires the Worker route.
+The `/api/news` route requires `_worker.js`. Do not deploy only `index.html`. No API key or paid subscription is required for the current weekly feed.
