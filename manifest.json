@@ -4,8 +4,8 @@
   "description": "Precision MT5 position size and risk calculator with manual market or pending-order entry.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#070c14",
-  "theme_color": "#070c14",
+  "background_color": "#0b1118",
+  "theme_color": "#0b1118",
   "icons": [
     {
       "src": "icon-192.png",

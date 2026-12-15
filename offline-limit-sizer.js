@@ -1,5 +1,4 @@
 const CUSTOM_PAIRS_KEY = "sizer_custom_pairs_v1";
-const NEWS_STORAGE_KEY = "sizer_calendar_cache_v1";
 
 export const DEFAULT_PAIRS = [
   { id: "btcusd", symbol: "BTCUSD", name: "Bitcoin / US Dollar", type: "crypto", pipOrStep: 1, pipValuePerLot: 1 },
@@ -150,73 +149,3 @@ export function calculateLimitLot({
   };
 }
 
-// Fetches live Red (high), Yellow (medium/low), and Bank Holiday events
-// for currencies in your pairs, with automatic localStorage fallback.
-export async function loadPairEconomicNews({
-  endpoint = "/api/news",
-  pairs = getSavedPairs(),
-  impactFilter = "all", // "all" | "red" | "yellow" | "holiday"
-  currencyFilter = "ALL",
-  timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
-}) {
-  const watched = getWatchedCurrencies(pairs);
-  let payload = null;
-  let offlineFallback = false;
-
-  if (navigator.onLine) {
-    try {
-      const qs = encodeURIComponent(watched.join(","));
-      const res = await fetch(`${endpoint}?currencies=${qs}`, { cache: "no-store" });
-      if (res.ok) {
-        payload = await res.json();
-        localStorage.setItem(NEWS_STORAGE_KEY, JSON.stringify(payload));
-      }
-    } catch {
-      // Fall back to cached news below
-    }
-  }
-
-  if (!payload) {
-    offlineFallback = true;
-    try {
-      payload = JSON.parse(localStorage.getItem(NEWS_STORAGE_KEY) || "null");
-    } catch {
-      payload = null;
-    }
-  }
-
-  const rawEvents = Array.isArray(payload?.events) ? payload.events : [];
-  const watchedSet = new Set(watched);
-
-  const items = rawEvents
-    .filter((ev) => watchedSet.has(String(ev.currency || "").toUpperCase()))
-    .filter((ev) => (impactFilter === "all" ? true : ev.tag === impactFilter))
-    .filter((ev) =>
-      currencyFilter === "ALL" ? true : String(ev.currency || "").toUpperCase() === currencyFilter
-    )
-    .map((ev) => {
-      const date = new Date(ev.timeUtc);
-      const localTime =
-        ev.tag === "holiday" || Number.isNaN(date.getTime())
-          ? "All Day"
-          : new Intl.DateTimeFormat(undefined, {
-              timeZone,
-              month: "short",
-              day: "numeric",
-              hour: "2-digit",
-              minute: "2-digit"
-            }).format(date);
-
-      return {
-        ...ev,
-        localTime
-      };
-    });
-
-  return {
-    watchedCurrencies: watched,
-    updatedAt: payload?.updatedAt || null,
-    offlineFallback,
-    events: items
-  };
-}

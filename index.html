@@ -312,25 +312,6 @@ input.ctrl:focus{border-color:var(--green)}
 .pill-box.long .dir-toggle{color:var(--green)}
 .pill-box.short .dir-toggle{color:var(--red)}
 
-/* SL Distance Bar */
-.sl-gauge-wrap{
-  display:flex;flex-direction:column;justify-content:center;gap:6px;
-  background:var(--surface-2);border:1px solid var(--line);
-  border-radius:10px;padding:7px 10px;min-height:40px;
-}
-.sl-gauge-top{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-}
-.sl-gauge-title{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
-.sl-gauge-label{font-size:12px;font-weight:750;color:var(--txt);white-space:nowrap;text-align:right}
-.sl-gauge-track{
-  width:100%;height:4px;border-radius:999px;background:#1c293d;overflow:hidden;
-}
-.sl-gauge-fill{
-  height:100%;width:0%;border-radius:999px;
-  background:var(--green);
-  transition:width .2s ease;
-}
 
 .drawer-toggle{
   width:100%;border:0;background:transparent;color:var(--txt);
@@ -449,30 +430,6 @@ input.ctrl:focus{border-color:var(--green)}
   .trade-pills{grid-template-columns:1fr}
 }
 
-.news-intro{color:var(--muted);font-size:12px;line-height:1.55;margin:-4px 0 12px}
-.news-toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:10px}
-.news-toolbar .field{margin:0}
-.news-toolbar select{width:100%}
-.news-legend{display:flex;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:10.5px}
-.news-legend span{display:inline-flex;align-items:center;gap:5px}
-.impact-dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:#64748b}
-.impact-dot.high{background:#ef4444}.impact-dot.medium{background:#eab308}.impact-dot.low{background:#64748b}.impact-dot.holiday{background:#60a5fa}
-.news-status{font-size:11px;color:var(--muted);padding:8px 10px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
-.news-events{display:grid;gap:8px}
-.news-event{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
-.news-event-date{font-size:10px;color:var(--muted);font-weight:700;line-height:1.5}
-.news-event-main{min-width:0}
-.news-event-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px;font-size:10px;color:var(--muted)}
-.news-currency{font-weight:800;color:var(--txt)}
-.news-impact{font-size:9px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:4px;background:#334155;color:#e2e8f0}
-.news-impact.high{background:#7f1d1d;color:#fecaca}
-.news-impact.medium{background:#713f12;color:#fde68a}
-.news-impact.holiday{background:#1e3a8a;color:#bfdbfe}
-.news-event-title{font-size:12px;font-weight:700;color:var(--txt);line-height:1.4;overflow-wrap:anywhere}
-.news-event-details{font-size:10px;color:var(--muted);margin-top:5px}
-.news-empty{padding:18px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:9px}
-.news-source{font-size:10px;color:var(--muted);line-height:1.5;margin:12px 0 0}
-@media(min-width:520px){.news-toolbar{grid-template-columns:minmax(0,1fr) auto;align-items:end}.news-legend{padding-bottom:10px}}
 
 /* Focused usability refinements — preserve the existing dark visual system */
 .risk-alert-setting{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
@@ -483,34 +440,71 @@ input.ctrl:focus{border-color:var(--green)}
 .spec-list-info{min-width:0;flex:1}
 .spec-row-actions{display:flex;gap:6px;flex:none}
 .spec-row-actions button{padding:6px 9px;font-size:10.5px}
-.ff-day{margin-top:12px;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--surface-2)}
-.ff-day:first-child{margin-top:0}
-.ff-day-heading{padding:10px 12px;background:var(--surface-3);color:var(--txt);font-size:12px;font-weight:800;letter-spacing:.25px}
-.ff-calendar-head,.ff-calendar-row{display:grid;grid-template-columns:62px 48px 66px minmax(0,1fr);gap:8px;align-items:start}
-.ff-calendar-head{padding:7px 10px;background:#0a111c;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.55px}
-.ff-calendar-row{padding:9px 10px;border-top:1px solid var(--line);font-size:11px}
-.ff-calendar-row:nth-child(even){background:#ffffff03}
-.ff-time{color:var(--muted);font-weight:700}
-.ff-currency{color:#c6d5e8;font-weight:800}
-.ff-event{min-width:0}
-.ff-event-title{color:var(--txt);font-weight:650;line-height:1.35;overflow-wrap:anywhere}
-.ff-event-details{margin-top:3px;color:var(--muted);font-size:10px;line-height:1.4;overflow-wrap:anywhere}
-.ff-calendar-row.is-holiday{background:#152033}
-.news-impact{display:inline-flex;align-items:center;border-radius:4px;padding:2px 5px;font-size:8.5px;font-weight:850;letter-spacing:.35px;white-space:nowrap}
-.news-impact.high{background:#3b171d;color:#ff7c88}
-.news-impact.medium{background:#3b2c14;color:#f7c66c}
-.news-impact.holiday{background:#182d48;color:#8fc1ff}
-@media(max-width:390px){
-  .ff-calendar-head,.ff-calendar-row{grid-template-columns:49px 38px 55px minmax(0,1fr);gap:5px;padding-left:7px;padding-right:7px}
-  .ff-calendar-head{font-size:8px}
-  .ff-event-title{font-size:10.5px}
-  .ff-event-details{font-size:9.5px}
-  .spec-row-actions button{padding:5px 7px}
-}
 
 /* Quick-glance emphasis for the two most-used account inputs */
 #balance{font-size:17px!important;font-weight:850!important;letter-spacing:.1px}
 .input-combo:has(#balance){border-color:var(--line-strong);background:var(--surface-3)}
+
+
+/* FINAL VISUAL SYSTEM — calm contrast, consistent sizing, no layout jumps */
+:root{
+  color-scheme:dark;
+  --bg:#0b1118;
+  --surface:#111a24;
+  --surface-2:#172330;
+  --surface-3:#1d2c3a;
+  --line:#263746;
+  --line-strong:#385064;
+  --muted:#9aabba;
+  --txt:#f1f5f7;
+  --green:#55d6a5;
+  --green-dim:#173a31;
+  --red:#f07b83;
+  --red-dim:#3a2027;
+  --amber:#e9b96c;
+  --blue:#83b7e8;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+html{background:var(--bg);text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{background:var(--bg);font-family:var(--sans);line-height:1.5;}
+.wrap{padding-top:16px;}
+.hero-card{background:#14231f;border-color:#315448;box-shadow:0 8px 24px #0003;transition:none}
+.hero-card.is-error{background:#2a1b21;border-color:#69404a;box-shadow:0 8px 24px #0003}
+.hero-lots{text-shadow:none;color:var(--green)}
+.status-pill{background:#121d27;border-color:var(--line);letter-spacing:.55px}
+.status-dot,.status-dot.offline{box-shadow:none}
+.tabs{grid-template-columns:repeat(3,minmax(0,1fr));background:#101923;border-color:var(--line);}
+.tab{font-size:11px;padding:9px 4px;transition:none}
+.tab.active{background:#263747;color:#f5f8fa;box-shadow:none}
+.panel{background:var(--surface);border-color:var(--line);border-radius:14px;box-shadow:0 3px 12px #0002}
+.panel-title{color:#d5e0e7;letter-spacing:.65px}
+.input-combo,input.ctrl,.pill-box,.sl-distance-readout,.seg-bar,.risk-box{background:var(--surface-2);border-color:var(--line);}
+.input-combo:focus-within,input.ctrl:focus{border-color:#55d6a5}
+#balance{font-size:17px!important;font-weight:800!important}
+.input-combo:has(#balance){background:#1b2b38;border-color:#40596b}
+.primary-cta{background:#55d6a5;color:#09251b;box-shadow:none;border-radius:11px;transition:filter .12s}
+.primary-cta:hover{filter:brightness(1.04)}
+.seg-btn.active{background:#173a31;border-color:#376d5b;color:#72e3b7}
+.pill-box.long{background:#152b26;border-color:#315c4c}
+.pill-box.short,.pill-box.sl-box{background:#2b1d23;border-color:#65404a}
+.pill-box.long .pill-tag{color:#8ce2bd}
+.pill-box.short .pill-tag,.pill-box.sl-box .pill-tag{color:#f19aa1}
+.sl-distance-readout{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;min-height:40px;border:1px solid var(--line);border-radius:10px;}
+.sl-gauge-title{font-size:10px;font-weight:800;letter-spacing:.45px;color:var(--muted);white-space:nowrap}
+.sl-gauge-label{font-size:12px;font-weight:750;color:#dce8ed;white-space:normal;text-align:right;overflow-wrap:anywhere}
+.sl-help{color:var(--blue);font-size:12px}
+.copy-pill{background:#19372e;border-color:#376b58;color:#75e2b8}
+.btn-ghost{background:var(--surface-2);border-color:var(--line-strong)}
+.mild-warn-toast{background:#2a2418;border-color:#765d31;box-shadow:0 10px 28px #0006}
+.modal-sheet{background:#121d28;border-color:#344858;box-shadow:0 18px 55px #0009;animation:none}
+.instrument-option.selected{background:#19372e;border-color:#4c8d72}
+.instrument-option:hover{background:#1d2c3a}
+*{scrollbar-color:#3a4c5c #111a24}
+button,input,select{font-family:var(--sans)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #83b7e8;outline-offset:2px}
+@media(max-width:390px){.wrap{padding-left:11px;padding-right:11px}.panel{padding:12px}.hero-lots{font-size:32px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -564,7 +558,7 @@ input.ctrl:focus{border-color:var(--green)}
         <span class="tele-val num" id="teleLoss">—</span>
       </div>
       <div class="tele-item">
-        <span class="tele-label">Stop:</span>
+        <span class="tele-label">SL Gap:</span>
         <span class="tele-val num" id="teleStop">Enter prices</span>
       </div>
     </div>
@@ -574,7 +568,6 @@ input.ctrl:focus{border-color:var(--green)}
     <button class="tab active" data-tab="calc" type="button">Calculator</button>
     <button class="tab" data-tab="specs" type="button">Broker Specs</button>
     <button class="tab" data-tab="history" type="button" id="historyTabBtn">History</button>
-    <button class="tab" data-tab="news" type="button">News</button>
   </nav>
 
   <section id="calc">
@@ -704,14 +697,9 @@ input.ctrl:focus{border-color:var(--green)}
           <input id="sl" class="num" type="number" step="any" placeholder="Stop price">
         </div>
 
-        <div class="sl-gauge-wrap" title="Distance between Entry and Stop Loss">
-          <div class="sl-gauge-top">
-            <span class="sl-gauge-title">SL Distance</span>
-            <span class="sl-gauge-label num" id="slDistBadge">—</span>
-          </div>
-          <div class="sl-gauge-track">
-            <div class="sl-gauge-fill" id="slGaugeFill"></div>
-          </div>
+        <div class="sl-distance-readout" title="The absolute price difference between your entry and stop-loss price. It helps determine your position size.">
+          <span class="sl-gauge-title">SL GAP <span class="sl-help" aria-label="Price difference between entry and stop loss">ⓘ</span></span>
+          <span class="sl-gauge-label num" id="slDistBadge">Enter entry + SL</span>
         </div>
       </div>
     </div>
@@ -783,37 +771,6 @@ input.ctrl:focus{border-color:var(--green)}
     </div>
   </section>
 
-  <section id="news" class="hidden">
-    <div class="panel">
-      <div class="panel-head">
-        <h2 class="panel-title">ECONOMIC CALENDAR</h2>
-        <button class="btn-ghost" id="newsRefresh" type="button" style="padding:5px 10px;font-size:11.5px">Refresh</button>
-      </div>
-      <p class="news-intro">This week's scheduled releases, grouped by day. Times are shown in your device's local time.</p>
-      <div class="news-toolbar">
-        <div class="field">
-          <label for="newsFilter">Show events</label>
-          <select id="newsFilter" class="ctrl">
-            <option value="ACTIVE">Active + saved instruments</option>
-            <option value="ALL">All currencies</option>
-            <option value="USD">USD</option><option value="EUR">EUR</option>
-            <option value="GBP">GBP</option><option value="JPY">JPY</option>
-            <option value="AUD">AUD</option><option value="NZD">NZD</option>
-            <option value="CAD">CAD</option><option value="CHF">CHF</option>
-            <option value="CNY">CNY</option><option value="Other">Other currencies</option>
-          </select>
-        </div>
-        <div class="news-legend">
-          <span><i class="impact-dot high"></i> High</span>
-          <span><i class="impact-dot medium"></i> Medium</span>
-          <span><i class="impact-dot holiday"></i> Holiday</span>
-        </div>
-      </div>
-      <div class="news-status" id="newsStatus" role="status">Calendar has not been loaded yet.</div>
-      <div id="newsEvents" class="news-events"><div class="empty">Open this tab to load the economic calendar.</div></div>
-      <p class="news-source">Source: Forex Factory public weekly JSON feed via Cloudflare Worker proxy. Low-impact events are hidden. Verify critical event times with the official release source.</p>
-    </div>
-  </section>
 </main>
 
 <!-- Centered Search & Instrument Picker -->
@@ -1043,189 +1000,11 @@ window.addEventListener('offline', updateNetStatus);
 updateNetStatus();
 
 
-/* Economic calendar: public Forex Factory weekly JSON feed.
-   This is separate from the calculator and never changes entry/SL values. */
-const NEWS_CACHE_KEY = 'mt5ps_economic_calendar_v1';
-const NEWS_FEEDS = ['/api/news'];
-let calendarEvents = [];
-let calendarLoadedAt = 0;
-let calendarLoading = false;
-
-function escapeNewsText(value) {
+function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({
     '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
   })[ch]);
 }
-
-function currencySetForSymbol(symbol) {
-  const s = String(symbol || '').toUpperCase().replace(/[^A-Z]/g, '');
-  const set = new Set();
-  const known = ['USD','EUR','GBP','JPY','AUD','NZD','CAD','CHF','CNY','CNH','SGD','HKD','ZAR','MXN','TRY','SEK','NOK','DKK','PLN','HUF','CZK'];
-  if (/^[A-Z]{6}$/.test(s) && known.includes(s.slice(0,3)) && known.includes(s.slice(3,6))) {
-    set.add(s.slice(0,3)); set.add(s.slice(3,6));
-  } else {
-    if (s.endsWith('USD') || ['US30','NAS100','US500','USTEC','DXY'].includes(s)) set.add('USD');
-    if (s.endsWith('GBP') || s === 'UK100') set.add('GBP');
-    if (s.endsWith('EUR') || s === 'GER40') set.add('EUR');
-    if (s.endsWith('JPY') || s === 'JPN225') set.add('JPY');
-    if (s.startsWith('XAU') || s.startsWith('XAG') || s.startsWith('BTC') || s.startsWith('ETH')) set.add('USD');
-  }
-  return set;
-}
-
-function getCalendarCurrencies() {
-  const watched = currencySetForSymbol(activeSymbol);
-  (store.favorites || []).forEach(s => currencySetForSymbol(s).forEach(c => watched.add(c)));
-  (store.customPairs || []).forEach(p => currencySetForSymbol(p.symbol || p).forEach(c => watched.add(c)));
-  return watched;
-}
-
-function normalizeCalendarEvent(ev, index) {
-  const currency = String(ev.country || ev.currency || '').toUpperCase();
-  const title = String(ev.title || ev.event || 'Economic event');
-  const impactRaw = String(ev.impact || '').toLowerCase();
-  const holiday = /holiday|bank closed|market closed|banking holiday/i.test(title) || impactRaw.includes('holiday');
-  let impact = 'low';
-  if (holiday) impact = 'holiday';
-  else if (impactRaw === 'high' || impactRaw === 'red' || impactRaw === '3') impact = 'high';
-  else if (impactRaw === 'medium' || impactRaw === 'yellow' || impactRaw === '2') impact = 'medium';
-  else if (impactRaw === 'low' || impactRaw === '1') impact = 'low';
-  const dateValue = ev.date || ev.datetime || ev.time;
-  const date = dateValue ? new Date(dateValue) : null;
-  return {
-    id: String(ev.id || `${currency}-${dateValue || index}-${title}`),
-    currency, title, impact, date,
-    forecast: ev.forecast, previous: ev.previous, actual: ev.actual
-  };
-}
-
-function readCalendarCache() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(NEWS_CACHE_KEY) || 'null');
-    if (saved && Array.isArray(saved.events)) {
-      calendarEvents = saved.events.map((ev, i) => normalizeCalendarEvent(ev, i)).filter(ev => ev.date && !isNaN(ev.date));
-      calendarLoadedAt = Number(saved.updatedAt) || 0;
-      return true;
-    }
-  } catch (_) {}
-  return false;
-}
-
-function renderEconomicNews() {
-  const list = $('newsEvents');
-  if (!list) return;
-  const filter = $('newsFilter')?.value || 'ACTIVE';
-  const watched = getCalendarCurrencies();
-  const filtered = calendarEvents.filter(ev => {
-    if (!ev.date || ev.impact === 'low') return false;
-    if (filter === 'ALL') return true;
-    if (filter === 'ACTIVE') return watched.has(ev.currency) || ev.currency === 'All';
-    if (filter === 'Other') return !['USD','EUR','GBP','JPY','AUD','NZD','CAD','CHF','CNY'].includes(ev.currency);
-    return ev.currency === filter;
-  }).sort((a,b) => a.date - b.date);
-
-  if (!filtered.length) {
-    list.innerHTML = calendarLoadedAt
-      ? '<div class="news-empty">No high- or medium-impact events or holidays match this filter in the current weekly feed.</div>'
-      : '<div class="news-empty">Calendar data is not available yet. Try refreshing when connected to the internet.</div>';
-    return;
-  }
-
-  const dayKey = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  const groups = new Map();
-  filtered.forEach(ev => {
-    const key = dayKey(ev.date);
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(ev);
-  });
-
-  list.innerHTML = [...groups.entries()].map(([key, events]) => {
-    const heading = events[0].date.toLocaleDateString(undefined, {weekday:'long', month:'long', day:'numeric'});
-    const rows = events.map(ev => {
-      const timeLabel = ev.date.toLocaleTimeString(undefined, {hour:'2-digit', minute:'2-digit'});
-      const impactLabel = ev.impact === 'high' ? 'HIGH' : ev.impact === 'holiday' ? 'HOLIDAY' : 'MEDIUM';
-      const details = [
-        ev.actual != null && ev.actual !== '' ? `Actual ${ev.actual}` : '',
-        ev.forecast != null && ev.forecast !== '' ? `Forecast ${ev.forecast}` : '',
-        ev.previous != null && ev.previous !== '' ? `Previous ${ev.previous}` : ''
-      ].filter(Boolean).join('  ·  ');
-      return `<div class="ff-calendar-row ${ev.impact === 'holiday' ? 'is-holiday' : ''}">
-        <div class="ff-time num">${escapeNewsText(timeLabel)}</div>
-        <div class="ff-currency">${escapeNewsText(ev.currency || '—')}</div>
-        <div class="ff-impact"><span class="news-impact ${ev.impact}">${impactLabel}</span></div>
-        <div class="ff-event">
-          <div class="ff-event-title">${escapeNewsText(ev.title)}</div>
-          ${details ? `<div class="ff-event-details">${escapeNewsText(details)}</div>` : ''}
-        </div>
-      </div>`;
-    }).join('');
-    return `<section class="ff-day"><div class="ff-day-heading">${escapeNewsText(heading)}</div>
-      <div class="ff-calendar-head"><span>TIME</span><span>CCY</span><span>IMPACT</span><span>EVENT / RESULTS</span></div>
-      ${rows}</section>`;
-  }).join('');
-}
-
-async function loadEconomicNews(force = false) {
-  const status = $('newsStatus');
-  if (calendarLoading) return;
-  if (!force && calendarLoadedAt && Date.now() - calendarLoadedAt < 15 * 60 * 1000) {
-    renderEconomicNews();
-    if (status) status.textContent = `Updated ${new Date(calendarLoadedAt).toLocaleString()} · Cached for 15 minutes`;
-    return;
-  }
-  if (!navigator.onLine) {
-    const hasCache = calendarLoadedAt || readCalendarCache();
-    if (status) status.textContent = hasCache
-      ? `Offline · showing saved calendar from ${new Date(calendarLoadedAt).toLocaleString()}`
-      : 'Offline · no saved calendar data is available.';
-    renderEconomicNews();
-    return;
-  }
-  calendarLoading = true;
-  if (status) status.textContent = 'Updating economic calendar…';
-  const refresh = $('newsRefresh');
-  if (refresh) { refresh.disabled = true; refresh.textContent = 'Loading…'; }
-  try {
-    const responses = await Promise.all(NEWS_FEEDS.map(async url => {
-      const requestUrl = force ? `${url}?refresh=1` : url;
-      const response = await fetch(requestUrl, {cache:'no-store'});
-      if (!response.ok) throw new Error(`Calendar feed returned ${response.status}`);
-      const data = await response.json();
-      if (!Array.isArray(data)) {
-        const detail = data && (data.message || data.error);
-        throw new Error(detail || 'Unexpected calendar response');
-      }
-      return data;
-    }));
-    const merged = responses.flat().map(normalizeCalendarEvent).filter(ev => ev.date && !isNaN(ev.date));
-    const unique = new Map(merged.map(ev => [ev.id, ev]));
-    calendarEvents = [...unique.values()].sort((a,b) => a.date - b.date);
-    calendarLoadedAt = Date.now();
-    try {
-      localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify({
-        updatedAt: calendarLoadedAt,
-        events: calendarEvents.map(ev => ({
-          id:ev.id, country:ev.currency, title:ev.title, impact:ev.impact,
-          date:ev.date.toISOString(), forecast:ev.forecast, previous:ev.previous, actual:ev.actual
-        }))
-      }));
-    } catch (_) {}
-    if (status) status.textContent = `Live feed updated ${new Date(calendarLoadedAt).toLocaleString()} · Times shown in device local time`;
-  } catch (error) {
-    const hadCache = calendarLoadedAt || readCalendarCache();
-    if (status) status.textContent = hadCache
-      ? `Calendar update failed · showing saved data from ${new Date(calendarLoadedAt).toLocaleString()}`
-      : `Calendar unavailable · ${String(error.message || 'Check the Worker deployment and internet connection').slice(0, 120)}`;
-  } finally {
-    calendarLoading = false;
-    if (refresh) { refresh.disabled = false; refresh.textContent = 'Refresh'; }
-    renderEconomicNews();
-  }
-}
-
-$('newsFilter')?.addEventListener('change', renderEconomicNews);
-$('newsRefresh')?.addEventListener('click', () => loadEconomicNews(true));
-readCalendarCache();
 
 function updateHistoryBadge() {
   const count = (store.history || []).length;
@@ -1261,18 +1040,15 @@ function updateSpecSummary() {
 function updateSlGauge() {
   const entry = +$('entry').value;
   const sl = +$('sl').value;
-  const fill = $('slGaugeFill');
   if (entry > 0 && sl > 0 && entry !== sl) {
     const diff = Math.abs(entry - sl);
     const pct = (diff / entry) * 100;
     const distStr = `${diff.toFixed(diff < 1 ? 5 : 2)} (${pct.toFixed(2)}%)`;
     $('slDistBadge').textContent = distStr;
-    $('teleStop').textContent = `${diff.toFixed(diff < 1 ? 5 : 2)} pts`;
-    if (fill) fill.style.width = `${Math.min(100, Math.max(8, pct * 25))}%`;
+    $('teleStop').textContent = `${diff.toFixed(diff < 1 ? 5 : 2)} (${pct.toFixed(2)}%)`;
   } else {
-    $('slDistBadge').textContent = '—';
+    $('slDistBadge').textContent = 'Enter entry + SL';
     $('teleStop').textContent = 'Enter prices';
-    if (fill) fill.style.width = '0%';
   }
 }
 
@@ -1436,10 +1212,9 @@ function loadSpec() {
 
 function showTab(t) {
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
-  ['calc','specs','history','news'].forEach(x => $(x).classList.toggle('hidden', x !== t));
+  ['calc','specs','history'].forEach(x => $(x).classList.toggle('hidden', x !== t));
   if (t === 'specs') renderSpecs();
   if (t === 'history') renderHistory();
-  if (t === 'news') loadEconomicNews();
 }
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => showTab(b.dataset.tab));
 
@@ -1873,12 +1648,12 @@ function renderSpecs() {
   $('specList').innerHTML = entries.length ? entries.map(([s, v]) => `
     <div class="list-row spec-list-row">
       <div class="spec-list-info">
-        <b>${escapeNewsText(s)}</b>
-        <div class="list-sub num">Tick ${escapeNewsText(v.tickSize)} · Val ${escapeNewsText(v.tickValue)} ${escapeNewsText(v.tickCurrency)} · Contract ${escapeNewsText(v.contractSize)} · Step ${escapeNewsText(v.step)} · Min/Max ${escapeNewsText(v.minVol)}–${escapeNewsText(v.maxVol)}</div>
+        <b>${escapeHTML(s)}</b>
+        <div class="list-sub num">Tick ${escapeHTML(v.tickSize)} · Val ${escapeHTML(v.tickValue)} ${escapeHTML(v.tickCurrency)} · Contract ${escapeHTML(v.contractSize)} · Step ${escapeHTML(v.step)} · Min/Max ${escapeHTML(v.minVol)}–${escapeHTML(v.maxVol)}</div>
       </div>
       <div class="spec-row-actions">
-        <button class="btn-ghost" type="button" data-edit-spec="${escapeNewsText(s)}">Edit</button>
-        <button class="btn-danger-ghost" type="button" data-clear-spec="${escapeNewsText(s)}">Clear</button>
+        <button class="btn-ghost" type="button" data-edit-spec="${escapeHTML(s)}">Edit</button>
+        <button class="btn-danger-ghost" type="button" data-clear-spec="${escapeHTML(s)}">Clear</button>
       </div>
     </div>
   `).join('') : '<div class="empty">No saved broker specifications yet.</div>';
