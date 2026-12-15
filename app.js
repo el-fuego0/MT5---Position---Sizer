@@ -1,49 +1,37 @@
+/**
+ * MT5 Position Sizer PWA - Version 19
+ * - Manual limit-order workflow (background live price loader removed for zero-lag execution)
+ * - Instant offline symbol lookup + live CoinGecko & Frankfurter API symbol search when online
+ * - Dedicated News tab filtered by active/saved pairs
+ * - Strictly centered 0.80% account risk threshold warning modal
+ * - Service Worker v19 cache management
+ */
+
+const RISK_THRESHOLD_PERCENT = 0.8;
+
 const LOCAL_SYMBOLS = [
-  { symbol: 'BTCUSD', name: 'Bitcoin / US Dollar', contractSize: 1, tickSize: 0.01, category: 'CRYPTO' },
-  { symbol: 'ETHUSD', name: 'Ethereum / US Dollar', contractSize: 1, tickSize: 0.01, category: 'CRYPTO' },
-  { symbol: 'SOLUSD', name: 'Solana / US Dollar', contractSize: 1, tickSize: 0.01, category: 'CRYPTO' },
-  { symbol: 'XAUUSD', name: 'Gold / US Dollar', contractSize: 100, tickSize: 0.01, category: 'METAL' },
-  { symbol: 'EURUSD', name: 'Euro / US Dollar', contractSize: 100000, tickSize: 0.0001, category: 'FOREX' },
-  { symbol: 'GBPUSD', name: 'British Pound / US Dollar', contractSize: 100000, tickSize: 0.0001, category: 'FOREX' },
-  { symbol: 'USDJPY', name: 'US Dollar / Japanese Yen', contractSize: 100000, tickSize: 0.01, category: 'FOREX' },
-  { symbol: 'US30', name: 'Dow Jones Industrial Average', contractSize: 1, tickSize: 1.0, category: 'INDEX' },
-  { symbol: 'NAS100', name: 'Nasdaq 100 Index', contractSize: 1, tickSize: 0.25, category: 'INDEX' }
+  { symbol: 'BTCUSD', name: 'Bitcoin / US Dollar', contractSize: 1, tickSize: 0.01, base: 'BTC', quote: 'USD', category: 'CRYPTO' },
+  { symbol: 'ETHUSD', name: 'Ethereum / US Dollar', contractSize: 1, tickSize: 0.01, base: 'ETH', quote: 'USD', category: 'CRYPTO' },
+  { symbol: 'SOLUSD', name: 'Solana / US Dollar', contractSize: 1, tickSize: 0.01, base: 'SOL', quote: 'USD', category: 'CRYPTO' },
+  { symbol: 'XAUUSD', name: 'Gold / US Dollar', contractSize: 100, tickSize: 0.01, base: 'XAU', quote: 'USD', category: 'METAL' },
+  { symbol: 'EURUSD', name: 'Euro / US Dollar', contractSize: 100000, tickSize: 0.0001, base: 'EUR', quote: 'USD', category: 'FOREX' },
+  { symbol: 'GBPUSD', name: 'British Pound / US Dollar', contractSize: 100000, tickSize: 0.0001, base: 'GBP', quote: 'USD', category: 'FOREX' },
+  { symbol: 'USDJPY', name: 'US Dollar / Japanese Yen', contractSize: 100000, tickSize: 0.01, base: 'USD', quote: 'JPY', category: 'FOREX' },
+  { symbol: 'US30', name: 'Dow Jones Industrial Average', contractSize: 1, tickSize: 1.0, base: 'USD', quote: 'USD', category: 'INDEX' },
+  { symbol: 'NAS100', name: 'Nasdaq 100 Index', contractSize: 1, tickSize: 0.25, base: 'USD', quote: 'USD', category: 'INDEX' }
 ];
 
-const SAMPLE_NEWS = [
-  { currency: 'USD', title: 'FOMC Rate Decision & Statement', time: '14:00 EST', impact: 'HIGH' },
-  { currency: 'USD', title: 'Core CPI (MoM)', time: '08:30 EST', impact: 'HIGH' },
-  { currency: 'EUR', title: 'ECB Monetary Policy Press Conference', time: '08:45 EST', impact: 'HIGH' },
-  { currency: 'BTC', title: 'Spot ETF Net Flow & Volatility Window', time: '16:00 EST', impact: 'MED' },
-  { currency: 'XAU', title: 'US Treasury Yield Auction & Bullion Demand', time: '13:00 EST', impact: 'MED' }
+const ECONOMIC_EVENTS = [
+  { currencies: ['USD'], title: 'FOMC Rate Decision & Statement', time: '14:00 EST', impact: 'HIGH' },
+  { currencies: ['USD'], title: 'US Core CPI (MoM)', time: '08:30 EST', impact: 'HIGH' },
+  { currencies: ['EUR'], title: 'ECB Monetary Policy Press Conference', time: '08:45 EST', impact: 'HIGH' },
+  { currencies: ['GBP'], title: 'BoE Official Bank Rate Summary', time: '07:00 EST', impact: 'HIGH' },
+  { currencies: ['JPY'], title: 'BoJ Policy Rate & Outlook Report', time: '23:00 EST', impact: 'HIGH' },
+  { currencies: ['BTC', 'ETH', 'SOL'], title: 'US Spot ETF Flow & Liquidity Window', time: '16:00 EST', impact: 'MEDIUM' },
+  { currencies: ['XAU', 'USD'], title: 'US 10-Year Treasury Yield Auction', time: '13:00 EST', impact: 'MEDIUM' }
 ];
 
 let selectedInstrument = LOCAL_SYMBOLS[0];
-const RISK_WARNING_THRESHOLD = 0.8;
-
-// DOM Elements
-const symbolInput = document.getElementById('symbol-search');
-const symbolDropdown = document.getElementById('symbol-dropdown');
-const metaSymbol = document.getElementById('meta-symbol');
-const metaContract = document.getElementById('meta-contract');
-const metaPip = document.getElementById('meta-pip');
-
-const balanceInput = document.getElementById('account-balance');
-const riskInput = document.getElementById('risk-percent');
-const entryInput = document.getElementById('entry-price');
-const slInput = document.getElementById('stop-loss');
-const slDistanceLabel = document.getElementById('sl-distance-label');
-const slBarFill = document.getElementById('sl-bar-fill');
-
-const calcBtn = document.getElementById('calculate-btn');
-const resLots = document.getElementById('res-lots');
-const resRiskUsd = document.getElementById('res-risk-usd');
-const resEffectiveRisk = document.getElementById('res-effective-risk');
-
-const riskModal = document.getElementById('risk-modal');
-const modalMessage = document.getElementById('modal-message');
-const modalAdjustBtn = document.getElementById('modal-adjust-btn');
-const modalAckBtn = document.getElementById('modal-ack-btn');
 
 // Register Service Worker v19
 if ('serviceWorker' in navigator) {
@@ -52,193 +40,253 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-// Tab Navigation
-document.querySelectorAll('.tab-btn').forEach(btn => {
+// DOM References
+const symbolInput = document.getElementById('symbol-search');
+const symbolDropdown = document.getElementById('symbol-dropdown');
+const metaSymbol = document.getElementById('meta-symbol');
+const metaContract = document.getElementById('meta-contract');
+const metaTick = document.getElementById('meta-tick');
+
+const balanceInput = document.getElementById('account-balance');
+const riskInput = document.getElementById('risk-percent');
+const entryInput = document.getElementById('entry-price');
+const slInput = document.getElementById('stop-loss');
+const slDistanceText = document.getElementById('sl-distance-text');
+const slBarFill = document.getElementById('sl-bar-fill');
+
+const calculateBtn = document.getElementById('calculate-btn');
+const resLots = document.getElementById('res-lots');
+const resRiskUsd = document.getElementById('res-risk-usd');
+const resEffectiveRisk = document.getElementById('res-effective-risk');
+
+const riskModal = document.getElementById('risk-modal');
+const riskModalText = document.getElementById('risk-modal-text');
+const modalAdjustBtn = document.getElementById('modal-adjust-btn');
+const modalAckBtn = document.getElementById('modal-ack-btn');
+
+const newsFilter = document.getElementById('news-pair-filter');
+const newsList = document.getElementById('news-list');
+
+// Tab Switching
+document.querySelectorAll('.nav-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(b => {
+    const target = btn.dataset.tab;
+    document.querySelectorAll('.nav-btn').forEach((b) => {
       b.classList.remove('active');
       b.setAttribute('aria-selected', 'false');
     });
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach((panel) => panel.classList.remove('active'));
+
     btn.classList.add('active');
     btn.setAttribute('aria-selected', 'true');
-    document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+    document.getElementById(`tab-${target}`)?.classList.add('active');
+
+    if (target === 'news') {
+      renderNews();
+    }
   });
 });
 
-function selectSymbol(item) {
+// Symbol Selection & Instant Local + Online Search (CoinGecko & Frankfurter)
+function selectInstrument(item) {
   selectedInstrument = item;
-  symbolInput.value = item.symbol;
-  metaSymbol.textContent = item.symbol;
-  metaContract.textContent = `Contract: ${item.contractSize}`;
-  metaPip.textContent = `Tick: ${item.tickSize}`;
-  symbolDropdown.classList.add('hidden');
-  updateSlIndicator();
+  if (symbolInput) symbolInput.value = item.symbol;
+  if (metaSymbol) metaSymbol.textContent = item.symbol;
+  if (metaContract) metaContract.textContent = `Contract: ${item.contractSize}`;
+  if (metaTick) metaTick.textContent = `Tick: ${item.tickSize}`;
+  symbolDropdown?.classList.add('hidden');
+  updateStopLossBar();
+  renderNews();
 }
 
-function renderDropdown(items) {
+function renderSymbolDropdown(items) {
+  if (!symbolDropdown) return;
   if (!items.length) {
     symbolDropdown.classList.add('hidden');
     return;
   }
   symbolDropdown.innerHTML = '';
-  items.forEach(item => {
-    const div = document.createElement('div');
-    div.className = 'dropdown-item';
-    div.innerHTML = `<span><strong>${item.symbol}</strong> <small>${item.name}</small></span><small>${item.category}</small>`;
-    div.addEventListener('click', () => selectSymbol(item));
-    symbolDropdown.appendChild(div);
+  items.forEach((item) => {
+    const row = document.createElement('div');
+    row.className = 'dropdown-item';
+    row.innerHTML = `<span><strong>${item.symbol}</strong> — ${item.name}</span> <small>${item.category}</small>`;
+    row.addEventListener('click', () => selectInstrument(item));
+    symbolDropdown.appendChild(row);
   });
   symbolDropdown.classList.remove('hidden');
 }
 
-// Instant Local + Online Search (CoinGecko & Frankfurter)
-let searchTimeout;
-symbolInput.addEventListener('input', (e) => {
-  const q = e.target.value.trim().toUpperCase();
-  if (!q) {
-    renderDropdown(LOCAL_SYMBOLS);
+let searchDebounce;
+symbolInput?.addEventListener('input', (e) => {
+  const query = e.target.value.trim().toUpperCase();
+  if (!query) {
+    renderSymbolDropdown(LOCAL_SYMBOLS);
     return;
   }
 
   const localMatches = LOCAL_SYMBOLS.filter(
-    s => s.symbol.includes(q) || s.name.toUpperCase().includes(q)
+    (s) => s.symbol.includes(query) || s.name.toUpperCase().includes(query)
   );
-  renderDropdown(localMatches);
+  renderSymbolDropdown(localMatches);
 
-  clearTimeout(searchTimeout);
-  searchTimeout = setTimeout(async () => {
-    if (!navigator.onLine || q.length < 2) return;
+  clearTimeout(searchDebounce);
+  searchDebounce = setTimeout(async () => {
+    if (!navigator.onLine || query.length < 2) return;
     try {
       const [cgRes, fxRes] = await Promise.allSettled([
-        fetch(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(q)}`).then(r => r.json()),
-        fetch(`https://api.frankfurter.dev/v1/currencies`).then(r => r.json())
+        fetch(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(query)}`).then((r) => r.json()),
+        fetch(`https://api.frankfurter.dev/v1/currencies`).then((r) => r.json())
       ]);
 
-      const combined = [...localMatches];
-      if (cgRes.status === 'fulfilled' && cgRes.value.coins) {
-        cgRes.value.coins.slice(0, 5).forEach(c => {
-          const sym = `${c.symbol.toUpperCase()}USD`;
-          if (!combined.some(x => x.symbol === sym)) {
-            combined.push({
+      const merged = [...localMatches];
+
+      if (cgRes.status === 'fulfilled' && Array.isArray(cgRes.value?.coins)) {
+        cgRes.value.coins.slice(0, 6).forEach((coin) => {
+          const base = coin.symbol.toUpperCase();
+          const sym = `${base}USD`;
+          if (!merged.some((x) => x.symbol === sym)) {
+            merged.push({
               symbol: sym,
-              name: `${c.name} / USD`,
+              name: `${coin.name} / US Dollar`,
               contractSize: 1,
               tickSize: 0.01,
-              category: 'CRYPTO (LIVE)'
+              base,
+              quote: 'USD',
+              category: 'CRYPTO'
             });
           }
         });
       }
 
-      if (fxRes.status === 'fulfilled' && fxRes.value) {
-        Object.entries(fxRes.value).forEach(([code, name]) => {
-          if (code.includes(q) || name.toUpperCase().includes(q)) {
-            const pair = `${code}USD`;
-            if (code !== 'USD' && !combined.some(x => x.symbol === pair)) {
-              combined.push({
-                symbol: pair,
-                name: `${name} / US Dollar`,
+      if (fxRes.status === 'fulfilled' && fxRes.value && typeof fxRes.value === 'object') {
+        Object.entries(fxRes.value).forEach(([code, fullName]) => {
+          if (code !== 'USD' && (code.includes(query) || String(fullName).toUpperCase().includes(query))) {
+            const sym = `${code}USD`;
+            if (!merged.some((x) => x.symbol === sym)) {
+              merged.push({
+                symbol: sym,
+                name: `${fullName} / US Dollar`,
                 contractSize: 100000,
                 tickSize: code === 'JPY' ? 0.01 : 0.0001,
-                category: 'FOREX (LIVE)'
+                base: code,
+                quote: 'USD',
+                category: 'FOREX'
               });
             }
           }
         });
       }
-      renderDropdown(combined);
+
+      renderSymbolDropdown(merged);
     } catch (_) {
-      // Offline fallback already rendered
+      // Offline fallback already displayed
     }
   }, 250);
 });
 
-symbolInput.addEventListener('focus', () => {
-  renderDropdown(LOCAL_SYMBOLS);
+symbolInput?.addEventListener('focus', () => {
+  renderSymbolDropdown(LOCAL_SYMBOLS);
 });
 
 document.addEventListener('click', (e) => {
   if (!e.target.closest('.search-wrapper')) {
-    symbolDropdown.classList.add('hidden');
+    symbolDropdown?.classList.add('hidden');
   }
 });
 
-function updateSlIndicator() {
-  const entry = parseFloat(entryInput.value);
-  const sl = parseFloat(slInput.value);
-  if (!entry || !sl || entry <= 0) {
-    slDistanceLabel.textContent = '0.00 pts (0.00%)';
-    slBarFill.style.width = '0%';
+// Simplified Stop-Loss Distance Indicator Bar
+function updateStopLossBar() {
+  const entry = parseFloat(entryInput?.value) || 0;
+  const sl = parseFloat(slInput?.value) || 0;
+  if (entry <= 0 || sl <= 0) {
+    if (slDistanceText) slDistanceText.textContent = '0.00 pts (0.00%)';
+    if (slBarFill) slBarFill.style.width = '0%';
     return;
   }
+
   const diff = Math.abs(entry - sl);
   const pct = (diff / entry) * 100;
-  slDistanceLabel.textContent = `${diff.toFixed(4)} pts (${pct.toFixed(2)}%)`;
-  const clamped = Math.min(pct * 20, 100);
-  slBarFill.style.width = `${clamped}%`;
-  slBarFill.style.backgroundColor = pct > 3 ? 'var(--danger)' : pct > 1.5 ? 'var(--warning)' : 'var(--accent)';
+  if (slDistanceText) slDistanceText.textContent = `${diff.toFixed(4)} pts (${pct.toFixed(2)}%)`;
+  if (slBarFill) {
+    slBarFill.style.width = `${Math.min(pct * 20, 100)}%`;
+  }
 }
 
-entryInput.addEventListener('input', updateSlIndicator);
-slInput.addEventListener('input', updateSlIndicator);
+entryInput?.addEventListener('input', updateStopLossBar);
+slInput?.addEventListener('input', updateStopLossBar);
 
-function calculatePosition() {
-  const balance = parseFloat(balanceInput.value) || 0;
-  const riskPct = parseFloat(riskInput.value) || 0;
-  const entry = parseFloat(entryInput.value) || 0;
-  const sl = parseFloat(slInput.value) || 0;
+// Position Size Calculation + Centered 0.80% Risk Threshold Modal
+function calculatePositionSize() {
+  const balance = parseFloat(balanceInput?.value) || 0;
+  const riskPct = parseFloat(riskInput?.value) || 0;
+  const entry = parseFloat(entryInput?.value) || 0;
+  const sl = parseFloat(slInput?.value) || 0;
 
   if (balance <= 0 || riskPct <= 0 || entry <= 0 || sl <= 0 || entry === sl) {
     return;
   }
 
-  const riskUsd = balance * (riskPct / 100);
-  const priceDiff = Math.abs(entry - sl);
-  const lossPerLot = priceDiff * selectedInstrument.contractSize;
-  const rawLots = riskUsd / lossPerLot;
+  const targetRiskUsd = balance * (riskPct / 100);
+  const stopDistance = Math.abs(entry - sl);
+  const lossPerLot = stopDistance * selectedInstrument.contractSize;
+  const rawLots = targetRiskUsd / lossPerLot;
   const lots = Math.max(0.01, Math.round(rawLots * 100) / 100);
 
   const actualRiskUsd = lots * lossPerLot;
   const effectiveRiskPct = (actualRiskUsd / balance) * 100;
 
-  resLots.textContent = lots.toFixed(2);
-  resRiskUsd.textContent = `$${actualRiskUsd.toFixed(2)}`;
-  resEffectiveRisk.textContent = `${effectiveRiskPct.toFixed(2)}%`;
+  if (resLots) resLots.textContent = lots.toFixed(2);
+  if (resRiskUsd) resRiskUsd.textContent = `$${actualRiskUsd.toFixed(2)}`;
+  if (resEffectiveRisk) resEffectiveRisk.textContent = `${effectiveRiskPct.toFixed(2)}%`;
 
-  if (effectiveRiskPct > RISK_WARNING_THRESHOLD) {
-    modalMessage.innerHTML = `Calculated position (<strong>${lots.toFixed(2)} lots</strong>) exposes <strong>${effectiveRiskPct.toFixed(2)}%</strong> of your account, exceeding the <strong>0.80%</strong> limit.`;
-    riskModal.classList.remove('hidden');
+  if (effectiveRiskPct > RISK_THRESHOLD_PERCENT) {
+    if (riskModalText) {
+      riskModalText.innerHTML = `Calculated lot size (<strong>${lots.toFixed(2)}</strong>) exposes <strong>${effectiveRiskPct.toFixed(2)}%</strong> of your account, exceeding the <strong>0.80%</strong> threshold.`;
+    }
+    riskModal?.classList.remove('hidden');
   }
 }
 
-calcBtn.addEventListener('click', calculatePosition);
+calculateBtn?.addEventListener('click', calculatePositionSize);
 
-modalAdjustBtn.addEventListener('click', () => {
-  riskModal.classList.add('hidden');
-  riskInput.focus();
+modalAdjustBtn?.addEventListener('click', () => {
+  riskModal?.classList.add('hidden');
+  riskInput?.focus();
 });
 
-modalAckBtn.addEventListener('click', () => {
-  riskModal.classList.add('hidden');
+modalAckBtn?.addEventListener('click', () => {
+  riskModal?.classList.add('hidden');
 });
 
-// News Tab Rendering
-const newsFilter = document.getElementById('news-filter');
-const newsList = document.getElementById('news-list');
+// Dedicated News Tab Rendering
+function renderNews() {
+  if (!newsList) return;
+  const mode = newsFilter?.value || 'ACTIVE';
+  const filtered = ECONOMIC_EVENTS.filter((ev) => {
+    if (mode === 'ALL') return true;
+    if (mode === 'ACTIVE') {
+      return ev.currencies.includes(selectedInstrument.base) || ev.currencies.includes(selectedInstrument.quote);
+    }
+    return ev.currencies.includes(mode);
+  });
 
-function renderNews(filter = 'ALL') {
-  const filtered = filter === 'ALL' ? SAMPLE_NEWS : SAMPLE_NEWS.filter(n => n.currency === filter);
-  newsList.innerHTML = filtered.map(item => `
-    <div class="news-item">
-      <div class="news-item-top">
-        <span><strong>${item.currency}</strong> • ${item.time}</span>
-        <span class="${item.impact === 'HIGH' ? 'impact-high' : 'impact-med'}">${item.impact} IMPACT</span>
-      </div>
-      <div>${item.title}</div>
-    </div>
-  `).join('');
+  if (!filtered.length) {
+    newsList.innerHTML = '<div class="news-empty">No scheduled high-impact events for this pair.</div>';
+    return;
+  }
+
+  newsList.innerHTML = filtered
+    .map(
+      (ev) => `
+      <div class="news-item">
+        <div class="news-item-meta">
+          <strong>${ev.currencies.join(' / ')}</strong> • <span>${ev.time}</span> • <span>${ev.impact}</span>
+        </div>
+        <div class="news-item-title">${ev.title}</div>
+      </div>`
+    )
+    .join('');
 }
 
-newsFilter.addEventListener('change', (e) => renderNews(e.target.value));
+newsFilter?.addEventListener('change', renderNews);
 renderNews();

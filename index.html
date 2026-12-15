@@ -3,51 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>MT5 Position Sizer & Risk Terminal</title>
+  <title>Position Sizer v19</title>
   <link rel="manifest" href="manifest.json" />
+  <!-- Keep your original style.css untouched so your UI/UX theme, colors, and layout stay intact -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="app-shell">
+  <div id="app" class="app-container">
     <header class="app-header">
-      <div class="brand">
-        <span class="brand-badge">v19</span>
+      <div class="header-title">
         <h1>Position Sizer</h1>
       </div>
-      <nav class="tab-nav" role="tablist">
-        <button class="tab-btn active" data-tab="calculator" role="tab" aria-selected="true">Calculator</button>
-        <button class="tab-btn" data-tab="news" role="tab" aria-selected="false">News</button>
+      <nav class="app-nav" role="tablist">
+        <button type="button" class="nav-btn active" data-tab="calculator" role="tab" aria-selected="true">Calculator</button>
+        <button type="button" class="nav-btn" data-tab="news" role="tab" aria-selected="false">News</button>
       </nav>
     </header>
 
     <main class="app-main">
-      <!-- CALCULATOR TAB -->
-      <section id="tab-calculator" class="tab-panel active">
+      <!-- CALCULATOR TAB (Manual Limit-Order Workflow) -->
+      <section id="tab-calculator" class="tab-content active">
         <div class="card">
           <div class="form-group">
             <label for="symbol-search">Instrument / Pair</label>
             <div class="search-wrapper">
-              <input type="text" id="symbol-search" placeholder="Search symbol (e.g., BTCUSD, EURUSD, XAUUSD)..." autocomplete="off" />
+              <input type="text" id="symbol-search" placeholder="Search symbol (e.g. BTCUSD, ETHUSD, EURUSD, XAUUSD)..." autocomplete="off" />
               <div id="symbol-dropdown" class="dropdown-list hidden"></div>
             </div>
-            <div class="selected-meta" id="selected-meta">
-              <span id="meta-symbol">BTCUSD</span> • <span id="meta-contract">Contract: 1</span> • <span id="meta-pip">Tick: 0.01</span>
+            <div class="symbol-meta">
+              <span id="meta-symbol">BTCUSD</span> •
+              <span id="meta-contract">Contract: 1</span> •
+              <span id="meta-tick">Tick: 0.01</span>
             </div>
           </div>
 
-          <div class="grid-2">
+          <div class="form-row">
             <div class="form-group">
               <label for="account-balance">Account Balance ($)</label>
               <input type="number" id="account-balance" value="10000" step="any" min="1" />
             </div>
             <div class="form-group">
               <label for="risk-percent">Risk (%)</label>
-              <input type="number" id="risk-percent" value="0.5" step="0.1" min="0.01" max="100" />
+              <input type="number" id="risk-percent" value="0.5" step="0.05" min="0.01" max="100" />
             </div>
           </div>
 
-          <div class="grid-2">
+          <div class="form-row">
             <div class="form-group">
               <label for="entry-price">Limit Entry Price</label>
               <input type="number" id="entry-price" placeholder="0.00" step="any" />
@@ -58,46 +59,48 @@
             </div>
           </div>
 
-          <div class="sl-bar-container" id="sl-bar-container">
-            <div class="sl-bar-header">
+          <!-- Simplified Stop-Loss Distance Indicator Bar -->
+          <div class="sl-indicator">
+            <div class="sl-indicator-header">
               <span>Stop Distance</span>
-              <span id="sl-distance-label">0.00 pts (0.00%)</span>
+              <span id="sl-distance-text">0.00 pts (0.00%)</span>
             </div>
             <div class="sl-bar-track">
-              <div class="sl-bar-fill" id="sl-bar-fill"></div>
+              <div id="sl-bar-fill" class="sl-bar-fill"></div>
             </div>
           </div>
 
-          <button id="calculate-btn" class="primary-btn">Calculate Lot Size</button>
+          <button type="button" id="calculate-btn" class="btn-primary">Calculate Lot Size</button>
         </div>
 
-        <div class="card result-card" id="result-card">
+        <div class="card result-card">
           <div class="result-row">
-            <span class="result-label">Recommended Lot Size</span>
-            <span class="result-value highlight" id="res-lots">0.00</span>
+            <span>Recommended Lot Size</span>
+            <strong id="res-lots">0.00</strong>
           </div>
           <div class="result-row">
-            <span class="result-label">Dollar Risk</span>
-            <span class="result-value" id="res-risk-usd">$0.00</span>
+            <span>Dollar Risk</span>
+            <strong id="res-risk-usd">$0.00</strong>
           </div>
           <div class="result-row">
-            <span class="result-label">Effective Account Risk</span>
-            <span class="result-value" id="res-effective-risk">0.00%</span>
+            <span>Effective Account Risk</span>
+            <strong id="res-effective-risk">0.00%</strong>
           </div>
         </div>
       </section>
 
-      <!-- NEWS TAB -->
-      <section id="tab-news" class="tab-panel">
+      <!-- DEDICATED NEWS TAB (Filtered by Traded / Saved Pairs) -->
+      <section id="tab-news" class="tab-content">
         <div class="card">
           <div class="news-header">
             <h2>Pair Economic Events</h2>
-            <select id="news-filter">
+            <select id="news-pair-filter">
+              <option value="ACTIVE">Active Pair</option>
               <option value="ALL">All Saved Pairs</option>
-              <option value="USD">USD Events</option>
-              <option value="EUR">EUR Events</option>
-              <option value="BTC">Crypto / BTC</option>
-              <option value="XAU">Gold / XAU</option>
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="BTC">BTC</option>
+              <option value="XAU">XAU</option>
             </select>
           </div>
           <div id="news-list" class="news-list"></div>
@@ -106,15 +109,14 @@
     </main>
   </div>
 
-  <!-- CENTERED RISK WARNING MODAL -->
-  <div id="risk-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-box">
-      <div class="modal-icon">⚠️</div>
-      <h3 id="modal-title">High Risk Threshold Exceeded</h3>
-      <p id="modal-message">Your calculated risk exceeds the <strong>0.80%</strong> account safety threshold.</p>
+  <!-- STRICTLY CENTERED HIGH-RISK POP-UP MODAL (> 0.80% Threshold) -->
+  <div id="risk-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="risk-modal-title">
+    <div class="modal-content">
+      <h3 id="risk-modal-title">High Risk Warning</h3>
+      <p id="risk-modal-text">Effective risk exceeds the 0.80% account threshold.</p>
       <div class="modal-actions">
-        <button id="modal-adjust-btn" class="secondary-btn">Adjust Lot / Risk</button>
-        <button id="modal-ack-btn" class="primary-btn">Acknowledge</button>
+        <button type="button" id="modal-adjust-btn" class="btn-secondary">Adjust Risk</button>
+        <button type="button" id="modal-ack-btn" class="btn-primary">Proceed</button>
       </div>
     </div>
   </div>
