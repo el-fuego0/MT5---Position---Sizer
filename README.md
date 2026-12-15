@@ -44,3 +44,10 @@ The legacy `app.js`, `offline-limit-sizer.js`, `offline-sizer-search.js` and `st
 4. Confirm `wrangler.jsonc` points to the intended Worker name before deployment.
 
 The `/api/news` route requires `_worker.js`. Do not deploy only `index.html`. No API key or paid subscription is required for the current weekly feed.
+
+
+## Economic calendar troubleshooting (v22)
+
+The calendar is served through the Cloudflare Worker route `/api/news`. After deploying this project, open `https://YOUR-WORKER-DOMAIN/api/health`. A JSON response with `"ok": true` confirms that the Worker route is active. If this endpoint returns the app HTML or a 404, the Worker entrypoint/configuration has not been deployed to that domain.
+
+The calendar source is a third-party weekly Forex Factory JSON mirror, not an official Forex Factory API. The Worker keeps a seven-day stale backup after a successful fetch, so a temporary source outage can still display the last successful event list. The source itself may be rate-limited or unavailable; a first-time deployment cannot show a cached backup until one successful fetch has occurred.
