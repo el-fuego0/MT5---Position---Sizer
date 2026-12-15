@@ -1,8 +1,21 @@
 {
-  "name": "Position Sizer",
-  "short_name": "PositionSizer",
-  "version": "19.0.0",
+  "name": "El_fuego's MT5 Position Sizer",
+  "short_name": "MT5 Sizer",
+  "description": "Precision MT5 position size and risk calculator with manual limit entry and on-demand reference price reload.",
   "start_url": "./index.html",
   "display": "standalone",
-  "orientation": "portrait"
+  "background_color": "#070c14",
+  "theme_color": "#070c14",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
