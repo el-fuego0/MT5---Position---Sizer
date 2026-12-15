@@ -131,13 +131,13 @@ body{
 
 /* Navigation Tabs */
 .tabs{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;
   background:var(--surface);border:1px solid var(--line);
   padding:4px;border-radius:12px;margin-bottom:14px;
 }
 .tab{
   border:0;background:transparent;color:var(--muted);
-  padding:8px 4px;border-radius:8px;font-size:12px;font-weight:700;
+  padding:8px 3px;border-radius:8px;font-size:10.5px;font-weight:700;
   cursor:pointer;transition:color .15s,background .15s;white-space:nowrap;
 }
 .tab:hover{color:var(--txt)}
@@ -448,6 +448,31 @@ input.ctrl:focus{border-color:var(--green)}
   .telemetry-grid{grid-template-columns:1fr 1fr}
   .trade-pills{grid-template-columns:1fr}
 }
+
+.news-intro{color:var(--muted);font-size:12px;line-height:1.55;margin:-4px 0 12px}
+.news-toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:10px}
+.news-toolbar .field{margin:0}
+.news-toolbar select{width:100%}
+.news-legend{display:flex;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:10.5px}
+.news-legend span{display:inline-flex;align-items:center;gap:5px}
+.impact-dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:#64748b}
+.impact-dot.high{background:#ef4444}.impact-dot.medium{background:#eab308}.impact-dot.low{background:#64748b}.impact-dot.holiday{background:#60a5fa}
+.news-status{font-size:11px;color:var(--muted);padding:8px 10px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+.news-events{display:grid;gap:8px}
+.news-event{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.news-event-date{font-size:10px;color:var(--muted);font-weight:700;line-height:1.5}
+.news-event-main{min-width:0}
+.news-event-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px;font-size:10px;color:var(--muted)}
+.news-currency{font-weight:800;color:var(--txt)}
+.news-impact{font-size:9px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:4px;background:#334155;color:#e2e8f0}
+.news-impact.high{background:#7f1d1d;color:#fecaca}
+.news-impact.medium{background:#713f12;color:#fde68a}
+.news-impact.holiday{background:#1e3a8a;color:#bfdbfe}
+.news-event-title{font-size:12px;font-weight:700;color:var(--txt);line-height:1.4;overflow-wrap:anywhere}
+.news-event-details{font-size:10px;color:var(--muted);margin-top:5px}
+.news-empty{padding:18px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:9px}
+.news-source{font-size:10px;color:var(--muted);line-height:1.5;margin:12px 0 0}
+@media(min-width:520px){.news-toolbar{grid-template-columns:minmax(0,1fr) auto;align-items:end}.news-legend{padding-bottom:10px}}
 </style>
 </head>
 <body>
@@ -512,6 +537,7 @@ input.ctrl:focus{border-color:var(--green)}
     <button class="tab" data-tab="favorites" type="button">Saved Pairs</button>
     <button class="tab" data-tab="specs" type="button">Broker Specs</button>
     <button class="tab" data-tab="history" type="button" id="historyTabBtn">History</button>
+    <button class="tab" data-tab="news" type="button">News</button>
   </nav>
 
   <section id="calc">
@@ -585,20 +611,6 @@ input.ctrl:focus{border-color:var(--green)}
         <button class="nav-arrow" id="nextInst" type="button" aria-label="Next instrument">›</button>
       </div>
 
-      <!-- On-Demand Current Price Reference Strip -->
-      <div class="market-strip" id="marketStrip" title="Tap refresh (↻) to check current price, or Use Price to fill Limit Entry">
-        <div class="quotes-wrap">
-          <button type="button" class="quote-chip num" id="priceChip" title="Tap to fill current price into Limit Entry">
-            <small>CURRENT PRICE</small>
-            <span id="livePrice">—</span>
-          </button>
-        </div>
-        <div class="market-actions">
-          <button type="button" class="mkt-btn" id="atMarketBtn" title="Fill current price into Limit Entry">Use Price</button>
-          <button type="button" class="mkt-refresh" id="refreshQuoteBtn" title="Reload current price" aria-label="Reload current price">↻</button>
-        </div>
-      </div>
-
       <select id="symbol" class="hidden" aria-hidden="true">
         <optgroup label="Metals">
           <option value="XAUUSD">XAUUSD — Gold Spot vs USD</option>
@@ -641,7 +653,7 @@ input.ctrl:focus{border-color:var(--green)}
         </div>
 
         <div class="pill-box">
-          <span class="pill-tag" id="entryLabelTag">Limit Entry:</span>
+          <span class="pill-tag" id="entryLabelTag">Entry Price:</span>
           <input id="entry" class="num" type="number" step="any" placeholder="Limit entry price">
         </div>
 
@@ -732,6 +744,38 @@ input.ctrl:focus{border-color:var(--green)}
       <div id="historyList"></div>
     </div>
   </section>
+
+  <section id="news" class="hidden">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">ECONOMIC CALENDAR</h2>
+        <button class="btn-ghost" id="newsRefresh" type="button" style="padding:5px 10px;font-size:11.5px">Refresh</button>
+      </div>
+      <p class="news-intro">This week's economic releases and market holidays. Times are shown in your device's local time.</p>
+      <div class="news-toolbar">
+        <div class="field">
+          <label for="newsFilter">Show events</label>
+          <select id="newsFilter" class="ctrl">
+            <option value="ACTIVE">Active + saved instruments</option>
+            <option value="ALL">All currencies</option>
+            <option value="USD">USD</option><option value="EUR">EUR</option>
+            <option value="GBP">GBP</option><option value="JPY">JPY</option>
+            <option value="AUD">AUD</option><option value="NZD">NZD</option>
+            <option value="CAD">CAD</option><option value="CHF">CHF</option>
+            <option value="CNY">CNY</option><option value="Other">Other currencies</option>
+          </select>
+        </div>
+        <div class="news-legend">
+          <span><i class="impact-dot high"></i> High</span>
+          <span><i class="impact-dot medium"></i> Medium</span><span><i class="impact-dot low"></i> Low</span>
+          <span><i class="impact-dot holiday"></i> Holiday</span>
+        </div>
+      </div>
+      <div class="news-status" id="newsStatus" role="status">Calendar has not been loaded yet.</div>
+      <div id="newsEvents" class="news-events"><div class="empty">Open this tab to load the economic calendar.</div></div>
+      <p class="news-source">Source: Forex Factory weekly JSON mirror (third-party public feed; current week only). Verify critical event times with the official release source.</p>
+    </div>
+  </section>
 </main>
 
 <!-- Centered Search & Instrument Picker -->
@@ -766,18 +810,14 @@ input.ctrl:focus{border-color:var(--green)}
 const $ = id => document.getElementById(id);
 const fields = ['tickSize','tickValue','tickCurrency','contractSize','step','minVol','maxVol'];
 const key = 'mt5ps_v1';
-const QUOTE_CACHE_KEY = 'mt5ps_quotes_cache_v1';
 
 let store = JSON.parse(localStorage.getItem(key) || '{"specs":{},"history":[],"customPairs":[],"favorites":[]}');
 store.customPairs = store.customPairs || [];
 store.favorites = store.favorites || [];
-let quoteCache = JSON.parse(localStorage.getItem(QUOTE_CACHE_KEY) || '{}');
-let latestQuote = null;
 let lastWarnKey = '';
 let warnHideTimer = null;
 
 function save() { localStorage.setItem(key, JSON.stringify(store)); }
-function saveQuotes() { try { localStorage.setItem(QUOTE_CACHE_KEY, JSON.stringify(quoteCache)); } catch (_) {} }
 
 function showMildLotWarning(msg, dedupKey = '') {
   if (dedupKey && dedupKey === lastWarnKey) return;
@@ -933,204 +973,6 @@ function decimalsForSymbol(symbol) {
   return 5;
 }
 
-function formatQuotePrice(val, symbol) {
-  if (!(val > 0)) return '—';
-  return Number(val).toFixed(decimalsForSymbol(symbol));
-}
-
-function extractSinglePrice(q) {
-  if (!q) return 0;
-  if (Number(q.price) > 0) return Number(q.price);
-  if (Number(q.bid) > 0 && Number(q.ask) > 0) return (Number(q.bid) + Number(q.ask)) / 2;
-  return Number(q.bid) || Number(q.ask) || 0;
-}
-
-function fetchWithTimeout(url, opts = {}, timeoutMs = 2500) {
-  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
-  return fetch(url, { ...opts, signal: ctrl ? ctrl.signal : undefined, cache: 'no-store' })
-    .finally(() => { if (timer) clearTimeout(timer); });
-}
-
-function anyPromiseSuccess(promises) {
-  return new Promise((resolve, reject) => {
-    let rejected = 0;
-    const total = promises.length;
-    if (!total) return reject(new Error('No sources'));
-    let settled = false;
-    promises.forEach(p => {
-      Promise.resolve().then(p).then(val => {
-        if (!settled && val && Number(val.price) > 0) {
-          settled = true;
-          resolve(val);
-        } else if (!settled) {
-          rejected++;
-          if (rejected >= total) reject(new Error('No valid price'));
-        }
-      }, () => {
-        if (!settled) {
-          rejected++;
-          if (rejected >= total) reject(new Error('All sources failed'));
-        }
-      });
-    });
-  });
-}
-
-function getBinanceSymbol(symbol) {
-  const cat = CATALOG[symbol];
-  if (cat?.binance) return cat.binance;
-  if (symbol.endsWith('USD')) return symbol.slice(0, -3) + 'USDT';
-  if (symbol.endsWith('USDT')) return symbol;
-  return symbol + 'USDT';
-}
-
-async function fetchFxSpotQuote(symbol) {
-  const base = symbol.slice(0, 3);
-  const quote = symbol.slice(3, 6);
-  const sources = [
-    (async () => {
-      const res = await fetchWithTimeout(`https://open.er-api.com/v6/latest/${encodeURIComponent(base)}`, {}, 2500);
-      if (!res.ok) throw Error('er-api unavailable');
-      const data = await res.json();
-      const mid = Number(data.rates?.[quote]);
-      if (!(mid > 0)) throw Error('Pair unavailable');
-      return { price: Number(mid.toFixed(decimalsForSymbol(symbol))), ts: Date.now() };
-    })(),
-    (async () => {
-      const res = await fetchWithTimeout(`https://api.frankfurter.dev/v1/latest?base=${encodeURIComponent(base)}&symbols=${encodeURIComponent(quote)}`, {}, 2500);
-      if (!res.ok) throw Error('frankfurter unavailable');
-      const data = await res.json();
-      const mid = Number(data.rates?.[quote]);
-      if (!(mid > 0)) throw Error('Pair unavailable');
-      return { price: Number(mid.toFixed(decimalsForSymbol(symbol))), ts: Date.now() };
-    })()
-  ];
-  return await anyPromiseSuccess(sources);
-}
-
-async function fetchCryptoOrMetalQuote(symbol) {
-  if (symbol === 'XAUUSD' || symbol === 'XAGUSD') {
-    const metalCode = symbol.slice(0, 3);
-    const res = await fetchWithTimeout(`https://api.gold-api.com/price/${metalCode}`, {}, 2500);
-    if (res.ok) {
-      const data = await res.json();
-      const px = Number(data.price);
-      if (px > 0) {
-        return { price: Number(px.toFixed(decimalsForSymbol(symbol))), ts: Date.now() };
-      }
-    }
-  }
-  const cat = CATALOG[symbol];
-  const binanceSym = getBinanceSymbol(symbol);
-  const sources = [
-    (async () => {
-      const res = await fetchWithTimeout(`https://api.binance.com/api/v3/ticker/price?symbol=${encodeURIComponent(binanceSym)}`, {}, 2200);
-      if (!res.ok) throw Error('Binance unavailable');
-      const d = await res.json();
-      const px = Number(d.price);
-      if (!(px > 0)) throw Error('Invalid Binance price');
-      return { price: Number(px.toFixed(decimalsForSymbol(symbol))), ts: Date.now() };
-    })(),
-    (async () => {
-      const cgId = cat?.cg || symbol.replace(/USDT?$/, '').toLowerCase();
-      const res = await fetchWithTimeout(`https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(cgId)}&vs_currencies=usd`, {}, 2600);
-      if (!res.ok) throw Error('CoinGecko unavailable');
-      const data = await res.json();
-      const px = Number(data?.[cgId]?.usd);
-      if (!(px > 0)) throw Error('Invalid CoinGecko price');
-      return { price: Number(px.toFixed(decimalsForSymbol(symbol))), ts: Date.now() };
-    })()
-  ];
-  return await anyPromiseSuccess(sources);
-}
-
-async function fetchQuoteOnDemand(symbol) {
-  if (isForexSymbol(symbol)) {
-    try {
-      return await fetchFxSpotQuote(symbol);
-    } catch (_) {
-      return await fetchCryptoOrMetalQuote(symbol);
-    }
-  } else {
-    try {
-      return await fetchCryptoOrMetalQuote(symbol);
-    } catch (e) {
-      if (/^[A-Z]{6}$/.test(symbol)) return await fetchFxSpotQuote(symbol);
-      throw e;
-    }
-  }
-}
-
-function renderPriceStrip(symbol, q, statusNote = '') {
-  const px = extractSinglePrice(q);
-  if (px > 0) {
-    $('livePrice').textContent = formatQuotePrice(px, symbol);
-    $('atMarketBtn').textContent = 'Use Price';
-    $('atMarketBtn').title = statusNote || 'Fill current price into Limit Entry';
-  } else {
-    $('livePrice').textContent = '—';
-    $('atMarketBtn').textContent = statusNote || 'Tap ↻';
-    $('atMarketBtn').title = 'Tap refresh (↻) to load current reference price';
-  }
-}
-
-function applyPriceToLimitEntry() {
-  const symbol = sym();
-  const q = latestQuote || quoteCache[symbol];
-  const px = extractSinglePrice(q);
-  if (!(px > 0)) {
-    $('entry').focus();
-    return;
-  }
-  $('entry').value = formatQuotePrice(px, symbol);
-  $('atMarketBtn').classList.add('active');
-  setTimeout(() => $('atMarketBtn').classList.remove('active'), 400);
-  updateSlGauge();
-  runCalculation(true);
-}
-
-/* Strictly manual on-demand price reload when user clicks refresh button */
-let reloadInFlight = false;
-async function reloadCurrentPrice() {
-  const symbol = sym();
-  if (!symbol || reloadInFlight) return;
-
-  if (!navigator.onLine) {
-    const cached = quoteCache[symbol];
-    latestQuote = cached || null;
-    renderPriceStrip(symbol, cached || null, cached ? 'Offline cache' : 'Offline');
-    return;
-  }
-
-  reloadInFlight = true;
-  $('refreshQuoteBtn').classList.add('spin');
-  $('atMarketBtn').textContent = 'Loading…';
-
-  try {
-    const q = await fetchQuoteOnDemand(symbol);
-    if (sym() === symbol) {
-      latestQuote = q;
-      quoteCache[symbol] = q;
-      saveQuotes();
-      renderPriceStrip(symbol, q, 'Reloaded');
-    }
-  } catch (_) {
-    if (sym() === symbol) {
-      const cached = quoteCache[symbol];
-      latestQuote = cached || null;
-      renderPriceStrip(symbol, cached || null, cached ? 'Cached' : 'Manual');
-    }
-  } finally {
-    reloadInFlight = false;
-    $('refreshQuoteBtn').classList.remove('spin');
-  }
-}
-
-$('atMarketBtn').onclick = () => applyPriceToLimitEntry();
-$('priceChip').onclick = () => applyPriceToLimitEntry();
-$('refreshQuoteBtn').onclick = () => reloadCurrentPrice();
-
 function updateNetStatus() {
   const online = navigator.onLine;
   const el = $('netBadge');
@@ -1144,6 +986,174 @@ function updateNetStatus() {
 window.addEventListener('online', updateNetStatus);
 window.addEventListener('offline', updateNetStatus);
 updateNetStatus();
+
+
+/* Economic calendar: public Forex Factory weekly JSON feed.
+   This is separate from the calculator and never changes entry/SL values. */
+const NEWS_CACHE_KEY = 'mt5ps_economic_calendar_v1';
+const NEWS_FEEDS = ['/api/news'];
+let calendarEvents = [];
+let calendarLoadedAt = 0;
+let calendarLoading = false;
+
+function escapeNewsText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  })[ch]);
+}
+
+function currencySetForSymbol(symbol) {
+  const s = String(symbol || '').toUpperCase().replace(/[^A-Z]/g, '');
+  const set = new Set();
+  const known = ['USD','EUR','GBP','JPY','AUD','NZD','CAD','CHF','CNY','CNH','SGD','HKD','ZAR','MXN','TRY','SEK','NOK','DKK','PLN','HUF','CZK'];
+  if (/^[A-Z]{6}$/.test(s) && known.includes(s.slice(0,3)) && known.includes(s.slice(3,6))) {
+    set.add(s.slice(0,3)); set.add(s.slice(3,6));
+  } else {
+    if (s.endsWith('USD') || ['US30','NAS100','US500','USTEC','DXY'].includes(s)) set.add('USD');
+    if (s.endsWith('GBP') || s === 'UK100') set.add('GBP');
+    if (s.endsWith('EUR') || s === 'GER40') set.add('EUR');
+    if (s.endsWith('JPY') || s === 'JPN225') set.add('JPY');
+    if (s.startsWith('XAU') || s.startsWith('XAG') || s.startsWith('BTC') || s.startsWith('ETH')) set.add('USD');
+  }
+  return set;
+}
+
+function getCalendarCurrencies() {
+  const watched = currencySetForSymbol(activeSymbol);
+  (store.favorites || []).forEach(s => currencySetForSymbol(s).forEach(c => watched.add(c)));
+  (store.customPairs || []).forEach(p => currencySetForSymbol(p.symbol || p).forEach(c => watched.add(c)));
+  return watched;
+}
+
+function normalizeCalendarEvent(ev, index) {
+  const currency = String(ev.country || ev.currency || '').toUpperCase();
+  const title = String(ev.title || ev.event || 'Economic event');
+  const impactRaw = String(ev.impact || '').toLowerCase();
+  const holiday = /holiday|bank closed|market closed|banking holiday/i.test(title) || impactRaw.includes('holiday');
+  let impact = 'medium';
+  if (holiday) impact = 'holiday';
+  else if (impactRaw === 'high' || impactRaw === 'red' || impactRaw === '3') impact = 'high';
+  else if (impactRaw === 'medium' || impactRaw === 'yellow' || impactRaw === '2') impact = 'medium';
+  else if (impactRaw === 'low' || impactRaw === '1') impact = 'low';
+  const dateValue = ev.date || ev.datetime || ev.time;
+  const date = dateValue ? new Date(dateValue) : null;
+  return {
+    id: String(ev.id || `${currency}-${dateValue || index}-${title}`),
+    currency, title, impact, date,
+    forecast: ev.forecast, previous: ev.previous, actual: ev.actual
+  };
+}
+
+function readCalendarCache() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(NEWS_CACHE_KEY) || 'null');
+    if (saved && Array.isArray(saved.events)) {
+      calendarEvents = saved.events.map((ev, i) => normalizeCalendarEvent(ev, i)).filter(ev => ev.date && !isNaN(ev.date));
+      calendarLoadedAt = Number(saved.updatedAt) || 0;
+      return true;
+    }
+  } catch (_) {}
+  return false;
+}
+
+function renderEconomicNews() {
+  const list = $('newsEvents');
+  if (!list) return;
+  const filter = $('newsFilter')?.value || 'ACTIVE';
+  const watched = getCalendarCurrencies();
+  const now = Date.now();
+  const filtered = calendarEvents.filter(ev => {
+    if (!ev.date || ev.date.getTime() < now - 60 * 60 * 1000) return false;
+    if (filter === 'ALL') return true;
+    if (filter === 'ACTIVE') return watched.has(ev.currency) || ev.currency === 'All';
+    if (filter === 'Other') return !['USD','EUR','GBP','JPY','AUD','NZD','CAD','CHF','CNY'].includes(ev.currency);
+    return ev.currency === filter;
+  }).sort((a,b) => a.date - b.date);
+
+  if (!filtered.length) {
+    list.innerHTML = calendarLoadedAt
+      ? '<div class="news-empty">No upcoming events match this filter in the available calendar feed.</div>'
+      : '<div class="news-empty">Calendar data is not available yet. Try refreshing when connected to the internet.</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(ev => {
+    const dateLabel = ev.date.toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric'});
+    const timeLabel = ev.date.toLocaleTimeString(undefined, {hour:'2-digit', minute:'2-digit'});
+    const impactLabel = ev.impact === 'high' ? 'HIGH' : ev.impact === 'holiday' ? 'HOLIDAY' : ev.impact === 'medium' ? 'MEDIUM' : 'LOW';
+    const details = [
+      ev.actual != null && ev.actual !== '' ? `Actual: ${ev.actual}` : '',
+      ev.forecast != null && ev.forecast !== '' ? `Forecast: ${ev.forecast}` : '',
+      ev.previous != null && ev.previous !== '' ? `Previous: ${ev.previous}` : ''
+    ].filter(Boolean).join(' · ');
+    return `<article class="news-event">
+      <div class="news-event-date">${escapeNewsText(dateLabel)}<br>${escapeNewsText(timeLabel)}</div>
+      <div class="news-event-main">
+        <div class="news-event-meta"><span class="news-currency">${escapeNewsText(ev.currency || '—')}</span><span class="news-impact ${ev.impact}">${impactLabel}</span></div>
+        <div class="news-event-title">${escapeNewsText(ev.title)}</div>
+        ${details ? `<div class="news-event-details">${escapeNewsText(details)}</div>` : ''}
+      </div>
+    </article>`;
+  }).join('');
+}
+
+async function loadEconomicNews(force = false) {
+  const status = $('newsStatus');
+  if (calendarLoading) return;
+  if (!force && calendarLoadedAt && Date.now() - calendarLoadedAt < 15 * 60 * 1000) {
+    renderEconomicNews();
+    if (status) status.textContent = `Updated ${new Date(calendarLoadedAt).toLocaleString()} · Cached for 15 minutes`;
+    return;
+  }
+  if (!navigator.onLine) {
+    const hasCache = calendarLoadedAt || readCalendarCache();
+    if (status) status.textContent = hasCache
+      ? `Offline · showing saved calendar from ${new Date(calendarLoadedAt).toLocaleString()}`
+      : 'Offline · no saved calendar data is available.';
+    renderEconomicNews();
+    return;
+  }
+  calendarLoading = true;
+  if (status) status.textContent = 'Updating economic calendar…';
+  const refresh = $('newsRefresh');
+  if (refresh) { refresh.disabled = true; refresh.textContent = 'Loading…'; }
+  try {
+    const responses = await Promise.all(NEWS_FEEDS.map(async url => {
+      const response = await fetch(url, {cache:'no-store'});
+      if (!response.ok) throw new Error(`Calendar feed returned ${response.status}`);
+      const data = await response.json();
+      if (!Array.isArray(data)) throw new Error('Unexpected calendar response');
+      return data;
+    }));
+    const merged = responses.flat().map(normalizeCalendarEvent).filter(ev => ev.date && !isNaN(ev.date));
+    const unique = new Map(merged.map(ev => [ev.id, ev]));
+    calendarEvents = [...unique.values()].sort((a,b) => a.date - b.date);
+    calendarLoadedAt = Date.now();
+    try {
+      localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify({
+        updatedAt: calendarLoadedAt,
+        events: calendarEvents.map(ev => ({
+          id:ev.id, country:ev.currency, title:ev.title, impact:ev.impact,
+          date:ev.date.toISOString(), forecast:ev.forecast, previous:ev.previous, actual:ev.actual
+        }))
+      }));
+    } catch (_) {}
+    if (status) status.textContent = `Live feed updated ${new Date(calendarLoadedAt).toLocaleString()} · Times shown in device local time`;
+  } catch (error) {
+    const hadCache = calendarLoadedAt || readCalendarCache();
+    if (status) status.textContent = hadCache
+      ? `Calendar update failed · showing saved data from ${new Date(calendarLoadedAt).toLocaleString()}`
+      : 'Calendar feed is currently unavailable. Check your connection and try again.';
+  } finally {
+    calendarLoading = false;
+    if (refresh) { refresh.disabled = false; refresh.textContent = 'Refresh'; }
+    renderEconomicNews();
+  }
+}
+
+$('newsFilter')?.addEventListener('change', renderEconomicNews);
+$('newsRefresh')?.addEventListener('click', () => loadEconomicNews(true));
+readCalendarCache();
 
 function updateHistoryBadge() {
   const count = (store.history || []).length;
@@ -1354,10 +1364,11 @@ function loadSpec() {
 
 function showTab(t) {
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
-  ['calc','favorites','specs','history'].forEach(x => $(x).classList.toggle('hidden', x !== t));
+  ['calc','favorites','specs','history','news'].forEach(x => $(x).classList.toggle('hidden', x !== t));
   if (t === 'specs') renderSpecs();
   if (t === 'history') renderHistory();
   if (t === 'favorites') renderFavorites();
+  if (t === 'news') loadEconomicNews();
 }
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => showTab(b.dataset.tab));
 
@@ -1496,7 +1507,7 @@ function renderPicker(query = '') {
         <div class="online-match-head">
           <div>
             <strong style="font-size:14px;color:var(--txt)">${qClean}</strong>
-            <div style="font-size:11px;color:#93c5fd">${desc} · Manual Limit Entry</div>
+            <div style="font-size:11px;color:#93c5fd">${desc} · Manual Entry Price</div>
           </div>
         </div>
         <div class="online-match-actions">
@@ -1591,9 +1602,6 @@ function selectInstrument(v, persistCustom = false) {
   applyAutoDefaultsForSymbol(clean);
   refreshFavorites();
 
-  const cached = quoteCache[clean] || null;
-  latestQuote = cached;
-  renderPriceStrip(clean, cached, cached ? 'Cached price (tap ↻ to reload)' : 'Tap ↻ to load price');
   runCalculation(true);
 }
 
@@ -1821,9 +1829,6 @@ loadSpec();
 updateRiskLabel();
 refreshFavorites();
 updateHistoryBadge();
-const initialCached = quoteCache['XAUUSD'] || null;
-latestQuote = initialCached;
-renderPriceStrip('XAUUSD', initialCached, initialCached ? 'Cached price (tap ↻ to reload)' : 'Tap ↻ to load price');
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
