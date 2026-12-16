@@ -505,6 +505,25 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 @media(max-width:390px){.wrap{padding-left:11px;padding-right:11px}.panel{padding:12px}.hero-lots{font-size:32px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* Biquote indicative market pricing */
+.price-mode-row{display:flex;gap:7px;margin:0 0 9px}
+.price-mode-btn{flex:1;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);border-radius:9px;padding:8px 10px;font:inherit;font-size:11px;font-weight:800;letter-spacing:.35px}
+.price-mode-btn.active{border-color:#22d38a88;background:#12382b;color:var(--green)}
+.quote-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#0a121e;font-size:11px}
+.quote-main{min-width:0;display:flex;flex-direction:column;gap:2px}
+.quote-main strong{font-size:12px;color:var(--txt)}
+.quote-meta{color:var(--muted);font-size:10px;overflow-wrap:anywhere}
+.quote-refresh{flex:none;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--txt);border-radius:8px;padding:6px 9px;font:inherit;font-size:10px;font-weight:750}
+.quote-status{color:var(--muted)}
+.quote-status.good{color:var(--green)}
+.quote-status.bad{color:var(--amber)}
+.bq-results{margin:8px 0 4px}
+.bq-result-note{font-size:10px;color:var(--muted);padding:4px 2px}
+.bq-result{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:9px 10px;margin:4px 0;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);color:var(--txt)}
+.bq-result strong{font-size:12px}
+.bq-result small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+
 </style>
 </head>
 <body>
@@ -677,6 +696,19 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
         </optgroup>
       </select>
 
+
+      <div class="price-mode-row" aria-label="Entry pricing mode">
+        <button type="button" class="price-mode-btn active" id="marketModeBtn">MARKET · BIQUOTE</button>
+        <button type="button" class="price-mode-btn" id="limitModeBtn">LIMIT · MANUAL</button>
+      </div>
+      <div class="quote-strip" id="quoteStrip">
+        <div class="quote-main">
+          <strong id="quoteHeadline">Waiting for Biquote price…</strong>
+          <span class="quote-meta" id="quoteDetails">Indicative feed · not your broker's execution price</span>
+          <span class="quote-status" id="quoteStatus">Connecting…</span>
+        </div>
+        <button type="button" class="quote-refresh" id="refreshQuoteBtn">Refresh</button>
+      </div>
       <div class="trade-pills">
         <div class="pill-box long" id="dirPill">
           <span class="pill-tag">Direction:</span>
@@ -997,7 +1029,103 @@ function updateNetStatus() {
 }
 window.addEventListener('online', updateNetStatus);
 window.addEventListener('offline', updateNetStatus);
+
 updateNetStatus();
+
+/* Biquote indicative quotes. Broker contract specifications remain the sizing authority. */
+const BIQUOTE_WORKER = 'https://el-fuego-market-prices.emmanuelchisom2606.workers.dev';
+const BIQUOTE_SYMBOL_MAP = {
+  NAS100: 'USTEC',
+  JPN225: 'JP225',
+  SPX500: 'US500',
+  GER40: null
+};
+let entryMode = 'market';
+let currentQuote = null;
+let quoteRequestId = 0;
+let manualEntryOverride = false;
+let biquoteSearchResults = [];
+let biquoteSearchController = null;
+let biquoteSearchQuery = '';
+
+function biquoteSymbolFor(symbol) {
+  if (Object.prototype.hasOwnProperty.call(BIQUOTE_SYMBOL_MAP, symbol)) return BIQUOTE_SYMBOL_MAP[symbol];
+  return symbol;
+}
+function setQuoteStatus(headline, details, statusClass = '') {
+  $('quoteHeadline').textContent = headline;
+  $('quoteDetails').textContent = details;
+  $('quoteStatus').textContent = statusClass === 'bad' ? 'Manual entry required' : (statusClass === 'good' ? 'Indicative quote available' : 'No validated live quote');
+  $('quoteStatus').className = 'quote-status ' + statusClass;
+}
+function setEntryFromQuote() {
+  if (entryMode !== 'market' || !currentQuote || manualEntryOverride) return;
+  const price = $('direction').value === 'long' ? currentQuote.ask : currentQuote.bid;
+  $('entry').value = Number(price).toString();
+  $('entry').placeholder = 'Market price · editable';
+  updateSlGauge();
+  runCalculation(true);
+}
+async function refreshBiquoteQuote() {
+  const requestId = ++quoteRequestId;
+  const symbol = sym();
+  const providerSymbol = biquoteSymbolFor(symbol);
+  currentQuote = null;
+  if (entryMode !== 'market') {
+    setQuoteStatus('Limit order · manual entry', 'Biquote quote is informational only in limit mode');
+    return;
+  }
+  if (!providerSymbol) {
+    setQuoteStatus('No Biquote mapping for ' + symbol, 'Enter your intended price manually', 'bad');
+    return;
+  }
+  setQuoteStatus('Fetching ' + providerSymbol + '…', 'Biquote indicative feed · validating quote');
+  try {
+    const response = await fetch(`${BIQUOTE_WORKER}/api/price?symbol=${encodeURIComponent(providerSymbol)}`, {
+      method: 'GET', cache: 'no-store', headers: { 'Accept': 'application/json' }
+    });
+    const data = await response.json();
+    if (requestId !== quoteRequestId) return;
+    const bid = Number(data.bid), ask = Number(data.ask);
+    if (!response.ok || data.symbol?.toUpperCase() !== providerSymbol ||
+        !Number.isFinite(bid) || !Number.isFinite(ask) || bid <= 0 || ask <= 0 ||
+        ask < bid || data.stale === true || data.marketState !== 'open') {
+      throw new Error(data.error || (data.marketState === 'closed' ? 'Market closed' : 'No valid live quote'));
+    }
+    currentQuote = { symbol: providerSymbol, bid, ask, source: data.source || data.provider || 'Biquote',
+      timestamp: data.timestamp || '', quoteAgeSeconds: Number(data.quoteAgeSeconds) };
+    const age = Number.isFinite(currentQuote.quoteAgeSeconds) ? ` · ${Math.round(currentQuote.quoteAgeSeconds)}s old` : '';
+    const stamp = currentQuote.timestamp ? ` · ${new Date(currentQuote.timestamp).toLocaleTimeString()}` : '';
+    setQuoteStatus(`${providerSymbol}  Bid ${bid}  /  Ask ${ask}`, `${currentQuote.source}${stamp}${age} · indicative only`, 'good');
+    if (!manualEntryOverride) setEntryFromQuote();
+  } catch (error) {
+    if (requestId !== quoteRequestId) return;
+    currentQuote = null;
+    setQuoteStatus('Quote unavailable for ' + symbol, `${error.message || 'Feed unavailable'} · Enter price manually`, 'bad');
+  }
+}
+function setEntryMode(mode) {
+  entryMode = mode;
+  $('marketModeBtn').classList.toggle('active', mode === 'market');
+  $('limitModeBtn').classList.toggle('active', mode === 'limit');
+  $('entryLabelTag').textContent = mode === 'market' ? 'Market Entry:' : 'Limit Entry:';
+  $('entry').placeholder = mode === 'market' ? 'Auto-filled from Bid / Ask; editable' : 'Enter your limit entry price';
+  if (mode === 'limit') {
+    currentQuote = null;
+    $('entry').value = '';
+    manualEntryOverride = true;
+    setQuoteStatus('Limit order · manual entry', 'Enter your intended limit price manually');
+  } else {
+    manualEntryOverride = false;
+    refreshBiquoteQuote();
+  }
+}
+$('marketModeBtn').onclick = () => setEntryMode('market');
+$('limitModeBtn').onclick = () => setEntryMode('limit');
+$('refreshQuoteBtn').onclick = () => { manualEntryOverride = false; refreshBiquoteQuote(); };
+$('entry').addEventListener('input', () => {
+  if (entryMode === 'market') manualEntryOverride = true;
+});
 
 
 function escapeHTML(value) {
@@ -1252,7 +1380,8 @@ $('dirToggleBtn').onclick = () => {
   pill.classList.toggle('short', next === 'short');
   $('dirToggleBtn').textContent = next === 'long' ? 'BUY / LONG' : 'SELL / SHORT';
   updateSlGauge();
-  runCalculation(true);
+  if (entryMode === 'market' && currentQuote && !manualEntryOverride) setEntryFromQuote();
+  else runCalculation(true);
 };
 
 function toggleDrawer(forceOpen) {
@@ -1344,6 +1473,18 @@ function renderPicker(query = '') {
     `).join('') + '</div>';
   }
 
+
+  if (biquoteSearchQuery === qRaw && biquoteSearchResults.length) {
+    html += '<div class="picker-group">Biquote Library</div><div class="bq-results">' +
+      biquoteSearchResults.map(item => `
+        <button type="button" class="bq-result" data-bq-use="${escapeHTML(item.symbol)}">
+          <span><strong>${escapeHTML(item.symbol)}</strong><small>${escapeHTML(item.description || item.name || item.type || 'Biquote instrument')}</small></span>
+          <span class="quote-status">Use once</span>
+        </button>`).join('') + '</div>';
+  } else if (qRaw.length >= 2 && biquoteSearchQuery === qRaw) {
+    html += '<div class="bq-result-note">No matching instruments found in Biquote library.</div>';
+  }
+
   if (qClean.length >= 3 && !alreadySavedSet.has(qClean)) {
     const catInfo = CATALOG[qClean];
     const desc = catInfo ? catInfo.name : (isForexSymbol(qClean) ? `${qClean.slice(0,3)} / ${qClean.slice(3,6)} Pair` : 'Custom Symbol');
@@ -1429,6 +1570,39 @@ function renderPicker(query = '') {
       renderPicker($('instrumentSearch').value);
     };
   });
+  $('instrumentChoices').querySelectorAll('[data-bq-use]').forEach(btn => {
+    btn.onclick = () => selectInstrument(btn.dataset.bqUse, false);
+  });
+}
+
+async function searchBiquoteLibrary(query) {
+  const q = String(query || '').trim();
+  biquoteSearchQuery = q;
+  biquoteSearchResults = [];
+  if (biquoteSearchController) biquoteSearchController.abort();
+  if (q.length < 2) return;
+  biquoteSearchController = new AbortController();
+  const controller = biquoteSearchController;
+  try {
+    const res = await fetch(`${BIQUOTE_WORKER}/api/search?q=${encodeURIComponent(q)}`, {
+      cache: 'no-store', signal: controller.signal, headers: { 'Accept': 'application/json' }
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Search unavailable');
+    const rows = Array.isArray(data) ? data : (data.instruments || data.results || data.items || []);
+    biquoteSearchResults = rows.map(x => ({
+      symbol: String(x.symbol || x.name || '').trim().toUpperCase(),
+      description: x.description || x.name || '',
+      type: x.type || ''
+    })).filter(x => /^[A-Z0-9]{3,20}$/.test(x.symbol)).slice(0, 30);
+    if ($('instrumentSearch').value.trim() === q) renderPicker(q);
+  } catch (error) {
+    if (error.name !== 'AbortError' && $('instrumentSearch').value.trim() === q) {
+      biquoteSearchResults = [];
+      biquoteSearchQuery = q;
+      renderPicker(q);
+    }
+  }
 }
 
 function selectInstrument(v, persistCustom = false) {
@@ -1448,18 +1622,27 @@ function selectInstrument(v, persistCustom = false) {
   applyAutoDefaultsForSymbol(clean);
   refreshFavorites();
 
+  manualEntryOverride = false;
+  $('entry').value = '';
+  if (entryMode === 'market') refreshBiquoteQuote();
+  else setQuoteStatus('Limit order · manual entry', 'Enter your intended limit price manually');
   runCalculation(true);
 }
 
 $('openPicker').onclick = () => {
   $('pickerBackdrop').classList.add('open');
   $('instrumentSearch').value = '';
+  biquoteSearchResults = []; biquoteSearchQuery = '';
   renderPicker('');
   requestAnimationFrame(() => $('instrumentSearch').focus());
 };
 $('closePicker').onclick = () => $('pickerBackdrop').classList.remove('open');
 $('pickerBackdrop').onclick = e => { if (e.target === $('pickerBackdrop')) $('pickerBackdrop').classList.remove('open'); };
-$('instrumentSearch').oninput = e => renderPicker(e.target.value);
+$('instrumentSearch').oninput = e => {
+  const q = e.target.value;
+  renderPicker(q);
+  searchBiquoteLibrary(q);
+};
 
 $('riskMode').onchange = () => { updateRiskLabel(); runCalculation(true); };
 $('balance').oninput = () => { updateRiskLabel(); runCalculation(true); };
@@ -1709,6 +1892,7 @@ loadSpec();
 updateRiskLabel();
 refreshFavorites();
 updateHistoryBadge();
+refreshBiquoteQuote();
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }

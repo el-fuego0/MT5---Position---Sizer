@@ -1,4 +1,4 @@
-const CACHE = 'mt5-position-sizer-v23';
+const CACHE = 'mt5-position-sizer-v24';
 const ASSETS = ['./', './index.html', './select-ui.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
