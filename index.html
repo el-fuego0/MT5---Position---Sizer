@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070c14">
 <title>El_fuego's MT5 Position Sizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -25,7 +28,8 @@
   --red-dim:#38161d;
   --amber:#f7b955;
   --blue:#60a5fa;
-  --sans:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --sans:"Space Grotesk",Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,monospace;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{
@@ -36,7 +40,7 @@ body{
   padding:0 0 42px;
   -webkit-font-smoothing:antialiased;
 }
-.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 .wrap{max-width:520px;margin:auto;padding:14px 14px 28px}
 
 /* Status & Top Header */
@@ -524,6 +528,63 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .bq-result strong{font-size:12px}
 .bq-result small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
 
+
+/* EF / v25 visual refinement */
+.brand-icon{width:46px;height:46px;border-radius:13px;border:1px solid #d6a84b88;box-shadow:0 7px 24px #0009,0 0 18px #13d98a18}
+.brand-title{font-size:15px;letter-spacing:.15px}
+.brand-sub{letter-spacing:1.5px;color:#c6a86b}
+:root{--green:#28d99a;--red:#ff6877;--amber:#f2b95d;--blue:#70a9ff}
+.hero-card{background:linear-gradient(145deg,#112a29 0%,#0b1724 62%,#111827 100%);border-color:#2acb9660}
+.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tab{font-family:var(--sans);font-weight:700;letter-spacing:.15px}
+.quote-strip{display:block;padding:10px;background:linear-gradient(145deg,#0b1421,#0a101a);border-color:#263a52}
+.quote-topline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.quote-topline strong{font-size:10px;letter-spacing:1.1px;color:#9fb2c8;text-transform:uppercase}
+.quote-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quote-side{min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#101a29}
+.quote-side.bid{border-color:#ff687744;background:linear-gradient(145deg,#27151d,#151521)}
+.quote-side.ask{border-color:#28d99a44;background:linear-gradient(145deg,#10281f,#111c25)}
+.quote-side span{display:block;font-size:9px;font-weight:800;letter-spacing:1.2px;margin-bottom:4px}
+.quote-side.bid span,.quote-side.bid strong{color:#ff7885}.quote-side.ask span,.quote-side.ask strong{color:#39dfa2}
+.quote-side strong{display:block;font:500 clamp(16px,4.8vw,21px)/1.2 var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quote-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
+.quote-meta{font-size:9.5px}
+.quote-refresh{padding:7px 10px;border-color:#34506b;font-size:10px}
+.quote-refresh:active{transform:scale(.97)}
+/* Economic calendar */
+.calendar-hero{background:radial-gradient(circle at 100% 0%,#163b36 0,transparent 48%),linear-gradient(145deg,#101d2c,#0b111b);border:1px solid #29455a;border-radius:15px;padding:14px;margin-bottom:12px}
+.calendar-kicker{font-size:9px;font-weight:800;letter-spacing:1.4px;color:#9bb6c7;text-transform:uppercase}
+.calendar-heading{font-size:21px;font-weight:700;letter-spacing:-.6px;margin:4px 0 2px}
+.calendar-sub{font-size:10px;color:var(--muted)}
+.calendar-controls{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0}
+.cal-control{border:1px solid var(--line);background:#111b2a;color:var(--muted);border-radius:8px;padding:7px 10px;font:700 10px var(--sans)}
+.cal-control.active{background:#17372d;color:#65e5b0;border-color:#2acb9670}
+.cal-filter-label{font-size:9px;letter-spacing:1px;color:var(--muted);font-weight:800;margin:12px 0 6px;text-transform:uppercase}
+.cal-chip-row{display:flex;gap:5px;flex-wrap:wrap}
+.cal-chip{border:1px solid var(--line);background:#0f1927;color:#aebed0;border-radius:7px;padding:6px 8px;font:700 9px var(--sans)}
+.cal-chip.active{border-color:#4b8d78;background:#122a25;color:#83e9bd}
+.cal-chip.impact-high.active{border-color:#a84c5a;background:#321820;color:#ff8792}
+.cal-chip.impact-medium.active{border-color:#a87938;background:#302515;color:#f3c16e}
+.cal-chip.impact-low.active{border-color:#4c729a;background:#17283a;color:#8dbdff}
+.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 8px}
+.calendar-status{font-size:10px;color:var(--muted)}
+.calendar-day{margin:12px 0 6px;padding:7px 9px;border-radius:8px;background:#111c2a;border:1px solid #26374a;display:flex;justify-content:space-between;align-items:center}
+.calendar-day strong{font-size:10px;letter-spacing:.8px;text-transform:uppercase}
+.calendar-day span{font:10px var(--mono);color:var(--muted)}
+.calendar-event{display:grid;grid-template-columns:52px 35px 1fr;gap:8px;align-items:start;padding:11px 3px;border-bottom:1px solid #ffffff0d}
+.calendar-event:last-child{border-bottom:0}
+.cal-time{font:11px var(--mono);color:#d4e0ee;padding-top:2px}
+.cal-currency{font-size:9px;font-weight:800;color:#a9bdd3;background:#182638;border:1px solid #2b4058;border-radius:5px;text-align:center;padding:4px 2px}
+.cal-event-title{font-size:11.5px;font-weight:700;line-height:1.35;color:#e8f0f8}
+.cal-event-meta{font-size:9px;color:var(--muted);margin-top:5px;display:flex;gap:8px;flex-wrap:wrap}
+.cal-impact{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.cal-impact.high{background:#ff6574;box-shadow:0 0 7px #ff657477}.cal-impact.medium{background:#f2b95d}.cal-impact.low{background:#70a9ff}.cal-impact.holiday{background:#a78bfa}
+.cal-values{display:flex;gap:9px;flex-wrap:wrap}.cal-values b{font:9px var(--mono);color:#c5d4e5;font-weight:500}
+.cal-values em{font-style:normal;color:#71859c;font:8px var(--sans);margin-right:3px}
+.cal-empty,.cal-loading{padding:28px 12px;text-align:center;color:var(--muted);font-size:11px}
+.cal-credit{font-size:9px;color:#72879d;text-align:center;margin:13px 0 3px}.cal-credit a{color:#9dc8bf;text-decoration:none}
+@media(max-width:370px){.calendar-event{grid-template-columns:47px 33px 1fr;gap:6px}.cal-event-title{font-size:10.5px}}
+
 </style>
 </head>
 <body>
@@ -541,7 +602,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       <img src="icon-192.png" alt="EF" class="brand-icon">
       <div class="brand-meta">
         <span class="brand-sub">EL_FUEGO'S</span>
-        <div class="brand-title">MT5 POSITION SIZER <span class="ver">v18</span> <span class="badge-pro">PRO</span></div>
+        <div class="brand-title">MT5 POSITION SIZER <span class="ver">v25</span> <span class="badge-pro">PRO</span></div>
       </div>
     </div>
     <div class="top-actions">
@@ -587,6 +648,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <button class="tab active" data-tab="calc" type="button">Calculator</button>
     <button class="tab" data-tab="specs" type="button">Broker Specs</button>
     <button class="tab" data-tab="history" type="button" id="historyTabBtn">History</button>
+    <button class="tab" data-tab="calendar" type="button">Calendar</button>
   </nav>
 
   <section id="calc">
@@ -702,12 +764,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
         <button type="button" class="price-mode-btn" id="limitModeBtn">LIMIT · MANUAL</button>
       </div>
       <div class="quote-strip" id="quoteStrip">
-        <div class="quote-main">
-          <strong id="quoteHeadline">Waiting for Biquote price…</strong>
-          <span class="quote-meta" id="quoteDetails">Indicative feed · not your broker's execution price</span>
-          <span class="quote-status" id="quoteStatus">Connecting…</span>
+        <div class="quote-topline"><strong>Market reference · Biquote</strong><span class="quote-status" id="quoteStatus">Connecting…</span></div>
+        <div class="quote-pair">
+          <div class="quote-side bid"><span>BID · SELL</span><strong id="quoteBid">—</strong></div>
+          <div class="quote-side ask"><span>ASK · BUY</span><strong id="quoteAsk">—</strong></div>
         </div>
-        <button type="button" class="quote-refresh" id="refreshQuoteBtn">Refresh</button>
+        <div class="quote-bottom"><span class="quote-meta" id="quoteDetails">Indicative feed · not your broker's execution price</span><button type="button" class="quote-refresh" id="refreshQuoteBtn">↻ Refresh</button></div>
+        <strong id="quoteHeadline" class="hidden">Waiting for Biquote price…</strong>
       </div>
       <div class="trade-pills">
         <div class="pill-box long" id="dirPill">
@@ -800,6 +863,42 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
         <button class="btn-ghost" id="clearHistory" type="button" style="padding:5px 10px;font-size:11.5px">Clear</button>
       </div>
       <div id="historyList"></div>
+    </div>
+  </section>
+
+  <section id="calendar" class="hidden">
+    <div class="calendar-hero">
+      <div class="calendar-kicker">EL_FUEGO'S MARKET DESK</div>
+      <div class="calendar-heading">Economic Calendar</div>
+      <div class="calendar-sub">The releases that matter to your FX pairs · West Africa Time (WAT)</div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2 class="panel-title">EVENT FILTERS</h2><span class="calendar-status" id="calendarCount">— events</span></div>
+      <div class="calendar-controls" id="calendarRangeControls">
+        <button type="button" class="cal-control active" data-days="1">Today</button>
+        <button type="button" class="cal-control" data-days="7">7 Days</button>
+      </div>
+      <div class="cal-filter-label">Impact</div>
+      <div class="cal-chip-row" id="calendarImpactFilters">
+        <button type="button" class="cal-chip impact-high active" data-impact="high">High</button>
+        <button type="button" class="cal-chip impact-medium active" data-impact="medium">Medium</button>
+        <button type="button" class="cal-chip impact-low" data-impact="low">Low</button>
+        <button type="button" class="cal-chip active" data-impact="holiday">Holidays</button>
+      </div>
+      <div class="cal-filter-label">Currencies · your supported pairs</div>
+      <div class="cal-chip-row" id="calendarCurrencyFilters">
+        <button type="button" class="cal-chip active" data-currency="USD">USD</button>
+        <button type="button" class="cal-chip active" data-currency="EUR">EUR</button>
+        <button type="button" class="cal-chip active" data-currency="GBP">GBP</button>
+        <button type="button" class="cal-chip active" data-currency="JPY">JPY</button>
+        <button type="button" class="cal-chip active" data-currency="CHF">CHF</button>
+        <button type="button" class="cal-chip active" data-currency="AUD">AUD</button>
+        <button type="button" class="cal-chip active" data-currency="NZD">NZD</button>
+        <button type="button" class="cal-chip active" data-currency="CAD">CAD</button>
+      </div>
+      <div class="calendar-toolbar"><span class="calendar-status" id="calendarUpdated">Not loaded yet</span><button type="button" class="quote-refresh" id="refreshCalendarBtn">↻ Refresh</button></div>
+      <div id="calendarEvents"><div class="cal-loading">Open Calendar to load upcoming economic events.</div></div>
+      <div class="cal-credit">Calendar data by <a href="https://showmytrades.com/tools/economic-calendar" target="_blank" rel="noopener">ShowMyTrades</a></div>
     </div>
   </section>
 
@@ -1094,6 +1193,8 @@ async function refreshBiquoteQuote() {
     }
     currentQuote = { symbol: providerSymbol, bid, ask, source: data.source || data.provider || 'Biquote',
       timestamp: data.timestamp || '', quoteAgeSeconds: Number(data.quoteAgeSeconds) };
+    $('quoteBid').textContent = bid.toString();
+    $('quoteAsk').textContent = ask.toString();
     const age = Number.isFinite(currentQuote.quoteAgeSeconds) ? ` · ${Math.round(currentQuote.quoteAgeSeconds)}s old` : '';
     const stamp = currentQuote.timestamp ? ` · ${new Date(currentQuote.timestamp).toLocaleTimeString()}` : '';
     setQuoteStatus(`${providerSymbol}  Bid ${bid}  /  Ask ${ask}`, `${currentQuote.source}${stamp}${age} · indicative only`, 'good');
@@ -1101,6 +1202,7 @@ async function refreshBiquoteQuote() {
   } catch (error) {
     if (requestId !== quoteRequestId) return;
     currentQuote = null;
+    $('quoteBid').textContent = '—'; $('quoteAsk').textContent = '—';
     setQuoteStatus('Quote unavailable for ' + symbol, `${error.message || 'Feed unavailable'} · Enter price manually`, 'bad');
   }
 }
@@ -1127,6 +1229,65 @@ $('entry').addEventListener('input', () => {
   if (entryMode === 'market') manualEntryOverride = true;
 });
 
+// Automatic indicative quote refresh. Manual entry overrides remain respected.
+const BIQUOTE_REFRESH_MS = 15000;
+setInterval(() => {
+  if (document.visibilityState === 'visible' && entryMode === 'market') refreshBiquoteQuote();
+}, BIQUOTE_REFRESH_MS);
+
+
+
+
+/* Separate ShowMyTrades economic calendar API. Does not touch the Biquote Worker. */
+const CALENDAR_WORKER = 'https://el-fuego-economic-calendar.emmanuelchisom2606.workers.dev';
+const CALENDAR_CURRENCIES = ['USD','EUR','GBP','JPY','CHF','AUD','NZD','CAD'];
+let calendarLoaded = false;
+let calendarEvents = [];
+let calendarDays = 1;
+let calendarLastUpdated = '';
+function activeCalendarCurrencies(){return [...document.querySelectorAll('#calendarCurrencyFilters [data-currency].active')].map(b=>b.dataset.currency)}
+function activeCalendarImpacts(){return [...document.querySelectorAll('#calendarImpactFilters [data-impact].active')].map(b=>b.dataset.impact)}
+function calendarTime(ts){return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(Number(ts)*1000))}
+function calendarDate(ts){return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',weekday:'long',day:'2-digit',month:'short',year:'numeric'}).format(new Date(Number(ts)*1000))}
+function safeText(v){return escapeHTML(v==null||v===''?'—':String(v))}
+function renderEconomicCalendar(){
+  const currencies=activeCalendarCurrencies(), impacts=activeCalendarImpacts();
+  const now=Date.now();
+  const end=now+calendarDays*86400000;
+  const rows=calendarEvents.filter(e=>currencies.includes(String(e.currency||'').toUpperCase())&&impacts.includes(String(e.impact||'').toLowerCase())&&Number(e.ts)*1000>=now-6*3600000&&Number(e.ts)*1000<=end).sort((a,b)=>Number(a.ts)-Number(b.ts));
+  $('calendarCount').textContent=`${rows.length} events`;
+  if(!rows.length){$('calendarEvents').innerHTML='<div class="cal-empty">No matching events in this period. Try another filter or refresh the calendar.</div>';return;}
+  let html='', lastDay='';
+  rows.forEach(ev=>{
+    const day=calendarDate(ev.ts);
+    if(day!==lastDay){html+=`<div class="calendar-day"><strong>${safeText(day)}</strong><span>${safeText(calendarTime(ev.ts))} WAT onwards</span></div>`;lastDay=day;}
+    const impact=String(ev.impact||'low').toLowerCase();
+    const status=ev.status&&ev.status!=='scheduled'?` · ${safeText(ev.status)}`:'';
+    html+=`<article class="calendar-event"><div class="cal-time">${safeText(calendarTime(ev.ts))}</div><div class="cal-currency">${safeText(ev.currency)}</div><div><div class="cal-event-title"><i class="cal-impact ${impact}"></i>${safeText(ev.title)}</div><div class="cal-event-meta"><span>${impact.toUpperCase()}${status}</span><div class="cal-values"><span><em>PREV</em><b>${safeText(ev.previous)}</b></span><span><em>FCST</em><b>${safeText(ev.forecast)}</b></span><span><em>ACT</em><b>${safeText(ev.actual)}</b></span></div></div></div></article>`;
+  });
+  $('calendarEvents').innerHTML=html;
+}
+async function loadEconomicCalendar(force=false){
+  const box=$('calendarEvents');
+  if(CALENDAR_WORKER.includes('REPLACE-WITH')){box.innerHTML='<div class="cal-empty">Calendar API URL needs to be set after deploying the separate economic-calendar Worker.</div>';return;}
+  if(!force&&!calendarLoaded)box.innerHTML='<div class="cal-loading">Loading economic events…</div>';
+  $('calendarUpdated').textContent='Updating calendar…';
+  try{
+    const q=new URLSearchParams({currencies:CALENDAR_CURRENCIES.join(','),impact:'high,medium,low,holiday',days:'7'});
+    const res=await fetch(`${CALENDAR_WORKER}/api/calendar?${q}`,{cache:'no-store',headers:{Accept:'application/json'}});
+    if(!res.ok)throw new Error(`Calendar service returned ${res.status}`);
+    const data=await res.json();
+    if(!Array.isArray(data.events))throw new Error('Calendar response format was not recognised');
+    calendarEvents=data.events;calendarLoaded=true;calendarLastUpdated=data.updatedAt||new Date().toISOString();
+    $('calendarUpdated').textContent=`Updated ${new Date(calendarLastUpdated).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} · WAT`;
+    renderEconomicCalendar();
+  }catch(err){$('calendarUpdated').textContent='Feed unavailable';box.innerHTML=`<div class="cal-empty">Could not load the economic calendar.<br>${safeText(err.message)}<br><br>Try refreshing. Your Biquote price feed is separate and unaffected.</div>`;}
+}
+document.querySelectorAll('#calendarRangeControls [data-days]').forEach(b=>b.addEventListener('click',()=>{calendarDays=Number(b.dataset.days);document.querySelectorAll('#calendarRangeControls [data-days]').forEach(x=>x.classList.toggle('active',x===b));renderEconomicCalendar();}));
+document.querySelectorAll('#calendarImpactFilters [data-impact],#calendarCurrencyFilters [data-currency]').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('active');renderEconomicCalendar();}));
+$('refreshCalendarBtn').addEventListener('click',()=>loadEconomicCalendar(true));
+// Refresh the calendar every 15 minutes while the app is open.
+setInterval(()=>{if(document.visibilityState==='visible'&&calendarLoaded)loadEconomicCalendar(true);},900000);
 
 function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({
@@ -1340,9 +1501,10 @@ function loadSpec() {
 
 function showTab(t) {
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
-  ['calc','specs','history'].forEach(x => $(x).classList.toggle('hidden', x !== t));
+  ['calc','specs','history','calendar'].forEach(x => $(x).classList.toggle('hidden', x !== t));
   if (t === 'specs') renderSpecs();
   if (t === 'history') renderHistory();
+  if (t === 'calendar' && !calendarLoaded) loadEconomicCalendar();
 }
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => showTab(b.dataset.tab));
 

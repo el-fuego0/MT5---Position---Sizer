@@ -1,38 +1,55 @@
-# El_fuego's MT5 Position Sizer (v24)
+# El_fuego's MT5 Position Sizer (v25)
 
-A mobile-friendly, installable MT5 position-size calculator.
+Mobile-first installable MT5 position-sizing calculator.
 
-## What's new in v24
+## v25 changes
+- Refined EF app identity and installed-app icons.
+- More distinctive typography and improved contrast.
+- Dedicated Bid (red) / Ask (green) quote cards.
+- Biquote indicative quotes auto-refresh every 15 seconds while the app is visible and Market mode is selected; manual refresh remains available.
+- Manual entry overrides are respected until the user taps Refresh or changes back to Market mode.
+- Adds a Forex-focused economic calendar tab using a separate ShowMyTrades-powered Cloudflare Worker.
+- Calendar filters cover only the calculator's currencies: USD, EUR, GBP, JPY, CHF, AUD, NZD and CAD.
+- Calendar supports Today / 7 Days, impact filters, WAT display, manual refresh and 15-minute refresh while visible.
+- Existing calculator sizing logic, broker specifications, Biquote Worker URL and Biquote endpoints are preserved.
 
-- Adds a Market / Limit entry mode.
-- Market mode retrieves an indicative Bid/Ask quote from the separate `el-fuego-market-prices` Cloudflare Worker.
-- BUY uses Ask; SELL uses Bid.
-- Limit mode keeps manual entry and does not overwrite the user's limit price.
-- Quote failure, closed markets, stale quotes, or invalid quotes leave manual entry available.
-- Adds Biquote instrument-library search to the instrument picker. Search results can be used once without automatically saving them to the calculator library.
-- Keeps the existing broker specifications and position-sizing calculations unchanged.
-- Updates the offline app-shell cache to v24. External quotes are not cached by the service worker.
+## Separate services
+
+### Existing Biquote Worker (unchanged)
+`https://el-fuego-market-prices.emmanuelchisom2606.workers.dev`
+
+The calculator continues to use `/api/price` and `/api/search` on that existing Worker. This project does not replace or modify that Worker.
+
+### New economic calendar Worker
+Deploy `el-fuego-economic-calendar-worker.js` as a separate Cloudflare Worker named `el-fuego-economic-calendar` (a matching `wrangler-calendar.jsonc` is included).
+
+It exposes:
+- `/` health check
+- `/api/calendar?currencies=USD,EUR,GBP,JPY,CHF,AUD,NZD,CAD&impact=high,medium,low,holiday&days=7`
+
+It fetches the free ShowMyTrades economic calendar API, validates/normalizes events, applies a short edge cache and CORS. No API key is required. The upstream provider caches its calendar for 15 minutes; refreshes do not guarantee newer source data every time.
+
+After deploying the calendar Worker, copy its actual `workers.dev` URL and replace the placeholder in `index.html`:
+
+`const CALENDAR_WORKER = 'https://REPLACE-WITH-YOUR-ECONOMIC-CALENDAR-WORKER.workers.dev';`
+
+Do not change `BIQUOTE_WORKER`.
 
 ## Important
+- Biquote prices are indicative, not guaranteed broker execution prices. Broker specifications remain the sizing authority.
+- Calendar data is informational and may be incomplete or revised. It is not a trading signal.
+- ShowMyTrades permits use in an app/website subject to its published terms; do not resell its calendar as a standalone public calendar API. Attribution is included in the calendar UI.
+- The app uses WAT (Africa/Lagos) for calendar display.
 
-Biquote prices are indicative third-party prices, not guaranteed EquityEdge / MT5 execution prices. Always verify the quote in the broker terminal before placing a trade. Broker contract size, tick size/value, volume limits and profit currency in the calculator remain the authority for position sizing.
+## Deployment
+1. Deploy the new calendar Worker separately.
+2. Set its actual URL in `CALENDAR_WORKER` in `index.html`.
+3. Upload the calculator project files to the existing Position Sizer deployment.
+4. Refresh/reopen the installed PWA to receive the v25 app shell.
 
-The calculator expects the separate market-price Worker to expose:
-- `/api/price?symbol=EURUSD`
-- `/api/search?q=gold`
 
-Use the supplied `el-fuego-market-prices-worker.js` file to update the separate Cloudflare Worker named `el-fuego-market-prices`. Deploy that Worker before expecting Biquote library search to work. The existing Worker endpoint `/api/price` remains supported.
-
-## Files
-
-- `index.html` — active application and interface.
-- `select-ui.js` — instrument-picker UI controls.
-- `sw.js` — offline app-shell cache.
-- `manifest.json`, icons — installable PWA metadata.
-- `el-fuego-market-prices-worker.js` is supplied separately for the separate price Worker.
-
-`app.js` is an older, unused file in the supplied source archive; the active v23 app is embedded in `index.html`.
-
-## Deploy
-
-Deploy this project directory to the existing static-assets Cloudflare Worker as usual. Separately update and deploy the `el-fuego-market-prices` Worker with the supplied Worker source.
+## File notes
+- `index.html` contains the active v25 interface and application logic.
+- `app.js` is retained for compatibility/history but is an older standalone file and is not loaded by the current `index.html`. Do not treat it as the active application logic.
+- `style.css` is retained from the earlier project; current v25 styling is embedded in `index.html`.
+- `select-ui.js` is loaded by `index.html`.

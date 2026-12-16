@@ -1,0 +1,6 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "el-fuego-economic-calendar",
+  "main": "./el-fuego-economic-calendar-worker.js",
+  "compatibility_date": "2026-12-16"
+}
