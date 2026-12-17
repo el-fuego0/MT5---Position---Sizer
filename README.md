@@ -1,8 +1,8 @@
-# El_fuego's MT5 Position Sizer (v25)
+# El_fuego's MT5 Position Sizer (v26)
 
 Mobile-first installable MT5 position-sizing calculator.
 
-## v25 changes
+## v26 changes
 - Refined EF app identity and installed-app icons.
 - More distinctive typography and improved contrast.
 - Dedicated Bid (red) / Ask (green) quote cards.
@@ -45,11 +45,22 @@ Do not change `BIQUOTE_WORKER`.
 1. Deploy the new calendar Worker separately.
 2. Set its actual URL in `CALENDAR_WORKER` in `index.html`.
 3. Upload the calculator project files to the existing Position Sizer deployment.
-4. Refresh/reopen the installed PWA to receive the v25 app shell.
+4. Refresh/reopen the installed PWA to receive the v26 app shell.
 
 
 ## File notes
-- `index.html` contains the active v25 interface and application logic.
+- `index.html` contains the active v26 interface and application logic.
 - `app.js` is retained for compatibility/history but is an older standalone file and is not loaded by the current `index.html`. Do not treat it as the active application logic.
-- `style.css` is retained from the earlier project; current v25 styling is embedded in `index.html`.
+- `style.css` is retained from the earlier project; current v26 styling is embedded in `index.html`.
 - `select-ui.js` is loaded by `index.html`.
+
+
+## V26 UX updates
+- Exact mathematical lot requirement is shown separately from the rounded-up MT5 volume.
+- Estimated loss is calculated from the rounded-up executable volume.
+- High-impact calendar events have a prominent red treatment and clearer currency chips.
+- Light/dark themes are available and remembered locally.
+- Account balance, currency, risk mode and risk value are saved locally for the next session.
+- Risk alert threshold is available under the discreet Advanced risk alert disclosure.
+
+The sizing engine, Biquote Worker URL, economic-calendar Worker URL and broker specification model are retained from the supplied project.

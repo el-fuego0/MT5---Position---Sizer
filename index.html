@@ -11,6 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("mt5ps_theme")||"dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
 <style>
 :root{
   color-scheme:dark;
@@ -585,6 +586,161 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .cal-credit{font-size:9px;color:#72879d;text-align:center;margin:13px 0 3px}.cal-credit a{color:#9dc8bf;text-decoration:none}
 @media(max-width:370px){.calendar-event{grid-template-columns:47px 33px 1fr;gap:6px}.cal-event-title{font-size:10.5px}}
 
+
+/* V26 product polish: clear hierarchy, calendar severity and theme system */
+.theme-toggle{font-size:17px;font-weight:800;color:var(--amber)}
+.account-status{font-size:9px;font-weight:800;letter-spacing:.8px;color:var(--muted);padding:4px 7px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+.account-status.saved{color:var(--green);border-color:#55d6a555;background:var(--green-dim)}
+.account-guidance{display:flex;align-items:center;gap:10px;padding:10px 11px;margin:0 0 13px;border:1px solid var(--line-strong);border-left:3px solid var(--green);border-radius:10px;background:var(--surface-2)}
+.account-guidance-mark{font:700 11px var(--mono);color:var(--green);background:var(--green-dim);padding:6px 7px;border-radius:7px}
+.account-guidance strong{display:block;font-size:12px;color:var(--txt)}
+.account-guidance small{display:block;font-size:10px;color:var(--muted);margin-top:2px;line-height:1.35}
+.account-grid .field label{font-size:10px;letter-spacing:.45px;font-weight:800}
+.account-grid #balance{font-size:19px!important;min-height:48px}
+.account-grid #riskMode{min-height:48px;font-size:13px;font-weight:750}
+.account-grid .input-combo{min-height:48px;border-color:var(--line-strong)}
+.risk-alert-disclosure{margin-top:13px;border-top:1px solid var(--line);padding-top:10px}
+.risk-alert-disclosure summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;cursor:pointer;color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.25px}
+.risk-alert-disclosure summary::-webkit-details-marker{display:none}
+.risk-alert-disclosure summary:after{content:"＋";color:var(--muted);font-size:14px}
+.risk-alert-disclosure[open] summary:after{content:"−"}
+.risk-alert-current{margin-left:auto;font-weight:600;color:var(--muted)}
+.risk-alert-current b{color:var(--amber);font-family:var(--mono);margin-left:4px}
+.risk-alert-setting{padding-top:10px;margin-top:7px}
+.risk-alert-setting .ctrl{max-width:150px}
+.mt5-volume-recommendation{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 2px;padding:10px 12px;border:1px solid #3d6d5c;border-radius:11px;background:linear-gradient(110deg,#122b24,#12202a)}
+.mt5-volume-recommendation>div{min-width:0}
+.mt5-volume-label{display:block;font-size:9px;letter-spacing:.75px;font-weight:850;color:#8bcfb0;line-height:1.3}
+.mt5-volume-recommendation strong{display:block;font:700 17px var(--mono);color:#70e0ad;margin-top:3px}
+.mt5-volume-note{font-size:9.5px;line-height:1.35;color:#b6c9c3;text-align:right;max-width:48%}
+.mt5-volume-recommendation.over-target{border-color:#a34d59;background:linear-gradient(110deg,#351b22,#211a22)}
+.mt5-volume-recommendation.over-target .mt5-volume-label,
+.mt5-volume-recommendation.over-target strong{color:#ff929b}
+.mt5-volume-recommendation.over-target .mt5-volume-note{color:#f2c4c7}
+
+/* Calendar: severity is communicated by the whole event row, not a tiny dot alone */
+.calendar-controls{gap:8px}
+.cal-control{font-size:11px;padding:8px 13px}
+.cal-chip-row{gap:7px}
+.cal-chip{font-size:10px;padding:7px 10px;min-width:42px}
+#calendarCurrencyFilters .cal-chip{font-weight:850;letter-spacing:.35px}
+#calendarCurrencyFilters .cal-chip.active{background:#1b2d40;border-color:#53718e;color:#e4f0fb}
+.calendar-event{grid-template-columns:54px 42px minmax(0,1fr);gap:9px;padding:12px 9px;margin:5px 0;border:1px solid transparent;border-bottom-color:#ffffff12;border-radius:10px;transition:background .15s,border-color .15s}
+.cal-time{font-size:11px;font-weight:700;padding-top:5px}
+.cal-currency{font-size:10px;letter-spacing:.4px;padding:6px 3px;border-radius:7px;min-width:38px}
+.cal-event-content{min-width:0}
+.cal-event-title{font-size:12px;font-weight:750;line-height:1.4}
+.cal-impact{width:8px;height:8px;margin-right:6px}
+.cal-event-meta{align-items:center;gap:7px;margin-top:7px}
+.impact-label{font-size:8px;font-weight:900;letter-spacing:.55px;padding:3px 6px;border-radius:5px;white-space:nowrap}
+.impact-high{background:#ff52631c;border:1px solid #ff63735c;color:#ff8b95}
+.impact-medium{background:#e6a33a18;border:1px solid #dba54a55;color:#efc06f}
+.high-impact{background:linear-gradient(100deg,#32171e 0%,#241820 62%,#1a1b27 100%);border:1px solid #b74655aa;border-left:3px solid #ff596b;box-shadow:inset 0 0 22px #ff33400c,0 4px 15px #0002}
+.high-impact .cal-time{color:#ffadb4}
+.high-impact .cal-currency{background:#531e29;border-color:#d44b5b;color:#ffd6d9;box-shadow:0 0 12px #ff46551c}
+.high-impact .cal-event-title{color:#fff0f1}
+.high-impact .cal-impact.high{width:9px;height:9px;box-shadow:0 0 0 3px #ff53651c,0 0 10px #ff5365a8;animation:highNewsPulse 1.8s ease-in-out infinite}
+.high-impact .cal-event-meta>span:first-child{color:#ff9ca5}
+.medium-impact{background:#c28a2a0b;border-color:#b8863b25}
+@keyframes highNewsPulse{0%,100%{opacity:1;box-shadow:0 0 0 3px #ff53651c,0 0 10px #ff5365a8}50%{opacity:.72;box-shadow:0 0 0 5px #ff536510,0 0 5px #ff536566}}
+#calendarCurrencyFilters [data-currency="USD"].active{border-color:#5c8bc2;color:#b8d8ff}
+#calendarCurrencyFilters [data-currency="EUR"].active{border-color:#8875c7;color:#d0c4ff}
+#calendarCurrencyFilters [data-currency="GBP"].active{border-color:#b0789e;color:#f0c2df}
+#calendarCurrencyFilters [data-currency="JPY"].active{border-color:#c17b81;color:#ffc2c6}
+#calendarCurrencyFilters [data-currency="CHF"].active{border-color:#b68a58;color:#f1d0a4}
+#calendarCurrencyFilters [data-currency="AUD"].active{border-color:#5a9b79;color:#b4edce}
+#calendarCurrencyFilters [data-currency="NZD"].active{border-color:#5897a5;color:#b6e9f0}
+#calendarCurrencyFilters [data-currency="CAD"].active{border-color:#bb765e;color:#f5c0ad}
+.currency-usd{color:#b8d8ff!important;background:#1c3450!important;border-color:#426d9b!important}
+.currency-eur{color:#d0c4ff!important;background:#30284b!important;border-color:#6553a1!important}
+.currency-gbp{color:#f0c2df!important;background:#40263a!important;border-color:#8d527e!important}
+.currency-jpy{color:#ffc2c6!important;background:#48272c!important;border-color:#a55761!important}
+.currency-chf{color:#f1d0a4!important;background:#40311f!important;border-color:#8f6a3b!important}
+.currency-aud{color:#b4edce!important;background:#1c3b2c!important;border-color:#3d805e!important}
+.currency-nzd{color:#b6e9f0!important;background:#1d3a42!important;border-color:#427f8d!important}
+.currency-cad{color:#f5c0ad!important;background:#442c25!important;border-color:#95604b!important}
+
+/* Light theme — coordinated surfaces, text, controls, calendar and modals */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f1f4f8;--surface:#ffffff;--surface-2:#f4f7fa;--surface-3:#e8eef4;
+  --line:#d8e0e8;--line-strong:#b8c6d4;--muted:#657487;--txt:#182433;
+  --green:#087f5b;--green-dim:#dff4eb;--red:#c73545;--red-dim:#fae7e9;
+  --amber:#9a6200;--blue:#2563a6;
+}
+:root[data-theme="light"] body{background:radial-gradient(circle at 50% -10%,#dce9f5 0%,transparent 48%),var(--bg);color:var(--txt)}
+:root[data-theme="light"] .status-pill{background:#fff;color:#526174}
+:root[data-theme="light"] .brand-icon{box-shadow:0 4px 12px #20354a22}
+:root[data-theme="light"] .hero-card{background:linear-gradient(145deg,#e1f4eb,#f5fbf8);border-color:#a8d8c4}
+:root[data-theme="light"] .hero-card.is-error{background:#fae9eb;border-color:#e4b6bd}
+:root[data-theme="light"] .hero-lots{color:#087f5b}
+:root[data-theme="light"] .tele-label{color:#647487}
+:root[data-theme="light"] .tele-val{color:#182433}
+:root[data-theme="light"] .tabs{background:#e6edf4;border-color:#d0dae4}
+:root[data-theme="light"] .tab{color:#607083}
+:root[data-theme="light"] .tab.active{background:#fff;color:#152436;box-shadow:0 1px 4px #1d34451c}
+:root[data-theme="light"] .panel{background:#fff;border-color:#d7e0e8;box-shadow:0 3px 12px #1d34450d}
+:root[data-theme="light"] .panel-title{color:#314257}
+:root[data-theme="light"] .input-combo,:root[data-theme="light"] input.ctrl,:root[data-theme="light"] .pill-box,:root[data-theme="light"] .sl-distance-readout,:root[data-theme="light"] .seg-bar,:root[data-theme="light"] .risk-box{background:#f5f8fb;border-color:#d5dfe8;color:#182433}
+:root[data-theme="light"] input,:root[data-theme="light"] select{color:#182433}
+:root[data-theme="light"] .input-combo:has(#balance){background:#eaf1f7;border-color:#b7c8d8}
+:root[data-theme="light"] .seg-btn{color:#657487}
+:root[data-theme="light"] .seg-btn.active{background:#dff4eb;border-color:#9bd2bc;color:#087f5b}
+:root[data-theme="light"] .instrument-stage{background:linear-gradient(180deg,#e8eff6,#f6f9fc);border-color:#d1dce6}
+:root[data-theme="light"] .instrument-sym,:root[data-theme="light"] .instrument-desc{color:#182433}
+:root[data-theme="light"] .market-strip{background:#f1f5f9;border-color:#d6e0e9}
+:root[data-theme="light"] .quote-chip{background:#fff;color:#182433;border-color:#d5dfe8}
+:root[data-theme="light"] .quote-chip small{color:#087f5b}
+:root[data-theme="light"] .mkt-btn{background:#e3f4ed;color:#087f5b;border-color:#b5dfce}
+:root[data-theme="light"] .pill-box.long{background:#e5f5ed;border-color:#b5dfce}
+:root[data-theme="light"] .pill-box.short,:root[data-theme="light"] .pill-box.sl-box{background:#fae9eb;border-color:#e7c0c4}
+:root[data-theme="light"] .pill-box.long .pill-tag{color:#087f5b}
+:root[data-theme="light"] .pill-box.short .pill-tag,:root[data-theme="light"] .pill-box.sl-box .pill-tag{color:#b83242}
+:root[data-theme="light"] .primary-cta{background:#087f5b;color:#fff}
+:root[data-theme="light"] .btn-ghost,:root[data-theme="light"] .icon-btn{background:#f4f7fa;color:#405267;border-color:#ccd7e1}
+:root[data-theme="light"] .drawer-summary,:root[data-theme="light"] .list-sub,:root[data-theme="light"] .note{color:#657487}
+:root[data-theme="light"] .calendar-hero{background:radial-gradient(circle at 100% 0%,#d5eee5 0,transparent 48%),linear-gradient(145deg,#fff,#edf3f8);border-color:#cbdbe6;color:#182433}
+:root[data-theme="light"] .calendar-kicker,:root[data-theme="light"] .calendar-sub{color:#617287}
+:root[data-theme="light"] .cal-control,:root[data-theme="light"] .cal-chip{background:#f5f8fb;border-color:#d5dfe8;color:#526174}
+:root[data-theme="light"] .cal-control.active{background:#e0f3eb;color:#087f5b;border-color:#a7d7c3}
+:root[data-theme="light"] .cal-chip.active{background:#e4f1f8;color:#244f70;border-color:#aac6d8}
+:root[data-theme="light"] .cal-chip.impact-high.active{background:#fbe7e9;color:#b83242;border-color:#e2aab1}
+:root[data-theme="light"] .cal-chip.impact-medium.active{background:#fff3dd;color:#8c5a00;border-color:#e7c98f}
+:root[data-theme="light"] .calendar-day{background:#edf2f7;border-color:#d6e0e9;color:#33465b}
+:root[data-theme="light"] .calendar-day span,:root[data-theme="light"] .cal-time{color:#526174}
+:root[data-theme="light"] .calendar-event{border-bottom-color:#dce4ec}
+:root[data-theme="light"] .cal-event-title{color:#26384c}
+:root[data-theme="light"] .cal-values b{color:#42556a}
+:root[data-theme="light"] .cal-values em{color:#718096}
+:root[data-theme="light"] .high-impact{background:linear-gradient(100deg,#fff0f1,#fff7f7);border-color:#e4a3aa;border-left-color:#d62f42;box-shadow:0 3px 12px #7b1d2b0b}
+:root[data-theme="light"] .high-impact .cal-event-title{color:#6f1723}
+:root[data-theme="light"] .high-impact .cal-time{color:#9d2634}
+:root[data-theme="light"] .high-impact .cal-currency{background:#f8dfe2;color:#a82030;border-color:#e7aab1}
+:root[data-theme="light"] .high-impact .cal-event-meta>span:first-child{color:#a82030}
+:root[data-theme="light"] .medium-impact{background:#fffaf0;border-color:#f0dfbd}
+:root[data-theme="light"] .mt5-volume-recommendation{background:linear-gradient(110deg,#e3f4eb,#eff8f4);border-color:#acd7c3}
+:root[data-theme="light"] .mt5-volume-label{color:#287a5d}
+:root[data-theme="light"] .mt5-volume-recommendation strong{color:#087f5b}
+:root[data-theme="light"] .mt5-volume-note{color:#526c60}
+:root[data-theme="light"] .mt5-volume-recommendation.over-target{background:linear-gradient(110deg,#fae8eb,#fff5f5);border-color:#e3aeb5}
+:root[data-theme="light"] .mt5-volume-recommendation.over-target .mt5-volume-label,:root[data-theme="light"] .mt5-volume-recommendation.over-target strong,:root[data-theme="light"] .mt5-volume-recommendation.over-target .mt5-volume-note{color:#a52b3a}
+:root[data-theme="light"] .risk-alert-disclosure{border-color:#dbe3eb}
+:root[data-theme="light"] .modal-backdrop{background:#23344899}
+:root[data-theme="light"] .modal-sheet{background:#fff;border-color:#d4dee8;color:#182433;box-shadow:0 18px 55px #20364a33}
+:root[data-theme="light"] .instrument-option{background:#f5f8fb;color:#182433;border-color:#d5dfe8}
+:root[data-theme="light"] .instrument-option:hover{background:#eaf1f7}
+:root[data-theme="light"] .instrument-option.selected{background:#e2f4eb;border-color:#9dd3bc}
+:root[data-theme="light"] .mild-warn-toast{background:#fff6e7;border-color:#e4c98e;box-shadow:0 10px 28px #20364a22}
+:root[data-theme="light"] .mild-warn-body{color:#5e4b2b}
+:root[data-theme="light"] .spec-row-actions .btn-ghost{background:#f4f7fa}
+:root[data-theme="light"] .cal-credit{color:#68798b}
+:root[data-theme="light"] .cal-credit a{color:#287a66}
+@media(max-width:390px){
+ .mt5-volume-recommendation{align-items:flex-start;flex-direction:column}
+ .mt5-volume-note{text-align:left;max-width:none}
+ .account-guidance small{font-size:9.5px}
+}
+@media(prefers-reduced-motion:reduce){.high-impact .cal-impact.high{animation:none}}
 </style>
 </head>
 <body>
@@ -602,10 +758,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       <img src="icon-192.png" alt="EF" class="brand-icon">
       <div class="brand-meta">
         <span class="brand-sub">EL_FUEGO'S</span>
-        <div class="brand-title">MT5 POSITION SIZER <span class="ver">v25</span> <span class="badge-pro">PRO</span></div>
+        <div class="brand-title">MT5 POSITION SIZER <span class="ver">v26</span> <span class="badge-pro">PRO</span></div>
       </div>
     </div>
     <div class="top-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span id="themeIcon">☀</span></button>
       <button class="icon-btn" id="quickSpecsBtn" type="button" title="Toggle Broker Specs" aria-label="Toggle Broker Specs">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
@@ -627,6 +784,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       <div class="hero-lots num" id="heroLots">— <small>LOTS</small></div>
     </div>
     <div class="hero-submsg hidden" id="heroSubmsg"></div>
+    <div class="mt5-volume-recommendation hidden" id="mt5VolumeRecommendation">
+      <div><span class="mt5-volume-label">NEAREST VALID MT5 VOLUME · ROUNDED UP</span><strong class="num" id="mt5RoundedLots">—</strong></div>
+      <span class="mt5-volume-note" id="mt5VolumeNote">Estimated loss uses this executable volume.</span>
+    </div>
 
     <div class="telemetry-grid">
       <div class="tele-item">
@@ -634,7 +795,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
         <span class="tele-val num" id="teleTarget">$50.00 USD (1.00%)</span>
       </div>
       <div class="tele-item">
-        <span class="tele-label">Est. Loss:</span>
+        <span class="tele-label">Est. Loss @ MT5 Volume:</span>
         <span class="tele-val num" id="teleLoss">—</span>
       </div>
       <div class="tele-item">
@@ -658,11 +819,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           ACCOUNT &amp; RISK
         </h2>
+        <span class="account-status" id="accountSavedStatus">PROFILE SETTINGS</span>
       </div>
 
-      <div class="grid-2" style="margin-bottom:12px">
+      <div class="account-guidance"><span class="account-guidance-mark">01</span><span><strong>Confirm your account before sizing</strong><small>Balance, currency and risk mode affect every calculation.</small></span></div>
+      <div class="grid-2 account-grid" style="margin-bottom:12px">
         <div class="field">
-          <label for="balance">Account Balance</label>
+          <label for="balance">CURRENT ACCOUNT BALANCE</label>
           <div class="input-combo">
             <input id="balance" class="num" type="number" min="0" step="any" value="5000">
             <select id="currency" data-compact="1" data-select-title="Account currency">
@@ -673,7 +836,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
         </div>
 
         <div class="field">
-          <label for="riskMode">Risk Mode</label>
+          <label for="riskMode">RISK INPUT MODE</label>
           <select id="riskMode" data-select-title="Risk input method">
             <option value="percent">Percentage (%)</option>
             <option value="cash">Cash Amount</option>
@@ -699,11 +862,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
           <span class="risk-eq num" id="riskEquivalent">$50.00 USD</span>
         </div>
       </div>
-      <div class="field risk-alert-setting">
-        <label for="riskAlertThreshold">Risk alert threshold (%)</label>
-        <input id="riskAlertThreshold" class="ctrl num" type="number" min="0.05" max="10" step="0.05" value="0.8" inputmode="decimal">
-        <div class="note">A gentle warning appears when calculated risk exceeds this level. Adjust it to your prop-firm rules.</div>
-      </div>
+      <details class="risk-alert-disclosure">
+        <summary><span>Advanced risk alert</span><span class="risk-alert-current">Alert threshold <b id="riskAlertSummary">0.80%</b></span></summary>
+        <div class="field risk-alert-setting">
+          <label for="riskAlertThreshold">Risk alert threshold (%)</label>
+          <input id="riskAlertThreshold" class="ctrl num" type="number" min="0.05" max="10" step="0.05" value="0.8" inputmode="decimal">
+          <div class="note">A discreet warning appears when the rounded MT5 volume exceeds this account-risk level.</div>
+        </div>
+      </details>
     </div>
 
     <div class="panel">
@@ -933,6 +1099,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 </div>
 
 <script>
+
+
 const $ = id => document.getElementById(id);
 const fields = ['tickSize','tickValue','tickCurrency','contractSize','step','minVol','maxVol'];
 const key = 'mt5ps_v1';
@@ -947,6 +1115,49 @@ let lastWarnKey = '';
 let warnHideTimer = null;
 
 function save() { localStorage.setItem(key, JSON.stringify(store)); }
+
+// Theme and account profile preferences are stored locally on this device.
+const savedProfile = store.settings.accountProfile || null;
+if (savedProfile) {
+  if (savedProfile.balance != null) $('balance').value = savedProfile.balance;
+  if (savedProfile.currency) $('currency').value = savedProfile.currency;
+  if (savedProfile.riskMode) $('riskMode').value = savedProfile.riskMode;
+  if (savedProfile.risk != null) $('risk').value = savedProfile.risk;
+}
+function applyTheme(theme) {
+  const next = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('mt5ps_theme', next); } catch (_) {}
+  $('themeIcon').textContent = next === 'dark' ? '☀' : '☾';
+  $('themeToggle').setAttribute('aria-label', next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  $('themeToggle').title = next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = next === 'dark' ? '#0b1118' : '#f3f6fa';
+}
+applyTheme(document.documentElement.dataset.theme || 'dark');
+$('themeToggle').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+function persistAccountProfile() {
+  store.settings.accountProfile = {
+    balance: $('balance').value,
+    currency: $('currency').value,
+    riskMode: $('riskMode').value,
+    risk: $('risk').value
+  };
+  save();
+  $('accountSavedStatus').textContent = 'PROFILE SAVED';
+  $('accountSavedStatus').classList.add('saved');
+}
+['balance','currency','riskMode','risk'].forEach(id => {
+  $(id).addEventListener('change', persistAccountProfile);
+  $(id).addEventListener('input', () => {
+    $('accountSavedStatus').textContent = 'UPDATING PROFILE';
+    $('accountSavedStatus').classList.remove('saved');
+    if (id === 'balance' || id === 'risk') persistAccountProfile();
+  });
+});
+$('riskAlertSummary').textContent = `${Number(store.settings.riskAlertThreshold || 0.8).toFixed(2)}%`;
+
 
 function showMildLotWarning(msg, dedupKey = '') {
   if (dedupKey && dedupKey === lastWarnKey) return;
@@ -967,6 +1178,7 @@ riskAlertInput.addEventListener('change', () => {
     return;
   }
   store.settings.riskAlertThreshold = value;
+  $('riskAlertSummary').textContent = `${value.toFixed(2)}%`;
   save();
   lastWarnKey = '';
   $('mildLotWarning').classList.remove('show');
@@ -1263,7 +1475,7 @@ function renderEconomicCalendar(){
     if(day!==lastDay){html+=`<div class="calendar-day"><strong>${safeText(day)}</strong><span>${safeText(calendarTime(ev.ts))} WAT onwards</span></div>`;lastDay=day;}
     const impact=String(ev.impact||'low').toLowerCase();
     const status=ev.status&&ev.status!=='scheduled'?` · ${safeText(ev.status)}`:'';
-    html+=`<article class="calendar-event"><div class="cal-time">${safeText(calendarTime(ev.ts))}</div><div class="cal-currency">${safeText(ev.currency)}</div><div><div class="cal-event-title"><i class="cal-impact ${impact}"></i>${safeText(ev.title)}</div><div class="cal-event-meta"><span>${impact.toUpperCase()}${status}</span><div class="cal-values"><span><em>PREV</em><b>${safeText(ev.previous)}</b></span><span><em>FCST</em><b>${safeText(ev.forecast)}</b></span><span><em>ACT</em><b>${safeText(ev.actual)}</b></span></div></div></div></article>`;
+    html+=`<article class="calendar-event ${impact==='high'?'high-impact':''} ${impact==='medium'?'medium-impact':''}"><div class="cal-time">${safeText(calendarTime(ev.ts))}</div><div class="cal-currency currency-${safeText(ev.currency).toLowerCase()}">${safeText(ev.currency)}</div><div class="cal-event-content"><div class="cal-event-title"><i class="cal-impact ${impact}"></i>${safeText(ev.title)}</div><div class="cal-event-meta"><span class="impact-label impact-${impact}">${impact==='high'?'HIGH IMPACT':impact==='medium'?'MEDIUM IMPACT':impact.toUpperCase()}${status}</span><div class="cal-values"><span><em>PREV</em><b>${safeText(ev.previous)}</b></span><span><em>FCST</em><b>${safeText(ev.forecast)}</b></span><span><em>ACT</em><b>${safeText(ev.actual)}</b></span></div></div></div></article>`;
   });
   $('calendarEvents').innerHTML=html;
 }
@@ -1835,6 +2047,7 @@ $('saveSpec').onclick = () => {
 };
 
 function setHeroError(title, msg) {
+  $('mt5VolumeRecommendation').classList.add('hidden');
   const card = $('heroCard');
   card.classList.add('is-error');
   $('heroKickerText').textContent = 'INPUT CHECK REQUIRED';
@@ -1847,8 +2060,9 @@ function setHeroError(title, msg) {
 function resetHeroIdle() {
   const card = $('heroCard');
   card.classList.remove('is-error');
-  $('heroKickerText').textContent = 'RECOMMENDED POSITION SIZE';
+  $('heroKickerText').textContent = 'CALCULATED POSITION SIZE';
   $('heroLots').innerHTML = '— <small>LOTS</small>';
+  $('mt5VolumeRecommendation').classList.add('hidden');
   $('heroSubmsg').classList.add('hidden');
   $('teleLoss').textContent = '—';
   $('copyResult').classList.add('hidden');
@@ -1919,28 +2133,33 @@ async function runCalculation(silent = false) {
   }
 
   const raw = cash / riskPerLot;
-  const lot = Math.floor((raw + 1e-10) / step) * step;
-  const rounded = Number(lot.toFixed(8));
+  // Show the exact mathematical requirement, then round UP to the broker's volume step.
+  const volumeSteps = Math.ceil((raw / step) - 1e-10);
+  const rounded = Number((Math.max(min, volumeSteps * step)).toFixed(8));
   $('fxStatus').textContent = `1 ${tcur} = ${fx.rate.toPrecision(7)} ${cur} · ${fx.source}${fx.date ? ' · ' + fx.date : ''}`;
 
-  if (rounded < min) {
-    setHeroError('Below Min Volume', `Calculated ${raw.toFixed(5)} lots is below broker minimum (${min}).`);
-    return;
-  }
-  if (rounded > max) {
-    setHeroError('Above Max Volume', `Calculated ${raw.toFixed(3)} lots exceeds broker maximum (${max}).`);
+  if (rounded > max + 1e-9) {
+    setHeroError('Above Max Volume', `The calculated requirement is ${raw.toFixed(5)} lots. Rounding up to the next valid MT5 step would exceed your broker maximum (${max}).`);
     return;
   }
 
   const actual = rounded * riskPerLot;
+  const rawLotText = raw.toFixed(8).replace(/0+$/, '').replace(/\.$/, '');
   const lotText = rounded.toFixed(8).replace(/0+$/, '').replace(/\.$/, '');
   const stopDist = Math.abs(entry - sl);
+  const roundedAboveTarget = actual > cash + 1e-8;
 
   const card = $('heroCard');
   card.classList.remove('is-error');
-  $('heroKickerText').textContent = 'RECOMMENDED POSITION SIZE';
-  $('heroLots').innerHTML = `${lotText} <small>LOTS</small>`;
+  $('heroKickerText').textContent = 'CALCULATED POSITION SIZE';
+  $('heroLots').innerHTML = `${rawLotText} <small>LOTS</small>`;
   $('heroSubmsg').classList.add('hidden');
+  $('mt5VolumeRecommendation').classList.remove('hidden');
+  $('mt5RoundedLots').textContent = `${lotText} LOTS`;
+  $('mt5VolumeNote').textContent = roundedAboveTarget
+    ? `Rounded up from ${rawLotText}. This volume exceeds your target risk; review before placing the trade.`
+    : `Rounded up from ${rawLotText} to the nearest valid broker volume step.`;
+  $('mt5VolumeRecommendation').classList.toggle('over-target', roundedAboveTarget);
   $('teleTarget').textContent = `${cash.toFixed(2)} ${cur} (${riskPct.toFixed(2)}%)`;
   $('teleLoss').textContent = `${actual.toFixed(2)} ${cur}`;
   $('teleStop').textContent = `${stopDist.toFixed(stopDist < 1 ? 5 : 2)} pts`;
@@ -1957,7 +2176,7 @@ async function runCalculation(silent = false) {
 
   const copyBtn = $('copyResult');
   copyBtn.classList.remove('hidden');
-  const summaryStr = `${sym()} ${direction.toUpperCase()} | ${lotText} lots | Risk ${actual.toFixed(2)} ${cur} | Entry ${entry} | SL ${sl}`;
+  const summaryStr = `${sym()} ${direction.toUpperCase()} | Calculated ${rawLotText} lots | MT5 volume ${lotText} lots (rounded up) | Est. loss ${actual.toFixed(2)} ${cur} | Target ${cash.toFixed(2)} ${cur} | Entry ${entry} | SL ${sl}`;
   copyBtn.onclick = () => {
     navigator.clipboard?.writeText(summaryStr);
     copyBtn.textContent = 'Copied ✓';
@@ -1973,6 +2192,7 @@ async function runCalculation(silent = false) {
       entry,
       sl,
       lot: rounded,
+      rawLot: raw,
       risk: cash,
       actual,
       currency: cur,
@@ -2032,7 +2252,7 @@ function renderHistory() {
       <div>
         <b>${r.symbol} · <span style="color:${r.direction === 'short' ? 'var(--red)' : 'var(--green)'}">${(r.direction || '').toUpperCase()}</span></b>
         <div class="list-sub num">${new Date(r.date).toLocaleString()} · Entry ${r.entry} · SL ${r.sl}</div>
-        <div class="list-sub num">Risk ${r.actual.toFixed(2)} ${r.currency} (${r.riskPct}%) · Bal ${r.balance}</div>
+        <div class="list-sub num">Calculated ${Number(r.rawLot ?? r.lot).toFixed(5)} lots · Est. loss ${r.actual.toFixed(2)} ${r.currency} · Bal ${r.balance}</div>
       </div>
       <b class="num" style="color:var(--green);font-size:15px">${r.lot} lots</b>
     </div>
@@ -2058,6 +2278,8 @@ refreshBiquoteQuote();
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+
+
 </script>
 <script src="select-ui.js"></script>
 </body>

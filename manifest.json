@@ -1,11 +1,11 @@
 {
-  "name": "El_fuego's MT5 Position Sizer",
-  "short_name": "MT5 Sizer",
-  "description": "Precision MT5 position sizing with live indicative quotes and a focused economic calendar.",
+  "name": "EL_FUEGO MT5 Position Sizer",
+  "short_name": "EL_FUEGO Sizer",
+  "description": "MT5 position sizing with exact lot calculations, rounded-up broker volume, live indicative quotes and an enhanced economic calendar.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#070c14",
-  "theme_color": "#0b1421",
+  "background_color": "#0b1118",
+  "theme_color": "#0b1118",
   "icons": [
     {
       "src": "icon-192.png",
