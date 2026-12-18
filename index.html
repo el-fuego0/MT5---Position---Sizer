@@ -741,6 +741,51 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  .account-guidance small{font-size:9.5px}
 }
 @media(prefers-reduced-motion:reduce){.high-impact .cal-impact.high{animation:none}}
+
+/* Optional take-profit and live risk/reward readout */
+.tp-box{border-color:#3d8066!important;background:linear-gradient(145deg,#10281f,#111c25)!important}
+.tp-box .pill-tag{color:#8dd8b5}
+.tp-box .pill-tag small{font-size:8px;letter-spacing:.65px;color:#72b99a;margin-left:3px}
+.rr-readout{grid-column:1/-1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:9px 11px;border:1px solid #365d50;border-radius:10px;background:linear-gradient(120deg,#10241f,#111b25)}
+.rr-readout-title{font-size:9px;font-weight:850;letter-spacing:1px;color:#8ac9ad}
+.rr-readout-value{font-size:16px;font-weight:800;color:#d7f5e5;line-height:1.2}
+.rr-readout-value.invalid{color:#ff929b}
+.rr-readout small{font-size:9px;color:#91a99f;line-height:1.25}
+.account-guidance{border-color:#376b57;background:linear-gradient(100deg,#142a23,#121d25);box-shadow:inset 0 0 0 1px #ffffff04}
+.account-guidance-mark{width:27px;height:27px;display:grid;place-items:center;border:1px solid #3c8d6c;color:#9ce4c1;font-size:13px}
+.account-guidance-copy{min-width:0;flex:1}
+.account-guidance strong{font-size:10px;letter-spacing:.65px;color:#a9e4c6}
+.account-guidance small{font-size:10px}
+.account-guidance-tag{flex:none;font-size:8px;font-weight:900;letter-spacing:.8px;color:#9edbbd;border:1px solid #477b64;border-radius:5px;padding:4px 6px}
+.month-week-picker{border:1px solid var(--line-strong);background:var(--surface-2);border-radius:12px;padding:10px;margin:8px 0 12px}
+.month-picker-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.month-picker-head strong{font-size:12px;letter-spacing:.3px}
+.month-nav{width:30px;height:28px;border:1px solid var(--line-strong);border-radius:7px;background:var(--surface);color:var(--txt);font-size:20px;line-height:1;cursor:pointer}
+.month-weekdays,.month-week-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.month-weekdays{margin-bottom:5px}
+.month-weekdays span{text-align:center;font-size:8px;font-weight:850;letter-spacing:.4px;color:var(--muted);padding:4px 0}
+.month-week-row{width:100%;border:1px solid transparent;background:transparent;border-radius:8px;padding:4px 2px;margin:3px 0;color:var(--txt);cursor:pointer}
+.month-week-row:disabled{opacity:.3;cursor:not-allowed}
+.month-week-row:not(:disabled):hover{background:var(--surface-3);border-color:var(--line-strong)}
+.month-week-row.active{background:#17372d;border-color:#348767}
+.month-week-row.active .month-day{color:#b7f0d2}
+.month-day{text-align:center;font:10px var(--mono);padding:5px 0;border-radius:5px;color:var(--txt)}
+.month-day.outside{color:var(--muted);opacity:.45}
+.month-week-row.active .month-day.outside{opacity:.7}
+.month-picker-foot{font-size:9px;color:var(--muted);margin-top:8px;line-height:1.4}
+:root[data-theme="light"] .tp-box{background:linear-gradient(145deg,#e6f5ed,#f3f8f6)!important;border-color:#acd7c3!important}
+:root[data-theme="light"] .tp-box .pill-tag{color:#287a5d}
+:root[data-theme="light"] .rr-readout{background:linear-gradient(120deg,#e5f4ec,#f2f7f5);border-color:#acd7c3}
+:root[data-theme="light"] .rr-readout-title{color:#287a5d}
+:root[data-theme="light"] .rr-readout-value{color:#176b4d}
+:root[data-theme="light"] .rr-readout small{color:#617b6e}
+:root[data-theme="light"] .account-guidance{background:linear-gradient(100deg,#e7f5ed,#f4f8f6);border-color:#b5d9c6}
+:root[data-theme="light"] .account-guidance strong{color:#176b4d}
+:root[data-theme="light"] .account-guidance-tag{color:#287a5d;border-color:#acd7c3}
+:root[data-theme="light"] .month-week-row.active{background:#e1f3e9;border-color:#9ccfb4}
+:root[data-theme="light"] .month-week-row.active .month-day{color:#176b4d}
+
+
 </style>
 </head>
 <body>
@@ -799,8 +844,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
         <span class="tele-val num" id="teleLoss">—</span>
       </div>
       <div class="tele-item">
-        <span class="tele-label">SL Gap:</span>
-        <span class="tele-val num" id="teleStop">Enter prices</span>
+        <span class="tele-label">Risk : Reward:</span>
+        <span class="tele-val num" id="teleRR">Enter TP + SL</span>
       </div>
     </div>
   </section>
@@ -822,7 +867,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
         <span class="account-status" id="accountSavedStatus">PROFILE SETTINGS</span>
       </div>
 
-      <div class="account-guidance"><span class="account-guidance-mark">01</span><span><strong>Confirm your account before sizing</strong><small>Balance, currency and risk mode affect every calculation.</small></span></div>
+      <div class="account-guidance"><span class="account-guidance-mark">✓</span><span class="account-guidance-copy"><strong>ACCOUNT CHECK · BEFORE YOU SIZE</strong><small>Verify balance, currency and risk mode before every calculation.</small></span><span class="account-guidance-tag">REVIEW</span></div>
       <div class="grid-2 account-grid" style="margin-bottom:12px">
         <div class="field">
           <label for="balance">CURRENT ACCOUNT BALANCE</label>
@@ -958,9 +1003,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
           <input id="sl" class="num" type="number" step="any" placeholder="Stop price">
         </div>
 
-        <div class="sl-distance-readout" title="The absolute price difference between your entry and stop-loss price. It helps determine your position size.">
-          <span class="sl-gauge-title">SL GAP <span class="sl-help" aria-label="Price difference between entry and stop loss">ⓘ</span></span>
-          <span class="sl-gauge-label num" id="slDistBadge">Enter entry + SL</span>
+        <div class="pill-box tp-box">
+          <span class="pill-tag">Take Profit <small>OPTIONAL</small>:</span>
+          <input id="tp" class="num" type="number" step="any" placeholder="Target price (optional)">
+        </div>
+
+        <div class="rr-readout" title="Risk-to-reward is calculated from the current entry, stop-loss and optional take-profit prices.">
+          <span class="rr-readout-title">RISK : REWARD</span>
+          <strong class="rr-readout-value num" id="rrBadge">Enter TP + SL</strong>
+          <small>Updates with the current entry price</small>
         </div>
       </div>
     </div>
@@ -1041,8 +1092,19 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <div class="panel">
       <div class="panel-head"><h2 class="panel-title">EVENT FILTERS</h2><span class="calendar-status" id="calendarCount">— events</span></div>
       <div class="calendar-controls" id="calendarRangeControls">
-        <button type="button" class="cal-control active" data-days="1">Today</button>
-        <button type="button" class="cal-control" data-days="7">7 Days</button>
+        <button type="button" class="cal-control active" data-range="today">Today</button>
+        <button type="button" class="cal-control" data-range="7days">7 Days</button>
+        <button type="button" class="cal-control" data-range="month" id="monthRangeBtn">Month / Week</button>
+      </div>
+      <div class="month-week-picker hidden" id="monthWeekPicker">
+        <div class="month-picker-head">
+          <button type="button" class="month-nav" id="prevCalendarMonth" aria-label="Previous month">‹</button>
+          <strong id="calendarMonthLabel">Month</strong>
+          <button type="button" class="month-nav" id="nextCalendarMonth" aria-label="Next month">›</button>
+        </div>
+        <div class="month-weekdays"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+        <div class="month-week-grid" id="calendarMonthGrid"></div>
+        <div class="month-picker-foot" id="selectedWeekLabel">Select a week to view its economic releases.</div>
       </div>
       <div class="cal-filter-label">Impact</div>
       <div class="cal-chip-row" id="calendarImpactFilters">
@@ -1455,20 +1517,72 @@ const CALENDAR_WORKER = 'https://el-fuego-economic-calendar.emmanuelchisom2606.w
 const CALENDAR_CURRENCIES = ['USD','EUR','GBP','JPY','CHF','AUD','NZD','CAD'];
 let calendarLoaded = false;
 let calendarEvents = [];
-let calendarDays = 1;
+let calendarRange = 'today';
 let calendarLastUpdated = '';
+let calendarViewMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+let selectedWeekStart = mondayStart(new Date());
+function mondayStart(date){const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());d.setDate(d.getDate()-((d.getDay()+6)%7));d.setHours(0,0,0,0);return d;}
+function addCalendarDays(date,days){const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());d.setDate(d.getDate()+days);return d;}
+function calendarDateKey(ts){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Lagos',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(Number(ts)*1000));const v={};parts.forEach(p=>{v[p.type]=p.value});return `${v.year}-${v.month}-${v.day}`;}
+function localDateKey(date){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;}
+function calendarWeekBounds(start){const end=addCalendarDays(start,7);return {startMs:Date.UTC(start.getFullYear(),start.getMonth(),start.getDate())-3600000,endMs:Date.UTC(end.getFullYear(),end.getMonth(),end.getDate())-3600001};}
 function activeCalendarCurrencies(){return [...document.querySelectorAll('#calendarCurrencyFilters [data-currency].active')].map(b=>b.dataset.currency)}
 function activeCalendarImpacts(){return [...document.querySelectorAll('#calendarImpactFilters [data-impact].active')].map(b=>b.dataset.impact)}
 function calendarTime(ts){return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(Number(ts)*1000))}
 function calendarDate(ts){return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',weekday:'long',day:'2-digit',month:'short',year:'numeric'}).format(new Date(Number(ts)*1000))}
 function safeText(v){return escapeHTML(v==null||v===''?'—':String(v))}
+function renderMonthWeekPicker(){
+  const monthStart=new Date(calendarViewMonth.getFullYear(),calendarViewMonth.getMonth(),1);
+  const gridStart=mondayStart(monthStart);
+  const todayKey=localDateKey(new Date());
+  const maxDate=addCalendarDays(new Date(),30);
+  $('calendarMonthLabel').textContent=monthStart.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  const currentMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+  const nextMonth=new Date(currentMonth.getFullYear(),currentMonth.getMonth()+1,1);
+  $('prevCalendarMonth').disabled=monthStart<=currentMonth;
+  $('nextCalendarMonth').disabled=monthStart>=nextMonth;
+  let html='';
+  for(let w=0;w<6;w++){
+    const weekStart=addCalendarDays(gridStart,w*7);
+    const weekEnd=addCalendarDays(weekStart,6);
+    const disabled=localDateKey(weekEnd)<todayKey||localDateKey(weekStart)>localDateKey(maxDate);
+    const active=localDateKey(weekStart)===localDateKey(selectedWeekStart);
+    html+=`<button type="button" class="month-week-row ${active?'active':''}" data-week-start="${localDateKey(weekStart)}" ${disabled?'disabled':''} aria-pressed="${active}">`;
+    for(let d=0;d<7;d++){
+      const day=addCalendarDays(weekStart,d);
+      html+=`<span class="month-day ${day.getMonth()!==monthStart.getMonth()?'outside':''}">${day.getDate()}</span>`;
+    }
+    html+='</button>';
+  }
+  $('calendarMonthGrid').innerHTML=html;
+  const b=calendarWeekBounds(selectedWeekStart);
+  const end=addCalendarDays(selectedWeekStart,6);
+  $('selectedWeekLabel').textContent=`Selected week: ${selectedWeekStart.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})} – ${end.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})} · Events shown in WAT.`;
+  $('calendarMonthGrid').querySelectorAll('[data-week-start]').forEach(btn=>btn.addEventListener('click',()=>{
+    const [y,m,d]=btn.dataset.weekStart.split('-').map(Number);
+    selectedWeekStart=new Date(y,m-1,d);
+    calendarRange='week';
+    renderMonthWeekPicker();
+    renderEconomicCalendar();
+  }));
+}
 function renderEconomicCalendar(){
   const currencies=activeCalendarCurrencies(), impacts=activeCalendarImpacts();
   const now=Date.now();
-  const end=now+calendarDays*86400000;
-  const rows=calendarEvents.filter(e=>currencies.includes(String(e.currency||'').toUpperCase())&&impacts.includes(String(e.impact||'').toLowerCase())&&Number(e.ts)*1000>=now-6*3600000&&Number(e.ts)*1000<=end).sort((a,b)=>Number(a.ts)-Number(b.ts));
+  if(calendarRange==='month'){
+    $('calendarCount').textContent='Select a week';
+    $('calendarEvents').innerHTML='<div class="cal-empty">Choose a week in the monthly calendar above to see that week’s economic releases.</div>';
+    return;
+  }
+  let startMs=now-6*3600000,endMs=now+86400000;
+  if(calendarRange==='7days')endMs=now+7*86400000;
+  if(calendarRange==='week')({startMs,endMs}=calendarWeekBounds(selectedWeekStart));
+  const rows=calendarEvents.filter(e=>{
+    const ts=Number(e.ts)*1000;
+    return currencies.includes(String(e.currency||'').toUpperCase())&&impacts.includes(String(e.impact||'').toLowerCase())&&ts>=Math.max(startMs,now-6*3600000)&&ts<=endMs;
+  }).sort((a,b)=>Number(a.ts)-Number(b.ts));
   $('calendarCount').textContent=`${rows.length} events`;
-  if(!rows.length){$('calendarEvents').innerHTML='<div class="cal-empty">No matching events in this period. Try another filter or refresh the calendar.</div>';return;}
+  if(!rows.length){$('calendarEvents').innerHTML='<div class="cal-empty">No matching events in this period. Try another week, adjust the filters or refresh the calendar.</div>';return;}
   let html='', lastDay='';
   rows.forEach(ev=>{
     const day=calendarDate(ev.ts);
@@ -1485,7 +1599,7 @@ async function loadEconomicCalendar(force=false){
   if(!force&&!calendarLoaded)box.innerHTML='<div class="cal-loading">Loading economic events…</div>';
   $('calendarUpdated').textContent='Updating calendar…';
   try{
-    const q=new URLSearchParams({currencies:CALENDAR_CURRENCIES.join(','),impact:'high,medium,low,holiday',days:'7'});
+    const q=new URLSearchParams({currencies:CALENDAR_CURRENCIES.join(','),impact:'high,medium,low,holiday',days:'30'});
     const res=await fetch(`${CALENDAR_WORKER}/api/calendar?${q}`,{cache:'no-store',headers:{Accept:'application/json'}});
     if(!res.ok)throw new Error(`Calendar service returned ${res.status}`);
     const data=await res.json();
@@ -1495,7 +1609,25 @@ async function loadEconomicCalendar(force=false){
     renderEconomicCalendar();
   }catch(err){$('calendarUpdated').textContent='Feed unavailable';box.innerHTML=`<div class="cal-empty">Could not load the economic calendar.<br>${safeText(err.message)}<br><br>Try refreshing. Your Biquote price feed is separate and unaffected.</div>`;}
 }
-document.querySelectorAll('#calendarRangeControls [data-days]').forEach(b=>b.addEventListener('click',()=>{calendarDays=Number(b.dataset.days);document.querySelectorAll('#calendarRangeControls [data-days]').forEach(x=>x.classList.toggle('active',x===b));renderEconomicCalendar();}));
+document.querySelectorAll('#calendarRangeControls [data-range]').forEach(b=>b.addEventListener('click',()=>{
+  calendarRange=b.dataset.range;
+  document.querySelectorAll('#calendarRangeControls [data-range]').forEach(x=>x.classList.toggle('active',x===b));
+  $('monthWeekPicker').classList.toggle('hidden',calendarRange!=='month'&&calendarRange!=='week');
+  if(calendarRange==='month'){calendarViewMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);renderMonthWeekPicker();}
+  if(calendarRange==='week')renderMonthWeekPicker();
+  renderEconomicCalendar();
+}));
+function moveCalendarMonth(delta){
+  calendarViewMonth=new Date(calendarViewMonth.getFullYear(),calendarViewMonth.getMonth()+delta,1);
+  const gridStart=mondayStart(calendarViewMonth),todayKey=localDateKey(new Date()),maxKey=localDateKey(addCalendarDays(new Date(),30));
+  for(let w=0;w<6;w++){
+    const candidate=addCalendarDays(gridStart,w*7),end=addCalendarDays(candidate,6);
+    if(localDateKey(end)>=todayKey&&localDateKey(candidate)<=maxKey){selectedWeekStart=candidate;break;}
+  }
+  renderMonthWeekPicker();
+}
+$('prevCalendarMonth').addEventListener('click',()=>moveCalendarMonth(-1));
+$('nextCalendarMonth').addEventListener('click',()=>moveCalendarMonth(1));
 document.querySelectorAll('#calendarImpactFilters [data-impact],#calendarCurrencyFilters [data-currency]').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('active');renderEconomicCalendar();}));
 $('refreshCalendarBtn').addEventListener('click',()=>loadEconomicCalendar(true));
 // Refresh the calendar every 15 minutes while the app is open.
@@ -1539,18 +1671,43 @@ function updateSpecSummary() {
 }
 
 function updateSlGauge() {
-  const entry = +$('entry').value;
-  const sl = +$('sl').value;
-  if (entry > 0 && sl > 0 && entry !== sl) {
-    const diff = Math.abs(entry - sl);
-    const pct = (diff / entry) * 100;
-    const distStr = `${diff.toFixed(diff < 1 ? 5 : 2)} (${pct.toFixed(2)}%)`;
-    $('slDistBadge').textContent = distStr;
-    $('teleStop').textContent = `${diff.toFixed(diff < 1 ? 5 : 2)} (${pct.toFixed(2)}%)`;
-  } else {
-    $('slDistBadge').textContent = 'Enter entry + SL';
-    $('teleStop').textContent = 'Enter prices';
+  const entry = Number($('entry').value);
+  const sl = Number($('sl').value);
+  const tp = Number($('tp').value);
+  const direction = $('direction').value;
+  const badge = $('rrBadge');
+  const tele = $('teleRR');
+  badge.classList.remove('invalid');
+  if (!(entry > 0) || !(sl > 0) || entry === sl) {
+    badge.textContent = 'Enter TP + SL';
+    tele.textContent = 'Enter TP + SL';
+    return;
   }
+  const slOnCorrectSide = direction === 'long' ? sl < entry : sl > entry;
+  if (!slOnCorrectSide) {
+    badge.textContent = 'Check SL side';
+    badge.classList.add('invalid');
+    tele.textContent = 'Invalid SL';
+    return;
+  }
+  if (!(tp > 0)) {
+    badge.textContent = 'Enter TP to calculate';
+    tele.textContent = 'TP not set';
+    return;
+  }
+  const tpOnCorrectSide = direction === 'long' ? tp > entry : tp < entry;
+  if (!tpOnCorrectSide) {
+    badge.textContent = direction === 'long' ? 'TP must be above entry' : 'TP must be below entry';
+    badge.classList.add('invalid');
+    tele.textContent = 'Invalid TP';
+    return;
+  }
+  const risk = Math.abs(entry - sl);
+  const reward = Math.abs(tp - entry);
+  const rr = reward / risk;
+  const rrText = `1 : ${rr.toFixed(2)}`;
+  badge.textContent = rrText;
+  tele.textContent = rrText;
 }
 
 const fxDefaults = {
@@ -2023,6 +2180,7 @@ $('balance').oninput = () => { updateRiskLabel(); runCalculation(true); };
 $('currency').onchange = () => { updateRiskLabel(); runCalculation(true); };
 $('entry').oninput = () => { updateSlGauge(); runCalculation(true); };
 $('sl').oninput = () => { updateSlGauge(); runCalculation(true); };
+$('tp').oninput = () => { updateSlGauge(); };
 fields.forEach(k => $(k).addEventListener('input', () => { updateSpecSummary(); runCalculation(true); }));
 fields.forEach(k => $(k).addEventListener('change', () => { updateSpecSummary(); runCalculation(true); }));
 
@@ -2162,7 +2320,7 @@ async function runCalculation(silent = false) {
   $('mt5VolumeRecommendation').classList.toggle('over-target', roundedAboveTarget);
   $('teleTarget').textContent = `${cash.toFixed(2)} ${cur} (${riskPct.toFixed(2)}%)`;
   $('teleLoss').textContent = `${actual.toFixed(2)} ${cur}`;
-  $('teleStop').textContent = `${stopDist.toFixed(stopDist < 1 ? 5 : 2)} pts`;
+  updateSlGauge();
 
   const alertThreshold = Number(store.settings?.riskAlertThreshold ?? 0.8);
   const effectiveRiskPct = (actual / bal) * 100;
@@ -2176,7 +2334,9 @@ async function runCalculation(silent = false) {
 
   const copyBtn = $('copyResult');
   copyBtn.classList.remove('hidden');
-  const summaryStr = `${sym()} ${direction.toUpperCase()} | Calculated ${rawLotText} lots | MT5 volume ${lotText} lots (rounded up) | Est. loss ${actual.toFixed(2)} ${cur} | Target ${cash.toFixed(2)} ${cur} | Entry ${entry} | SL ${sl}`;
+  const tp = Number($('tp').value) || null;
+  const rrValue = tp && (direction === 'long' ? tp > entry : tp < entry) ? (Math.abs(tp-entry)/Math.abs(entry-sl)) : null;
+  const summaryStr = `${sym()} ${direction.toUpperCase()} | Calculated ${rawLotText} lots | MT5 volume ${lotText} lots (rounded up) | Est. loss ${actual.toFixed(2)} ${cur} | Target ${cash.toFixed(2)} ${cur} | Entry ${entry} | SL ${sl}${tp ? ` | TP ${tp} | RR 1:${rrValue ? rrValue.toFixed(2) : 'invalid'}` : ''}`;
   copyBtn.onclick = () => {
     navigator.clipboard?.writeText(summaryStr);
     copyBtn.textContent = 'Copied ✓';
@@ -2191,6 +2351,8 @@ async function runCalculation(silent = false) {
       entryMode: 'manual',
       entry,
       sl,
+      tp: tp || null,
+      rr: rrValue ? Number(rrValue.toFixed(3)) : null,
       lot: rounded,
       rawLot: raw,
       risk: cash,
@@ -2251,8 +2413,8 @@ function renderHistory() {
     <div class="list-row">
       <div>
         <b>${r.symbol} · <span style="color:${r.direction === 'short' ? 'var(--red)' : 'var(--green)'}">${(r.direction || '').toUpperCase()}</span></b>
-        <div class="list-sub num">${new Date(r.date).toLocaleString()} · Entry ${r.entry} · SL ${r.sl}</div>
-        <div class="list-sub num">Calculated ${Number(r.rawLot ?? r.lot).toFixed(5)} lots · Est. loss ${r.actual.toFixed(2)} ${r.currency} · Bal ${r.balance}</div>
+        <div class="list-sub num">${new Date(r.date).toLocaleString()} · Entry ${r.entry} · SL ${r.sl}${r.tp ? ` · TP ${r.tp}` : ''}</div>
+        <div class="list-sub num">Calculated ${Number(r.rawLot ?? r.lot).toFixed(5)} lots · Est. loss ${r.actual.toFixed(2)} ${r.currency}${r.rr ? ` · RR 1:${Number(r.rr).toFixed(2)}` : ''} · Bal ${r.balance}</div>
       </div>
       <b class="num" style="color:var(--green);font-size:15px">${r.lot} lots</b>
     </div>

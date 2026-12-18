@@ -1,0 +1,35 @@
+EL_FUEGO MT5 Position Sizer — Main Project Update
+
+Changes applied to the uploaded MT5---Position---Sizer-main source:
+
+1. Trade details
+- Removed the SL Gap display from the trade details area.
+- Added an optional Take Profit input for both Market and Limit entry modes.
+- Added a Risk : Reward readout (1 : X).
+- RR uses the current Entry, Stop Loss and optional Take Profit values.
+- Market quote updates recalculate RR when the entry price changes.
+- Direction-aware validation warns when TP or SL is on the wrong side.
+- TP is not required for lot sizing and does not change the existing risk/volume calculation.
+- TP and RR are included in copied results and new history records; history entries display them when available.
+
+2. Account reminder
+- Reworked the account reminder into a more visible but restrained account-check strip.
+- It reminds the user to verify balance, currency and risk mode before sizing.
+
+3. Economic calendar
+- Added a Month / Week control with a monthly calendar grid.
+- Users can select a Monday–Sunday week to filter the event list.
+- Added month navigation for the current and following month, limited to the available upcoming feed window.
+- Calendar requests now ask the existing calendar Worker for 30 days (the Worker already supports up to 30 days).
+- Existing Today and 7 Days views, currency filters, impact filters and refresh behavior remain.
+
+Preservation / deployment notes
+- Existing Biquote market-price Worker URL and logic were not changed.
+- Existing ShowMyTrades calendar Worker source and deployment were not changed.
+- Existing position-sizing math, broker specifications, risk threshold, saved profiles and other app files were preserved.
+- Service-worker cache key was updated so clients can fetch the revised main app after deployment.
+
+Validation
+- Inline JavaScript and project JavaScript files passed Node syntax checks.
+- ZIP integrity check passed after packaging.
+- No live API calls, Android/PWA runtime tests or Cloudflare deployment were performed in this update.
