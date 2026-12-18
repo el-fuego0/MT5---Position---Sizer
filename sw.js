@@ -1,4 +1,4 @@
-const CACHE = 'mt5-position-sizer-v26-main-rr-week-calendar';
+const CACHE = 'mt5-position-sizer-v26-main-feed-calendar-status';
 const ASSETS = ['./', './index.html', './select-ui.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {

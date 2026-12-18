@@ -1,0 +1,28 @@
+EL_FUEGO MT5 Position Sizer — Main Project Refinement
+
+Changes:
+- Added an 8-second timeout to Biquote quote requests.
+- Serialised quote requests to prevent overlapping polling requests.
+- A newly selected symbol aborts an in-flight request for the previous symbol.
+- Added bounded automatic retry with progressive delays after transient feed failures.
+- Refreshes the quote when connectivity returns and when the app becomes visible/pageshow.
+- Prevents the 15-second polling loop from competing with an in-flight request.
+- Keeps the last successful quote visible as explicitly STALE on transient failures; stale quotes are not applied as fresh market entries.
+- Market-closed responses do not trigger rapid retries.
+- Calendar now shows passed events within the selected date range where the provider returns them.
+- Added explicit UPCOMING, LIVE NOW / RELEASE WINDOW, and PASSED event-state labels.
+- Live/release-window events receive stronger red emphasis, especially high-impact releases.
+- Reduced the RR readout footprint so it no longer consumes a full-width row.
+- Bumped the service-worker cache version to refresh installed PWA assets.
+
+Preserved:
+- Existing Biquote Worker URL and response contract.
+- Existing economic-calendar Worker URL and ShowMyTrades upstream.
+- Existing sizing engine, broker specifications, saved data, instrument catalogue,
+  account/risk controls, and application navigation.
+
+Validation:
+- Inline JavaScript syntax checked with Node.js.
+- No live Biquote or calendar API test was performed.
+- No Android APK runtime test was performed.
+- No Cloudflare Worker was changed or deployed.
