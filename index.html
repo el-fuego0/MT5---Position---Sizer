@@ -787,17 +787,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
 
 
-
-/* Reliability and event-state refinements */
-.rr-readout{
-  grid-column:auto;min-height:40px;padding:6px 9px;gap:2px;
-  flex-direction:row;align-items:center;justify-content:space-between;
-  border-radius:9px;
-}
-.rr-readout-title{font-size:8px;letter-spacing:.65px;white-space:nowrap}
-.rr-readout-value{font-size:13px;white-space:nowrap}
-.rr-readout small{font-size:8px;white-space:nowrap}
-.quote-status{transition:color .2s ease,background .2s ease}
+/* Calendar event-state styling retained from the newer calendar UI */
 .calendar-event.event-passed{opacity:.68}
 .calendar-event.event-passed .event-state{color:#9aa8b8;background:#202a36;border-color:#3b4857}
 .calendar-event.event-live,.calendar-event.event-live-window{border-color:#ff596a!important;background:linear-gradient(100deg,#35151d,#171923)!important;box-shadow:inset 3px 0 0 #ff5265,0 0 12px #ff33441b}
@@ -807,9 +797,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .event-state.event-passed{color:#a8b3c0;background:#202a36;border-color:#3b4857}
 .event-state.event-live,.event-state.event-live-window{color:#fff;background:#a91f36;border-color:#ff6878}
 .calendar-event.event-live .cal-impact.high,.calendar-event.event-live-window .cal-impact.high{box-shadow:0 0 10px #ff344f,0 0 18px #ff344f99}
-@media(max-width:400px){
-  .rr-readout{width:100%;grid-column:auto}
-}
 
 </style>
 </head>
@@ -1036,7 +1023,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
         <div class="rr-readout" title="Risk-to-reward is calculated from the current entry, stop-loss and optional take-profit prices.">
           <span class="rr-readout-title">RISK : REWARD</span>
           <strong class="rr-readout-value num" id="rrBadge">Enter TP + SL</strong>
-          <small>LIVE</small>
+          <small>Updates with the current entry price</small>
         </div>
       </div>
     </div>
@@ -1441,13 +1428,6 @@ const BIQUOTE_SYMBOL_MAP = {
 let entryMode = 'market';
 let currentQuote = null;
 let quoteRequestId = 0;
-let quoteRequestInFlight = false;
-let quoteInFlightSymbol = '';
-let activeQuoteController = null;
-let quoteRetryTimer = null;
-let quoteRetryAttempt = 0;
-let lastRequestedSymbol = '';
-let lastGoodQuotes = Object.create(null);
 let manualEntryOverride = false;
 let biquoteSearchResults = [];
 let biquoteSearchController = null;
@@ -1471,45 +1451,11 @@ function setEntryFromQuote() {
   updateSlGauge();
   runCalculation(true);
 }
-function showLastQuoteAsStale(providerSymbol) {
-  const last = lastGoodQuotes[providerSymbol];
-  if (!last) {
-    $('quoteBid').textContent = '—'; $('quoteAsk').textContent = '—';
-    return;
-  }
-  $('quoteBid').textContent = Number(last.bid).toString();
-  $('quoteAsk').textContent = Number(last.ask).toString();
-  const ageSeconds = Math.max(0, Math.round((Date.now() - last.receivedAt) / 1000));
-  setQuoteStatus('Last quote · STALE', `${providerSymbol} · ${ageSeconds}s since last successful update · Do not treat as live`, 'bad');
-}
-function scheduleBiquoteRetry(symbol, providerSymbol) {
-  if (quoteRetryTimer) clearTimeout(quoteRetryTimer);
-  if (document.visibilityState !== 'visible' || !navigator.onLine || entryMode !== 'market' || sym() !== symbol) return;
-  if (quoteRetryAttempt >= 4) return; // normal 15-second polling takes over
-  const delays = [1500, 3000, 6000, 10000];
-  const delay = delays[quoteRetryAttempt++];
-  quoteRetryTimer = setTimeout(() => {
-    quoteRetryTimer = null;
-    if (entryMode === 'market' && sym() === symbol && document.visibilityState === 'visible' && navigator.onLine) {
-      refreshBiquoteQuote({ retry: true });
-    }
-  }, delay);
-}
-async function refreshBiquoteQuote(options = {}) {
+async function refreshBiquoteQuote() {
+  const requestId = ++quoteRequestId;
   const symbol = sym();
   const providerSymbol = biquoteSymbolFor(symbol);
-  if (symbol !== lastRequestedSymbol) {
-    if (quoteRetryTimer) { clearTimeout(quoteRetryTimer); quoteRetryTimer = null; }
-    quoteRetryAttempt = 0;
-    lastRequestedSymbol = symbol;
-  }
-  if (quoteRequestInFlight) {
-    if (quoteInFlightSymbol === symbol) return;
-    if (activeQuoteController) activeQuoteController.abort();
-    quoteRequestId++;
-    quoteRequestInFlight = false;
-  }
-  const requestId = ++quoteRequestId;
+  currentQuote = null;
   if (entryMode !== 'market') {
     setQuoteStatus('Limit order · manual entry', 'Biquote quote is informational only in limit mode');
     return;
@@ -1518,21 +1464,13 @@ async function refreshBiquoteQuote(options = {}) {
     setQuoteStatus('No Biquote mapping for ' + symbol, 'Enter your intended price manually', 'bad');
     return;
   }
-  quoteRequestInFlight = true;
-  quoteInFlightSymbol = symbol;
-  setQuoteStatus('Fetching ' + providerSymbol + '…', 'Connecting to live indicative price feed');
+  setQuoteStatus('Fetching ' + providerSymbol + '…', 'Biquote indicative feed · validating quote');
   try {
-    const controller = new AbortController();
-    activeQuoteController = controller;
-    const timeoutId = setTimeout(() => controller.abort(), 8000);
-    let response;
-    try {
-      response = await fetch(`${BIQUOTE_WORKER}/api/price?symbol=${encodeURIComponent(providerSymbol)}`, {
-        method: 'GET', cache: 'no-store', headers: { 'Accept': 'application/json' }, signal: controller.signal
-      });
-    } finally { clearTimeout(timeoutId); }
+    const response = await fetch(`${BIQUOTE_WORKER}/api/price?symbol=${encodeURIComponent(providerSymbol)}`, {
+      method: 'GET', cache: 'no-store', headers: { 'Accept': 'application/json' }
+    });
     const data = await response.json();
-    if (requestId !== quoteRequestId || entryMode !== 'market' || sym() !== symbol) return;
+    if (requestId !== quoteRequestId) return;
     const bid = Number(data.bid), ask = Number(data.ask);
     if (!response.ok || data.symbol?.toUpperCase() !== providerSymbol ||
         !Number.isFinite(bid) || !Number.isFinite(ask) || bid <= 0 || ask <= 0 ||
@@ -1541,9 +1479,6 @@ async function refreshBiquoteQuote(options = {}) {
     }
     currentQuote = { symbol: providerSymbol, bid, ask, source: data.source || data.provider || 'Biquote',
       timestamp: data.timestamp || '', quoteAgeSeconds: Number(data.quoteAgeSeconds) };
-    lastGoodQuotes[providerSymbol] = { bid, ask, receivedAt: Date.now() };
-    quoteRetryAttempt = 0;
-    if (quoteRetryTimer) { clearTimeout(quoteRetryTimer); quoteRetryTimer = null; }
     $('quoteBid').textContent = bid.toString();
     $('quoteAsk').textContent = ask.toString();
     const age = Number.isFinite(currentQuote.quoteAgeSeconds) ? ` · ${Math.round(currentQuote.quoteAgeSeconds)}s old` : '';
@@ -1553,18 +1488,8 @@ async function refreshBiquoteQuote(options = {}) {
   } catch (error) {
     if (requestId !== quoteRequestId) return;
     currentQuote = null;
-    showLastQuoteAsStale(providerSymbol);
-    if (!lastGoodQuotes[providerSymbol]) {
-      const message = error.name === 'AbortError' ? 'Request timed out after 8 seconds' : (error.message || 'Feed unavailable');
-      setQuoteStatus('Quote unavailable for ' + symbol, `${message} · Retrying automatically`, 'bad');
-    }
-    if (!/market closed/i.test(error.message || '')) scheduleBiquoteRetry(symbol, providerSymbol);
-  } finally {
-    if (requestId === quoteRequestId) {
-      quoteRequestInFlight = false;
-      quoteInFlightSymbol = '';
-      activeQuoteController = null;
-    }
+    $('quoteBid').textContent = '—'; $('quoteAsk').textContent = '—';
+    setQuoteStatus('Quote unavailable for ' + symbol, `${error.message || 'Feed unavailable'} · Enter price manually`, 'bad');
   }
 }
 function setEntryMode(mode) {
@@ -1574,11 +1499,6 @@ function setEntryMode(mode) {
   $('entryLabelTag').textContent = mode === 'market' ? 'Market Entry:' : 'Limit Entry:';
   $('entry').placeholder = mode === 'market' ? 'Auto-filled from Bid / Ask; editable' : 'Enter your limit entry price';
   if (mode === 'limit') {
-    if (activeQuoteController) activeQuoteController.abort();
-    quoteRequestId++;
-    quoteRequestInFlight = false;
-    quoteInFlightSymbol = '';
-    activeQuoteController = null;
     currentQuote = null;
     $('entry').value = '';
     manualEntryOverride = true;
@@ -1595,21 +1515,10 @@ $('entry').addEventListener('input', () => {
   if (entryMode === 'market') manualEntryOverride = true;
 });
 
-// Fast recovery after startup, network restoration and returning to the app.
-// Requests are serialised; the 15-second poll never competes with an in-flight request.
+// Automatic indicative quote refresh. Manual entry overrides remain respected.
 const BIQUOTE_REFRESH_MS = 15000;
-function resumeBiquoteFeed() {
-  if (document.visibilityState === 'visible' && navigator.onLine && entryMode === 'market' && !quoteRequestInFlight) {
-    refreshBiquoteQuote();
-  }
-}
-window.addEventListener('online', () => { quoteRetryAttempt = 0; resumeBiquoteFeed(); });
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') { quoteRetryAttempt = 0; resumeBiquoteFeed(); }
-});
-window.addEventListener('pageshow', resumeBiquoteFeed);
 setInterval(() => {
-  if (document.visibilityState === 'visible' && navigator.onLine && entryMode === 'market' && !quoteRequestInFlight) refreshBiquoteQuote();
+  if (document.visibilityState === 'visible' && entryMode === 'market') refreshBiquoteQuote();
 }, BIQUOTE_REFRESH_MS);
 
 
@@ -1677,13 +1586,12 @@ function renderEconomicCalendar(){
     $('calendarEvents').innerHTML='<div class="cal-empty">Choose a week in the monthly calendar above to see that week’s economic releases.</div>';
     return;
   }
-  let todayStart=new Date();todayStart.setHours(0,0,0,0);
-  let startMs=todayStart.getTime(),endMs=now+86400000;
-  if(calendarRange==='7days'){startMs=now-6*3600000;endMs=now+7*86400000;}
+  let startMs=now-6*3600000,endMs=now+86400000;
+  if(calendarRange==='7days')endMs=now+7*86400000;
   if(calendarRange==='week')({startMs,endMs}=calendarWeekBounds(selectedWeekStart));
   const rows=calendarEvents.filter(e=>{
     const ts=Number(e.ts)*1000;
-    return currencies.includes(String(e.currency||'').toUpperCase())&&impacts.includes(String(e.impact||'').toLowerCase())&&ts>=startMs&&ts<=endMs;
+    return currencies.includes(String(e.currency||'').toUpperCase())&&impacts.includes(String(e.impact||'').toLowerCase())&&ts>=Math.max(startMs,now-6*3600000)&&ts<=endMs;
   }).sort((a,b)=>Number(a.ts)-Number(b.ts));
   $('calendarCount').textContent=`${rows.length} events`;
   if(!rows.length){$('calendarEvents').innerHTML='<div class="cal-empty">No matching events in this period. Try another week, adjust the filters or refresh the calendar.</div>';return;}

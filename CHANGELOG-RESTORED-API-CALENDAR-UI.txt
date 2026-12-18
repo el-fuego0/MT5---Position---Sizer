@@ -1,0 +1,9 @@
+EL_FUEGO merge update
+
+- Restored the previous Biquote request/polling implementation from the main baseline.
+- Preserved the previous economic-calendar API fetch implementation and worker files.
+- Kept the newer calendar event-state UI (LIVE NOW / RELEASE WINDOW / PASSED / UPCOMING) and its visual styling.
+- Restored the original RR box markup and styling; no RR redesign carried over.
+- Restored the original service-worker cache version.
+
+No API workers were modified. Live API and Android runtime tests have not been performed.
