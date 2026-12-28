@@ -1185,7 +1185,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 :root[data-theme="light"] .risk-check-account{border-color:#E0E6EB}:root[data-theme="light"] .risk-check-account strong{color:#263342}
 :root[data-theme="light"] .risk-check-empty{background:#F7F9FA;border-color:#DCE2E8;color:#687586}
 :root[data-theme="light"] .risk-result-card{background:#F7F9FA;border-color:#DCE2E8}
-:root[data-theme="light"] .risk-result-card.match{background:#EDF8F1;border-color:#B9DEC8}:root[data-theme="light"] .risk-result-card.exceeds{background:#FCEFF0;border-color:#E8BEC4}:root[data-theme="light"] .risk-result-card.below{background:#FBF6E9;border-color:#E7D7A9}
+:root[data-theme="light"] .risk-result-card.match{background:#EDF8F1;border-color:#B9DEC8}:root[data-theme="light"] .risk-result-card.exceeds{background:#FCEFF0;border-color:#E8BEC4}:root[data-theme="light"] .risk-result-card.below{background:#FBF6E9;border-color:#E7D7A9}:root[data-theme="light"] .risk-result-card.checked{background:#F5EEDB;border-color:#DCCB9D}
 :root[data-theme="light"] .risk-result-values strong,:root[data-theme="light"] .risk-result-difference{color:#263342}
 :root[data-theme="light"] .calendar-filter-toggle,:root[data-theme="light"] .calendar-advanced-filters{background:#F6F8FA;border-color:#DCE2E8;color:#526174}
 :root[data-theme="light"] .cal-control,:root[data-theme="light"] .cal-chip{background:#F5F7F9;border-color:#DCE2E8;color:#526174}
@@ -1455,7 +1455,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 @media(max-width:380px){#positionSizeContent .b-instrument-line{grid-template-columns:104px minmax(0,1fr)}#positionSizeContent .b-quick button{padding:0 7px;font-size:9px}.picker-category-tabs button{padding-left:9px;padding-right:9px}}
 
 
-/* v40 final polish: balanced instrument selector, focus borders and responsive target risk */
+/* v40 final polish retained: balanced instrument selector, focus borders and responsive target risk */
 #positionSizeContent .b-instrument-line{grid-template-columns:minmax(116px,1.08fr) minmax(0,2.55fr);gap:8px;align-items:stretch}
 #positionSizeContent .b-symbol-select{min-width:0;min-height:56px;padding:9px 34px 9px 12px;position:relative;border-width:1.5px;border-color:color-mix(in srgb,var(--ef-accent,#D4AF37) 58%,var(--ef-control-border));font-weight:850;letter-spacing:.015em;box-shadow:0 0 0 1px color-mix(in srgb,var(--ef-accent,#D4AF37) 12%,transparent),0 0 13px color-mix(in srgb,var(--ef-accent,#D4AF37) 9%,transparent);animation:efSelectorBreath 3.8s ease-in-out infinite}
 #positionSizeContent .b-symbol-select #selectedSymbol{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:2px}
@@ -1551,7 +1551,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 </style>
 
 
-<style id="v40-final-overrides">
+<style id="v41-final-overrides">
 /* These rules intentionally follow the v39 overrides so the v40 instrument layout wins. */
 #positionSizeContent .b-instrument-line{display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(0,2.65fr)!important;gap:7px!important;align-items:stretch!important}
 #positionSizeContent .b-symbol-select{width:100%!important;min-width:0!important;height:36px!important;min-height:36px!important;padding:0 25px 0 8px!important;display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;border:1.5px solid color-mix(in srgb,var(--ef-accent,#D4AF37) 62%,var(--ef-control-border))!important;border-radius:8px!important;font-size:10px!important;font-weight:900!important;letter-spacing:.015em!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--ef-accent,#D4AF37) 12%,transparent),0 0 12px color-mix(in srgb,var(--ef-accent,#D4AF37) 9%,transparent)!important;animation:efSelectorBreath 3.8s ease-in-out infinite}
@@ -1594,8 +1594,8 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 </header>
 <nav aria-label="Main navigation" class="tabs" role="tablist">
 <button aria-selected="true" class="tab active" data-tab="calc" role="tab" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2M8 18h8"></path></svg><span>Calculator</span></button>
-<button aria-selected="false" class="tab" data-tab="history" id="historyTabBtn" role="tab" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4.2 8.2A8.5 8.5 0 1 1 3.5 13"></path><path d="M3.2 4.8v4.4h4.4"></path><path d="M12 7.2v5.1l3.4 2"></path></svg><span>History</span></button>
 <button aria-selected="false" class="tab" data-tab="calendar" role="tab" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3m-10 3h3"></path></svg><span>Calendar</span></button>
+<button aria-selected="false" class="tab" data-tab="history" id="historyTabBtn" role="tab" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4.2 8.2A8.5 8.5 0 1 1 3.5 13"></path><path d="M3.2 4.8v4.4h4.4"></path><path d="M12 7.2v5.1l3.4 2"></path></svg><span>History</span></button>
 </nav>
 <section id="calc">
 <div aria-label="Calculator mode" class="calc-mode-switch" role="tablist">
@@ -1612,7 +1612,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 <button class="b-spec-status" id="specStatusBtn" type="button"><span class="spec-status-dot"></span><span id="specStatusText">Broker specs · Missing</span><span>›</span></button>
 </div>
 <div class="b-fields">
-<div class="b-field"><label for="balance" id="balanceLabel">ACCOUNT BALANCE (USD)</label><div class="b-input-combo b-balance-combo"><input class="num" id="balance" min="0" step="any" type="number" value="5000"/><select aria-label="Account currency" id="currency" class="hidden currency-state-hidden"><option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option><option>CAD</option><option>CHF</option><option>AUD</option><option>NZD</option><option>NGN</option></select></div></div>
+<div class="b-field"><label for="balance" id="balanceLabel">ACCOUNT BALANCE (USD)</label><div class="b-input-combo b-balance-combo"><input class="num" id="balance" min="0" step="any" type="number" value="5000"/><span class="balance-currency-tag" id="balanceCurrencyTag">USD</span><select aria-label="Account currency" id="currency" class="hidden currency-state-hidden"><option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option><option>CAD</option><option>CHF</option><option>AUD</option><option>NZD</option><option>NGN</option></select></div></div>
 <div class="b-field b-risk-field"><label for="risk" id="riskInputLabel">RISK PERCENT</label><div class="b-input-combo"><input class="num" id="risk" autocomplete="off" inputmode="decimal" min="0.00000001" step="any" type="number" value="1"/><select aria-label="Risk input mode" data-compact="1" data-select-title="Risk input mode" id="riskMode"><option value="percent">Percent</option><option value="cash">Amount</option></select></div><div class="b-risk-history hidden" id="riskHistory" role="listbox" aria-label="Previously used risk values"></div><div class="b-risk-equivalent" id="riskEquivalent">$50.00 USD</div><span class="hidden" id="riskUnitBadge">%</span><span class="hidden" id="accountSavedStatus">PROFILE SETTINGS</span></div>
 <div class="b-field"><label for="entry">ENTRY PRICE</label><div class="b-input-combo"><input class="num" id="entry" placeholder="Market price" step="any" type="number"/><button aria-label="Refresh market price" class="b-refresh" id="entryRefreshBtn" type="button">↻</button></div></div>
 <div class="b-field"><label for="sl">STOP LOSS</label><div class="b-input-combo"><input class="num" id="sl" placeholder="Stop price" step="any" type="number"/><span class="b-direction-auto" id="autoDirectionLabel">AUTO · WAITING</span><button class="b-more" id="dirToggleBtn" type="button">BUY / LONG</button></div></div>
@@ -1667,7 +1667,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 <div class="field full"><label for="riskCheckSymbol">INSTRUMENT</label><div class="risk-symbol-control"><input aria-label="Selected instrument" autocomplete="off" class="ctrl" id="riskCheckSymbol" placeholder="Choose instrument" readonly="" spellcheck="false" type="text"/><button aria-label="Search instruments" class="btn-ghost" id="riskCheckPickSymbol" type="button">⌕</button></div></div>
 <div class="field hidden"><label for="riskCheckDirection">DIRECTION (AUTO)</label><select id="riskCheckDirection"><option value="long">Buy / Long</option><option value="short">Sell / Short</option></select></div>
 <div class="field"><label for="riskCheckLots">ACTUAL MT5 VOLUME (LOTS)</label><input class="ctrl num" id="riskCheckLots" min="0" placeholder="e.g. 0.25" step="any" type="number"/></div>
-<div class="field"><label for="riskCheckTarget">INTENDED RISK</label><input class="ctrl num" id="riskCheckTarget" min="0" placeholder="Amount in account currency" step="any" type="number"/></div>
+<div class="field"><label for="riskCheckTarget">INTENDED RISK <span class="optional">OPTIONAL</span></label><input class="ctrl num" id="riskCheckTarget" min="0" placeholder="Leave blank to check actual risk only" step="any" type="number"/></div>
 <div class="field"><label for="riskCheckEntry">ACTUAL ENTRY PRICE</label><input class="ctrl num" id="riskCheckEntry" min="0" placeholder="Execution entry" step="any" type="number"/></div>
 <div class="field"><label for="riskCheckSL">ACTUAL STOP-LOSS</label><input class="ctrl num" id="riskCheckSL" min="0" placeholder="Stop-loss price" step="any" type="number"/></div>
 </div>
@@ -1690,8 +1690,14 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 <div><h2 class="panel-title">MARKET ENTRY PRICE</h2><p class="note">Allow the indicative quote to update Entry automatically while Market pricing is selected. Manual edits always pause automatic updates.</p></div>
 <label class="switch-control" for="autoUpdateEntryPrice"><input id="autoUpdateEntryPrice" type="checkbox"/><span class="switch-track"><i></i></span><span class="switch-state" id="autoUpdateEntryState">ON</span></label>
 </div>
+<button class="panel broker-settings-entry" id="openBrokerSpecsBtn" type="button"><span class="broker-entry-icon">⌘</span><span><b>BROKER SPECIFICATIONS</b><small>Manage saved contract rules for each instrument</small></span><span class="broker-entry-arrow">›</span></button>
+<div class="panel"><h2 class="panel-title">APP INFORMATION</h2><p class="note">EL_FUEGO Position Size Calculator · Built to Execute.</p><p class="note">Your calculator profile, saved instruments, broker specifications and history remain stored locally on this device.</p></div>
+</section>
+<section class="hidden settings-view broker-specs-view" id="brokerSpecs">
+<div class="settings-heading"><div><span class="settings-eyebrow">INSTRUMENT DATA</span><h1>Broker Specifications</h1><p>Save and manage the exact contract rules supplied by your broker.</p></div><button aria-label="Return to Settings" class="settings-back" id="backToSettingsBtn" type="button">‹ <span>Settings</span></button></div>
+<div class="broker-specs-guidance">Saved values are used by the calculator. They are marked unverified until you explicitly confirm them against your broker's MT5 specification.</div>
 <div class="panel" id="specsDrawer">
-<button aria-expanded="false" class="drawer-toggle" id="drawerToggleBtn" type="button">
+<button aria-expanded="true" class="drawer-toggle" id="drawerToggleBtn" type="button">
 <span class="panel-title">
 <svg fill="none" height="14" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24" width="14"><rect height="16" rx="2" width="18" x="3" y="4"></rect><line x1="7" x2="17" y1="9" y2="9"></line><line x1="7" x2="13" y1="13" y2="13"></line></svg>
           BROKER CONTRACT SPECIFICATIONS
@@ -1706,12 +1712,13 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 <div class="drawer-summary num" id="specSummary">
 <span>Tick Size: <b id="sumTickSize">—</b></span>
 <span>Tick Value: <b id="sumTickVal">—</b></span>
-<span>Contract: <b id="sumContract">1</b></span>
-<span>Step: <b id="sumStep">0.01</b></span>
-<span>Min/Max: <b id="sumMinMax">0.01 - 100</b></span>
-<span>Profit Cur: <b id="sumCur">USD</b></span>
+<span>Contract: <b id="sumContract">—</b></span>
+<span>Step: <b id="sumStep">—</b></span>
+<span>Min/Max: <b id="sumMinMax">— - —</b></span>
+<span>Profit Cur: <b id="sumCur">—</b></span>
 </div>
-<div class="drawer-body hidden" id="drawerBody">
+<div class="spec-editor-status" id="specEditorStatus" aria-live="polite">Choose an instrument to inspect its broker contract values.</div>
+<div class="drawer-body" id="drawerBody">
 <div class="grid-2">
 <div class="field"><label for="tickSize">Tick size</label><input class="ctrl num" id="tickSize" min="0" placeholder="e.g. 0.01" step="any" type="number"/></div>
 <div class="field"><label for="tickValue">Tick value (1.00 lot)</label><input class="ctrl num" id="tickValue" placeholder="e.g. 1.00" step="any" type="number"/></div>
@@ -1727,6 +1734,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 <div class="field full"><label for="maxVol">Maximum volume</label><input class="ctrl num" id="maxVol" step="any" type="number" value="100"/></div>
 </div>
 <div class="note" id="fxStatus">Currency conversion rate will be checked when needed.</div>
+<label class="spec-verified-confirm" for="specBrokerConfirmed"><input id="specBrokerConfirmed" type="checkbox"/><span><b>Confirmed against my broker</b><small>Tick only after comparing every value with this instrument's MT5 contract specification.</small></span></label>
 <div class="spec-actions">
 <button class="btn-ghost" id="clearSpecFields" type="button">Clear fields</button>
 <button class="btn-ghost" id="saveSpec" type="button">Save specs for selected instrument</button>
@@ -1735,18 +1743,8 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 </div>
 <div class="panel">
 <div class="panel-head"><h2 class="panel-title">SAVED BROKER SPECIFICATIONS</h2></div>
-<div id="specList"></div>
+<p class="spec-list-count" id="specListCount">0 saved contracts</p><input class="ctrl" id="specListSearch" type="search" placeholder="Search saved instruments" autocomplete="off"/><div id="specList"></div>
 <p class="note">Stored locally on this device. Manually saved or generic specifications remain UNVERIFIED until confirmed against your broker.</p>
-</div>
-<div class="panel"><h2 class="panel-title">APP INFORMATION</h2><p class="note">EL_FUEGO Position Size Calculator · Built to Execute.</p><p class="note">Your calculator profile, saved instruments, broker specifications and history remain stored locally on this device.</p></div>
-</section>
-<section class="hidden" id="history">
-<div class="panel">
-<div class="panel-head">
-<h2 class="panel-title">CALCULATION HISTORY</h2>
-<button class="btn-ghost" id="clearHistory" style="padding:5px 10px;font-size:11.5px" type="button">Clear</button>
-</div>
-<div id="historyList"></div>
 </div>
 </section>
 <section class="hidden" id="calendar">
@@ -1796,6 +1794,18 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 <div class="calendar-toolbar"><span class="calendar-status" id="calendarUpdated">Not loaded yet</span><button class="quote-refresh" id="refreshCalendarBtn" type="button">↻ Refresh</button></div>
 <div id="calendarEvents"><div class="cal-loading">Open Calendar to load economic releases.</div></div>
 <div class="cal-credit">Calendar data by <a href="https://showmytrades.com/tools/economic-calendar" rel="noopener" target="_blank">ShowMyTrades</a></div>
+</div>
+</section>
+<section class="hidden" id="history">
+<div class="panel">
+<div class="panel-head">
+<h2 class="panel-title">CALCULATION HISTORY</h2>
+<button class="btn-ghost" id="clearHistory" style="padding:5px 10px;font-size:11.5px" type="button">Clear</button>
+</div>
+<input class="ctrl history-search" id="historySearch" type="search" placeholder="Search instrument or date" autocomplete="off"/>
+<div class="history-summary" id="historySummary"></div>
+<div id="historyList"></div>
+<button class="btn-ghost history-more hidden" id="historyShowMoreBtn" type="button">Show more history</button>
 </div>
 </section>
 <footer class="app-footer">© <span id="footerYear">2026</span> EL_FUEGO. All rights reserved.</footer>
@@ -1901,7 +1911,7 @@ function persistAccountProfile() {
 });
 $('riskAlertSummary').textContent = `${Number(store.settings.riskAlertThreshold || 0.8).toFixed(2)}%`;
 $('riskAlertEnabled').checked=store.settings.riskAlertEnabled;
-function syncCurrencySetting(){ $('settingsCurrency').value=$('currency').value; $('balanceLabel').textContent=`ACCOUNT BALANCE (${$('currency').value})`; }
+function syncCurrencySetting(){ $('settingsCurrency').value=$('currency').value; $('balanceLabel').textContent='ACCOUNT BALANCE'; const tag=$('balanceCurrencyTag'); if(tag)tag.textContent=$('currency').value; }
 syncCurrencySetting();
 $('settingsCurrency').addEventListener('change',()=>{ $('currency').value=$('settingsCurrency').value; syncCurrencySetting(); persistAccountProfile(); updateRiskLabel(); runCalculation(true); });
 const calendarZoneSelect=$('calendarTimeZoneSelect');
@@ -2449,9 +2459,8 @@ function escapeHTML(value) {
 }
 
 function updateHistoryBadge() {
-  const count = (store.history || []).length;
-  const label = $('historyTabBtn').querySelector('span');
-  if (label) label.textContent = count ? `History (${count})` : 'History';
+  const label = $('historyTabBtn')?.querySelector('span');
+  if (label) label.textContent = 'History';
 }
 
 function formatRiskPercent(value){return `${Number(value||0).toFixed(2).replace(/\.?0+$/,'')}%`;}
@@ -2476,32 +2485,47 @@ function updateRiskLabel() {
   $('teleTargetPct').textContent = `${formatRiskPercent(pctVal)} of balance`;
 }
 
-function updateBrokerSpecStatus() {
-  const saved = store.specs?.[sym()];
+function brokerSpecStateLabel(symbol) {
+  const saved=store.specs?.[symbol];
+  if(saved){
+    const n=k=>Number(saved[k]);
+    const required=['tickSize','tickValue','contractSize','step','minVol','maxVol'];
+    const present=required.every(k=>saved[k]!==undefined&&saved[k]!==null&&String(saved[k]).trim()!=='');
+    const valid=present&&Number.isFinite(n('tickSize'))&&n('tickSize')>=0&&Number.isFinite(n('tickValue'))&&n('tickValue')>=0&&['contractSize','step','minVol','maxVol'].every(k=>Number.isFinite(n(k))&&n(k)>0)&&n('maxVol')>=n('minVol')&&!!saved.tickCurrency;
+    return !valid?'Invalid':saved.brokerVerified===true?'Saved · broker confirmed':'Saved · unverified';
+  }
+  return getDefaultSpecForSymbol(symbol)?'Estimate · unverified':'Unavailable';
+}
+
+function updateBrokerSpecStatus(symbol = sym()) {
+  const saved = store.specs?.[symbol];
   const btn = $('specStatusBtn');
   if (!btn) return;
-  let state = 'unverified';
+  let state = 'missing';
+  let label = 'Missing';
   if (saved) {
     const n = key => Number(saved[key]);
     const required = ['tickSize','tickValue','contractSize','step','minVol','maxVol'];
     const present = required.every(k => saved[k] !== undefined && saved[k] !== null && String(saved[k]).trim() !== '');
-    if (present) {
-      const valid = Number.isFinite(n('tickSize')) && n('tickSize') >= 0 && Number.isFinite(n('tickValue')) && n('tickValue') >= 0 &&
-        ['contractSize','step','minVol','maxVol'].every(k => Number.isFinite(n(k)) && n(k) > 0) && n('maxVol') >= n('minVol') && !!saved.tickCurrency;
-      state = valid && saved.brokerVerified === true ? 'verified' : (valid ? 'unverified' : 'invalid');
-    }
+    const valid = present && Number.isFinite(n('tickSize')) && n('tickSize') >= 0 && Number.isFinite(n('tickValue')) && n('tickValue') >= 0 &&
+      ['contractSize','step','minVol','maxVol'].every(k => Number.isFinite(n(k)) && n(k) > 0) && n('maxVol') >= n('minVol') && !!saved.tickCurrency;
+    if (!valid) { state='invalid'; label='Invalid'; }
+    else if (saved.brokerVerified === true) { state='verified'; label='Saved · Broker confirmed'; }
+    else { state='saved'; label='Saved · Unverified'; }
+  } else if (getDefaultSpecForSymbol(symbol)) {
+    state='unverified'; label='Estimate · Unverified';
   }
-  btn.classList.remove('verified','missing','invalid','unverified');
+  btn.classList.remove('verified','missing','invalid','unverified','saved');
   btn.classList.add(state);
-  $('specStatusText').textContent = `Broker specs · ${state==='unverified'?'Unverified':state.charAt(0).toUpperCase()+state.slice(1)}`;
+  $('specStatusText').textContent = `Broker specs · ${label}`;
 }
 function updateSpecSummary() {
   $('sumTickSize').textContent = $('tickSize').value || '—';
   $('sumTickVal').textContent = $('tickValue').value ? `${$('tickValue').value} ${$('tickCurrency').value}` : '—';
-  $('sumContract').textContent = $('contractSize').value || '1';
-  $('sumStep').textContent = $('step').value || '0.01';
-  $('sumMinMax').textContent = `${$('minVol').value || '0.01'} - ${$('maxVol').value || '100'}`;
-  $('sumCur').textContent = $('tickCurrency').value || 'USD';
+  $('sumContract').textContent = $('contractSize').value || '—';
+  $('sumStep').textContent = $('step').value || '—';
+  $('sumMinMax').textContent = `${$('minVol').value || '—'} - ${$('maxVol').value || '—'}`;
+  $('sumCur').textContent = $('tickCurrency').value || '—';
   updateBrokerSpecStatus();
 }
 
@@ -2565,6 +2589,10 @@ const metalIndexDefaults = {
 };
 
 let activeSymbol = 'XAUUSD';
+let activeSpecSymbol = null;
+let activeSpecOriginalSignature = '';
+let activeSpecOriginalConfirmed = false;
+function specEditorDirty(){return !!activeSpecSymbol&&(JSON.stringify(getSpec())!==activeSpecOriginalSignature||$('specBrokerConfirmed').checked!==activeSpecOriginalConfirmed);}
 function sym() { return activeSymbol || $('symbol').value || 'XAUUSD'; }
 
 function getDefaultSpecForSymbol(symbol){
@@ -2679,19 +2707,22 @@ function loadSpec() {
   else if (metalIndexDefaults[sym()]) setMetalIndexDefaults(sym());
   else applyAutoDefaultsForSymbol(sym());
   updateSpecSummary();
+  if(window.refreshSelectUI)window.refreshSelectUI();
   refreshFavorites();
 }
 
 function showTab(t) {
+  if(t==='calc' && activeSpecSymbol){if(specEditorDirty()&&!confirm('Discard unsaved broker specification changes and return to the calculator?'))return;loadSpec();activeSpecSymbol=null;}
   document.querySelectorAll('.tab').forEach(b => {
     const active = b.dataset.tab === t;
     b.classList.toggle('active', active);
     b.setAttribute('aria-selected', String(active));
   });
-  ['calc','specs','history','calendar'].forEach(x => $(x).classList.toggle('hidden', x !== t));
+  ['calc','specs','brokerSpecs','history','calendar'].forEach(x => $(x).classList.toggle('hidden', x !== t));
   const riskModeActive = document.querySelector('[data-calc-mode="risk"]')?.classList.contains('active') || false;
   $('heroCard').classList.toggle('hidden', t !== 'calc' || riskModeActive);
-  if (t === 'specs') renderSpecs();
+  if (t === 'specs') {}
+  if (t === 'brokerSpecs') { toggleDrawer(true); if(!activeSpecSymbol)loadSpecEditor(sym()); populateSpecInstrumentSelect(); renderSpecs(); }
   if (t === 'history') renderHistory();
   if (t === 'calendar') { if(calendarLoaded)renderEconomicCalendar(); loadEconomicCalendar(); }
 }
@@ -2743,9 +2774,11 @@ function toggleDrawer(forceOpen) {
   $('drawerToggleBtn').setAttribute('aria-expanded', String(open));
 }
 $('drawerToggleBtn').onclick = () => toggleDrawer();
-$('quickSpecsBtn').onclick = () => { showTab('specs'); toggleDrawer(true); };
+$('quickSpecsBtn').onclick = () => showTab('specs');
+$('openBrokerSpecsBtn').onclick = () => showTab('brokerSpecs');
+$('backToSettingsBtn').onclick = () => showTab('specs');
 $('backToCalcBtn').onclick = () => showTab('calc');
-$('specStatusBtn').onclick = () => { showTab('specs'); toggleDrawer(true); };
+$('specStatusBtn').onclick = () => showTab('brokerSpecs');
 
 function getCycleList() {
   const custom = (store.customPairs || []).map(p => p.symbol);
@@ -2882,9 +2915,10 @@ function selectInstrument(v, persistCustom = false, category = '') {
   const clean = String(v || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (!clean) return;
   $('pickerBackdrop').classList.remove('open');
-  if(pickerTarget==='risk'){ $('riskCheckSymbol').value=clean; $('riskCheckSpecState').textContent=store.specs?.[clean]?'Saved · unverified':getDefaultSpecForSymbol(clean)?'Default · unverified':'Unavailable'; pickerTarget='calculator'; return; }
+  if(pickerTarget==='risk'){ $('riskCheckSymbol').value=clean; $('riskCheckSpecState').textContent=brokerSpecStateLabel(clean); pickerTarget='calculator'; return; }
   pickerTarget='calculator';
   activeSymbol = clean;
+  activeSpecSymbol = null;
   if (BUILTIN_SYMBOLS.includes(clean) || isCustomSavedSymbol(clean) || persistCustom) store.recentSymbols=[clean,...(store.recentSymbols||[]).filter(x=>x!==clean)].slice(0,20);
   if(!store.instrumentUsage||typeof store.instrumentUsage!=='object')store.instrumentUsage={}; store.instrumentUsage[clean]=(Number(store.instrumentUsage[clean])||0)+1;
   save();
@@ -2932,27 +2966,67 @@ $('entry').oninput = () => { updateSlGauge(); runCalculation(true); };
 $('sl').oninput = () => { const d=inferTradeDirection(Number($('entry').value),Number($('sl').value)); if(d && d!==$('direction').value){$('direction').value=d;if(!manualEntryOverride)refreshBiquoteQuote();} updateSlGauge(); runCalculation(true); };
 $('entry').addEventListener('input',()=>{const d=inferTradeDirection(Number($('entry').value),Number($('sl').value));if(d)$('direction').value=d;});
 $('tp').oninput = () => { updateSlGauge(); };
-fields.forEach(k => $(k).addEventListener('input', () => { updateSpecSummary(); runCalculation(true); }));
-fields.forEach(k => $(k).addEventListener('change', () => { updateSpecSummary(); runCalculation(true); }));
+fields.forEach(k => $(k).addEventListener('input', () => { updateSpecSummary(); if(activeSpecSymbol){const changed=JSON.stringify(getSpec())!==activeSpecOriginalSignature;$('specEditorStatus').textContent=changed?'Unsaved changes · save to apply these broker values.':brokerSpecStateLabel(activeSpecSymbol);} }));
+fields.forEach(k => $(k).addEventListener('change', () => { updateSpecSummary(); if(activeSpecSymbol){const changed=JSON.stringify(getSpec())!==activeSpecOriginalSignature;$('specEditorStatus').textContent=changed?'Unsaved changes · save to apply these broker values.':brokerSpecStateLabel(activeSpecSymbol);} }));
 
+function loadSpecEditor(symbol) {
+  const clean=String(symbol||sym()).trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(!clean)return;
+  activeSpecSymbol=clean;
+  const saved=store.specs?.[clean];
+  if(saved){fields.forEach(k=>$(k).value=saved[k]??'');}
+  else {
+    const d=getDefaultSpecForSymbol(clean);
+    if(d)fields.forEach(k=>$(k).value=d[k]??'');
+    else fields.forEach(k=>$(k).value='');
+  }
+  activeSpecOriginalSignature=JSON.stringify(getSpec());
+  activeSpecOriginalConfirmed=saved?.brokerVerified===true;
+  if(window.refreshSelectUI)window.refreshSelectUI();
+  $('specBrokerConfirmed').checked=activeSpecOriginalConfirmed;
+  updateSpecSummary();
+  $('specEditorStatus').textContent=saved?brokerSpecStateLabel(clean):(getDefaultSpecForSymbol(clean)?'Estimated defaults · not saved':'No saved specification · enter broker values.');
+  const confirm=$('specBrokerConfirmed');
+  confirm.closest('.spec-verified-confirm')?.classList.toggle('is-confirmed',confirm.checked);
+}
+$('specBrokerConfirmed').addEventListener('change',()=>{
+  $('specBrokerConfirmed').closest('.spec-verified-confirm')?.classList.toggle('is-confirmed',$('specBrokerConfirmed').checked);
+  if(activeSpecSymbol&&specEditorDirty())$('specEditorStatus').textContent='Confirmation change not saved.';
+});
+fields.forEach(id=>$(id).addEventListener('input',()=>{
+  const changed=JSON.stringify(getSpec())!==activeSpecOriginalSignature;
+  if(changed&&$('specBrokerConfirmed').checked){$('specBrokerConfirmed').checked=false;$('specBrokerConfirmed').closest('.spec-verified-confirm')?.classList.remove('is-confirmed');}
+  if(activeSpecSymbol)$('specEditorStatus').textContent=specEditorDirty()?'Unsaved changes · save to apply these broker values.':brokerSpecStateLabel(activeSpecSymbol);
+}));
 $('clearSpecFields').onclick = () => {
-  fields.forEach(k => $(k).value = '');
+  fields.forEach(k=>$(k).value='');
+  $('specBrokerConfirmed').checked=false;
+  $('specBrokerConfirmed').closest('.spec-verified-confirm')?.classList.remove('is-confirmed');
+  if(window.refreshSelectUI)window.refreshSelectUI();
+  $('specEditorStatus').textContent='Fields cleared · unsaved changes.';
   updateSpecSummary();
   resetHeroIdle();
 };
-
 $('saveSpec').onclick = () => {
-  const selected = currentSelection();
-  if (!selected) return alert('Select a valid instrument first.');
-  let s = getSpec();
-  if (fields.some(k => String(s[k]).trim() === '')) return alert('Complete all broker specification fields first.');
-  if (!Number.isFinite(Number(s.tickSize)) || Number(s.tickSize) < 0 || ['contractSize','step','minVol','maxVol'].some(k => !Number.isFinite(Number(s[k])) || Number(s[k]) <= 0) || !Number.isFinite(Number(s.tickValue)) || Number(s.tickValue) < 0) {
+  const symbol=activeSpecSymbol||sym();
+  if (!symbol) return alert('Select a valid instrument first.');
+  const spec = getSpec();
+  if (fields.some(k => String(spec[k]).trim() === '')) return alert('Complete all broker specification fields first.');
+  if (!Number.isFinite(Number(spec.tickSize)) || Number(spec.tickSize) < 0 || ['contractSize','step','minVol','maxVol'].some(k => !Number.isFinite(Number(spec[k])) || Number(spec[k]) <= 0) || !Number.isFinite(Number(spec.tickValue)) || Number(spec.tickValue) < 0) {
     return alert('Tick size and tick value may be zero, but not negative. Contract size, volume step, minimum volume and maximum volume must be positive.');
   }
-  if (Number(s.maxVol) < Number(s.minVol)) return alert('Maximum volume must be greater than or equal to minimum volume.');
-  store.specs[sym()] = {...s, brokerVerified:false};
-  try { save(); updateBrokerSpecStatus(); } catch (e) { return alert('Could not save: browser storage is blocked.'); }
-  runCalculation(true);
+  if (Number(spec.maxVol) < Number(spec.minVol)) return alert('Maximum volume must be greater than or equal to minimum volume.');
+  const previous=store.specs[symbol];
+  const next={...spec,brokerVerified:$('specBrokerConfirmed').checked===true};
+  store.specs[symbol]=next;
+  try { save(); }
+  catch (e) { if(previous)store.specs[symbol]=previous;else delete store.specs[symbol]; return alert('Could not save: browser storage is blocked or full. Your previous saved specification has been preserved.'); }
+  activeSpecOriginalSignature=JSON.stringify(getSpec());
+  activeSpecOriginalConfirmed=$('specBrokerConfirmed').checked===true;
+  $('specEditorStatus').textContent=brokerSpecStateLabel(symbol);
+  updateSpecSummary();
+  renderSpecs();
+  if(symbol===sym())runCalculation(true);
   $('saveSpec').textContent='Saved ✓';setTimeout(()=>$('saveSpec').textContent='Save specs for selected instrument',1300);
 };
 
@@ -3140,13 +3214,10 @@ function setCalcMode(mode) {
     $('riskCheckSymbol').value = sym();
     $('riskCheckDirection').value = $('direction').value || 'long';
     $('riskCheckCurrency').textContent = $('currency').value;
-    const balance = Number($('balance').value) || 0;
-    const riskInput = Number($('risk').value) || 0;
-    const target = $('riskMode').value === 'cash' ? riskInput : balance * riskInput / 100;
-    if (!$('riskCheckTarget').dataset.userEdited) $('riskCheckTarget').value = target > 0 ? target.toFixed(2) : '';
+    if (!$('riskCheckTarget').dataset.userEdited) $('riskCheckTarget').value = '';
     const riskSymbol=$('riskCheckSymbol').value.trim().toUpperCase();
     const hasSpecs = !!(store.specs?.[riskSymbol] || getDefaultSpecForSymbol(riskSymbol));
-    $('riskCheckSpecState').textContent = store.specs?.[riskSymbol] ? 'Saved · unverified' : hasSpecs ? 'Default · unverified' : 'Unavailable';
+    $('riskCheckSpecState').textContent = brokerSpecStateLabel(riskSymbol);
   }
 }
 document.querySelectorAll('[data-calc-mode]').forEach(btn => btn.addEventListener('click', () => setCalcMode(btn.dataset.calcMode)));
@@ -3157,7 +3228,7 @@ $('currency').addEventListener('change', () => { $('riskCheckCurrency').textCont
 $('riskCheckSymbol').addEventListener('input', () => {
   const symbol = $('riskCheckSymbol').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
   const exists = !!store.specs?.[symbol];
-  $('riskCheckSpecState').textContent = exists ? 'Saved · validate on check' : 'Not saved';
+  $('riskCheckSpecState').textContent = brokerSpecStateLabel(symbol);
 });
 function refreshRiskCheckSymbolOptions(){ /* Search is handled by the shared instrument picker. */ }
 refreshRiskCheckSymbolOptions();
@@ -3175,8 +3246,10 @@ async function runRiskCheck() {
   const sl = Number($('riskCheckSL').value);
   const accountCurrency = $('currency').value;
   const spec = store.specs?.[symbol] || getDefaultSpecForSymbol(symbol);
-  if (!symbol || !Number.isFinite(lots) || lots <= 0 || !Number.isFinite(target) || target <= 0 || !Number.isFinite(entry) || !Number.isFinite(sl) || entry <= 0 || sl <= 0 || entry === sl) {
-    fail('Complete the symbol, actual lot size, intended risk, entry and stop-loss with valid positive values.'); return;
+  const targetRaw=$('riskCheckTarget').value.trim();
+  const hasTarget=targetRaw!=='';
+  if (!symbol || !Number.isFinite(lots) || lots <= 0 || (hasTarget && (!Number.isFinite(target) || target <= 0)) || !Number.isFinite(entry) || !Number.isFinite(sl) || entry <= 0 || sl <= 0 || entry === sl) {
+    fail('Complete the instrument, actual lot size, entry and stop-loss. Intended risk is optional; if entered, it must be a positive amount.'); return;
   }
   if ((direction === 'long' && sl >= entry) || (direction === 'short' && sl <= entry)) {
     fail(`For ${direction === 'long' ? 'BUY / LONG' : 'SELL / SHORT'}, the stop-loss must be ${direction === 'long' ? 'below' : 'above'} the entry.`); return;
@@ -3188,7 +3261,7 @@ async function runRiskCheck() {
   const ts = Number(spec.tickSize), tv = Number(spec.tickValue), contract = Number(spec.contractSize), step = Number(spec.step), min = Number(spec.minVol), max = Number(spec.maxVol), tickCurrency = String(spec.tickCurrency || '').toUpperCase();
   const specValid = [ts,tv,contract,step,min,max].every(Number.isFinite) && ts >= 0 && tv >= 0 && contract > 0 && step > 0 && min > 0 && max >= min && !!tickCurrency;
   if (!specValid) { $('riskCheckSpecState').textContent = 'Invalid'; fail(`Saved broker specifications for ${symbol} are incomplete or invalid. Review them in Settings before relying on this check.`); return; }
-  $('riskCheckSpecState').textContent = spec.brokerVerified===true?'Broker verified':'Unverified estimate';
+  $('riskCheckSpecState').textContent = brokerSpecStateLabel(symbol);
   const volumeSteps = (lots - min) / step;
   const volumeValid = lots >= min - 1e-9 && lots <= max + 1e-9 && Math.abs(volumeSteps - Math.round(volumeSteps)) < 1e-6;
   let fx;
@@ -3197,74 +3270,66 @@ async function runRiskCheck() {
   const riskPerLot = ts > 0 ? (Math.abs(entry-sl)/ts) * (tv > 0 ? tv : ts*contract) * fx.rate : Math.abs(entry-sl) * contract * fx.rate;
   const actual = lots * riskPerLot;
   if (!(riskPerLot > 0) || !Number.isFinite(actual)) { fail('The saved specification values do not produce a valid monetary risk. Check the tick size, tick value and contract size.'); return; }
-  const difference = actual - target;
   const accountBalance=Number($('balance').value)||0;
   const actualPct=accountBalance>0?actual/accountBalance*100:0;
-  const targetPct=accountBalance>0?target/accountBalance*100:0;
-  const tolerance = Math.max(0.01, target * 0.02);
-  const state = !volumeValid ? 'invalid' : difference > tolerance ? 'exceeds' : difference < -tolerance ? 'below' : 'match';
-  const label = state === 'match' ? 'RISK MATCHES TARGET' : state === 'exceeds' ? 'ACTUAL RISK EXCEEDS TARGET' : state === 'below' ? 'ACTUAL RISK IS BELOW TARGET' : 'VOLUME DOES NOT MATCH BROKER RULES';
-  const differenceText = `${difference > 0 ? '+' : difference < 0 ? '−' : ''}${Math.abs(difference).toFixed(2)} ${accountCurrency} ${difference > 0 ? 'over' : difference < 0 ? 'under' : 'difference'}`;
-  const volumeNote = volumeValid ? '' : `<p class="note">The entered lot size does not align with this broker’s minimum, maximum or volume step. Verify the selected symbol and specifications.</p>`;
-  output.innerHTML = `<div class="risk-result-card ${state === 'invalid' ? 'exceeds' : state}"><div class="risk-result-status">${label}</div><div class="risk-result-values"><div><span>ESTIMATED MT5 STOP-LOSS RISK</span><strong>${actual.toFixed(2)} ${escapeHTML(accountCurrency)}</strong></div><div><span>INTENDED RISK</span><strong>${target.toFixed(2)} ${escapeHTML(accountCurrency)} · ${targetPct.toFixed(2)}%</strong></div></div><div class="risk-result-difference">Actual risk is ${actualPct.toFixed(2)}% of the ${accountBalance.toLocaleString()} ${escapeHTML(accountCurrency)} account. Difference: ${escapeHTML(differenceText)}</div><p class="note">${escapeHTML(symbol)} · ${lots} lots · ${direction === 'long' ? 'BUY / LONG' : 'SELL / SHORT'} · Conversion: 1 ${escapeHTML(tickCurrency)} = ${fx.rate.toPrecision(7)} ${escapeHTML(accountCurrency)} (${escapeHTML(fx.source)})</p>${volumeNote}</div>`;
+  const targetPct=hasTarget&&accountBalance>0?target/accountBalance*100:0;
+  const difference=hasTarget?actual-target:null;
+  const tolerance=hasTarget?Math.max(0.01,target*0.02):0;
+  const state=!volumeValid?'invalid':!hasTarget?'checked':difference>tolerance?'exceeds':difference < -tolerance?'below':'match';
+  const label=state==='checked'?'RISK CHECK COMPLETE · NO TARGET COMPARISON':state==='match'?'RISK MATCHES TARGET':state==='exceeds'?'ACTUAL RISK EXCEEDS TARGET':state==='below'?'ACTUAL RISK IS BELOW TARGET':'VOLUME DOES NOT MATCH BROKER RULES';
+  const differenceText=hasTarget?`${difference>0?'+':difference<0?'−':''}${Math.abs(difference).toFixed(2)} ${accountCurrency} ${difference>0?'over':difference<0?'under':'difference'}`:'';
+  const volumeNote=volumeValid?'':`<p class="note">The entered lot size does not align with this broker’s minimum, maximum or volume step. Verify the selected symbol and specifications.</p>`;
+  const targetMarkup=hasTarget?`<div><span>INTENDED RISK</span><strong>${target.toFixed(2)} ${escapeHTML(accountCurrency)}${accountBalance>0?` · ${targetPct.toFixed(2)}%`:''}</strong></div>`:'';
+  const compareMarkup=hasTarget?`Difference: ${escapeHTML(differenceText)}`:'No intended-risk comparison was requested.';
+  const accountPctMarkup=accountBalance>0?`Actual risk is ${actualPct.toFixed(2)}% of the ${accountBalance.toLocaleString()} ${escapeHTML(accountCurrency)} account.`:'Account balance is not set, so the account-risk percentage cannot be calculated.';
+  output.innerHTML=`<div class="risk-result-card ${state==='invalid'?'exceeds':state}"><div class="risk-result-status">${label}</div><div class="risk-result-values ${hasTarget?'has-target':'single-result'}"><div><span>ESTIMATED MT5 STOP-LOSS RISK</span><strong>${actual.toFixed(2)} ${escapeHTML(accountCurrency)}</strong></div>${targetMarkup}</div><div class="risk-result-difference">${accountPctMarkup} ${compareMarkup}</div><p class="note">${escapeHTML(symbol)} · ${lots} lots · ${direction==='long'?'BUY / LONG':'SELL / SHORT'} · Conversion: 1 ${escapeHTML(tickCurrency)} = ${fx.rate.toPrecision(7)} ${escapeHTML(accountCurrency)} (${escapeHTML(fx.source)})</p>${volumeNote}</div>`;
 }
 $('runRiskCheck').addEventListener('click', runRiskCheck);
 
 
 function renderSpecs() {
-  const entries = Object.entries(store.specs || {});
-  $('specList').innerHTML = entries.length ? entries.map(([s, v]) => `
-    <div class="list-row spec-list-row">
-      <div class="spec-list-info">
-        <b>${escapeHTML(s)}</b>
-        <div class="list-sub num">Tick ${escapeHTML(v.tickSize)} · Val ${escapeHTML(v.tickValue)} ${escapeHTML(v.tickCurrency)} · Contract ${escapeHTML(v.contractSize)} · Step ${escapeHTML(v.step)} · Min/Max ${escapeHTML(v.minVol)}–${escapeHTML(v.maxVol)}</div>
-      </div>
-      <div class="spec-row-actions">
-        <button class="btn-ghost" type="button" data-edit-spec="${escapeHTML(s)}">Edit</button>
-        <button class="btn-danger-ghost" type="button" data-clear-spec="${escapeHTML(s)}">Clear</button>
-      </div>
-    </div>
-  `).join('') : '<div class="empty">No saved broker specifications yet.</div>';
-
-  $('specList').querySelectorAll('[data-edit-spec]').forEach(btn => {
-    btn.onclick = () => {
-      selectInstrument(btn.dataset.editSpec, false);
-      showTab('specs');
-      toggleDrawer(true);
-    };
-  });
-  $('specList').querySelectorAll('[data-clear-spec]').forEach(btn => {
-    btn.onclick = () => {
-      const symbol = btn.dataset.clearSpec;
-      if (!confirm(`Clear saved broker specifications for ${symbol}?`)) return;
-      delete store.specs[symbol];
-      save();
-      if (sym() === symbol) {
-        fields.forEach(k => $(k).value = '');
-        updateSpecSummary();
-        resetHeroIdle();
-      }
-      renderSpecs();
-    };
+  const entries=Object.entries(store.specs||{}).sort(([a],[b])=>a.localeCompare(b));
+  const q=($('specListSearch')?.value||'').trim().toUpperCase();
+  const filtered=entries.filter(([symbol])=>symbol.includes(q));
+  const count=$('specListCount');if(count)count.textContent=`${entries.length} saved contract${entries.length===1?'':'s'}`;
+  $('specList').innerHTML=filtered.length?filtered.map(([symbol,v])=>{
+    const state=brokerSpecStateLabel(symbol);
+    const verified=v.brokerVerified===true,invalid=state==='Invalid';
+    return `<details class="saved-spec-item"><summary><span class="saved-spec-symbol">${escapeHTML(symbol)}</span><span class="saved-spec-state ${verified?'confirmed':invalid?'invalid':''}">${escapeHTML(state)}</span><span class="saved-spec-chevron">⌄</span></summary><div class="saved-spec-detail"><div class="saved-spec-values">Tick ${escapeHTML(v.tickSize)} · Value ${escapeHTML(v.tickValue)} ${escapeHTML(v.tickCurrency)} · Contract ${escapeHTML(v.contractSize)} · Step ${escapeHTML(v.step)} · Min/Max ${escapeHTML(v.minVol)}–${escapeHTML(v.maxVol)}</div><div class="spec-row-actions"><button class="btn-ghost" type="button" data-edit-spec="${escapeHTML(symbol)}">Edit</button><button class="btn-danger-ghost" type="button" data-clear-spec="${escapeHTML(symbol)}">Clear</button></div></div></details>`;
+  }).join(''):'<div class="empty">'+(entries.length?'No specifications match this search.':'No saved broker specifications yet.')+'</div>';
+  $('specList').querySelectorAll('[data-edit-spec]').forEach(btn=>btn.onclick=()=>{const next=btn.dataset.editSpec;if(specEditorDirty()&&!confirm('Discard unsaved changes to the current instrument specifications?'))return;activeSpecSymbol=next;populateSpecInstrumentSelect();loadSpecEditor(activeSpecSymbol);$('specsDrawer').scrollIntoView({behavior:'smooth',block:'start'});});
+  $('specList').querySelectorAll('[data-clear-spec]').forEach(btn=>btn.onclick=()=>{
+    const symbol=btn.dataset.clearSpec;if(activeSpecSymbol===symbol&&specEditorDirty()&&!confirm('Discard unsaved edits before clearing this saved specification?'))return;if(!confirm(`Clear saved broker specifications for ${symbol}?`))return;
+    const previous=store.specs[symbol];delete store.specs[symbol];
+    try{save();}catch(e){store.specs[symbol]=previous;alert('Could not clear the saved specification.');return;}
+    if(activeSpecSymbol===symbol)loadSpecEditor(symbol);
+    if(sym()===symbol){loadSpec();resetHeroIdle();}
+    renderSpecs();
   });
 }
+$('specListSearch')?.addEventListener('input',renderSpecs);
 
+let historyVisibleCount=10;
 function renderHistory() {
-  $('historyList').innerHTML = store.history.length ? store.history.map(r => `
-    <div class="list-row">
-      <div>
-        <b>${r.symbol} · <span style="color:${r.direction === 'short' ? 'var(--red)' : 'var(--green)'}">${(r.direction || '').toUpperCase()}</span></b>
-        <div class="list-sub num">${new Date(r.date).toLocaleString()} · Entry ${r.entry} · SL ${r.sl}${r.tp ? ` · TP ${r.tp}` : ''}</div>
-        <div class="list-sub num">Calculated ${Number(r.rawLot ?? r.lot).toFixed(5)} lots · Est. loss ${r.actual.toFixed(2)} ${r.currency}${r.rr ? ` · RR 1:${Number(r.rr).toFixed(2)}` : ''} · Bal ${r.balance}</div>
-      </div>
-      <b class="num" style="color:var(--green);font-size:15px">${r.lot} lots</b>
-    </div>
-  `).join('') : '<div class="empty">Your saved calculations will appear here.</div>';
+  const all=Array.isArray(store.history)?store.history:[];
+  const q=($('historySearch')?.value||'').trim().toLowerCase();
+  const filtered=all.filter(r=>`${r.symbol||''} ${r.direction||''} ${new Date(r.date).toLocaleString()}`.toLowerCase().includes(q));
+  const visible=filtered.slice(0,historyVisibleCount);
+  $('historySummary').textContent=`${filtered.length} record${filtered.length===1?'':'s'}${q?' found':' saved'} · newest first`;
+  $('historyList').innerHTML=visible.length?visible.map(r=>{
+    const dt=new Date(r.date),dateText=Number.isFinite(dt.getTime())?dt.toLocaleString():'Date unavailable';
+    const rawLot=Number(r.rawLot??r.lot),actual=Number(r.actual);
+    return `<article class="history-record"><div class="history-record-main"><div class="history-record-title"><b>${escapeHTML(r.symbol||'—')}</b><span class="history-direction ${r.direction==='short'?'short':'long'}">${escapeHTML((r.direction||'').toUpperCase())}</span></div><div class="history-record-date">${escapeHTML(dateText)}</div><div class="history-record-meta">Entry ${escapeHTML(r.entry)} · SL ${escapeHTML(r.sl)}${r.tp?` · TP ${escapeHTML(r.tp)}`:''}</div><div class="history-record-meta">Required ${Number.isFinite(rawLot)?rawLot.toFixed(5):'—'} lots · Est. loss ${Number.isFinite(actual)?actual.toFixed(2):'—'} ${escapeHTML(r.currency||'')} · Balance ${escapeHTML(r.balance)}</div></div><div class="history-record-lots"><strong>${escapeHTML(r.lot)} lots</strong></div></article>`;
+  }).join(''):'<div class="empty">'+(all.length?'No history matches this search.':'Your saved calculations will appear here.')+'</div>';
+  $('historyShowMoreBtn').classList.toggle('hidden',filtered.length<=historyVisibleCount);
+  $('historyShowMoreBtn').textContent=`Show more · ${Math.min(10,filtered.length-historyVisibleCount)} of ${filtered.length-historyVisibleCount} remaining`;
 }
-
+$('historySearch')?.addEventListener('input',()=>{historyVisibleCount=10;renderHistory();});
+$('historyShowMoreBtn')?.addEventListener('click',()=>{historyVisibleCount+=10;renderHistory();});
 $('clearHistory').onclick = () => {
   if (confirm('Delete all calculation history?')) {
     store.history = [];
+    historyVisibleCount=10;
     save();
     renderHistory();
     updateHistoryBadge();
@@ -3287,20 +3352,13 @@ syncEntryModeLabel();
 // v29: instrument-scoped broker specification editor and readable calendar detail sheet.
 function populateSpecInstrumentSelect(){
   const sel=$('specInstrumentSelect'); if(!sel) return;
-  const list=[...new Set([...getCycleList(),...Object.keys(store.specs||{})])].sort();
-  const current=sym();
+  const current=activeSpecSymbol||sym();
+  const list=[...new Set([current,...getCycleList(),...Object.keys(store.specs||{})])].sort();
   sel.innerHTML=list.map(v=>`<option value="${escapeHTML(v)}">${escapeHTML(v)}</option>`).join('');
-  if(list.includes(current)) sel.value=current;
+  if(list.includes(current))sel.value=current;
+  if(window.refreshSelectUI)window.refreshSelectUI();
 }
-$('specInstrumentSelect').addEventListener('change',e=>{
-  selectInstrument(e.target.value,false);
-  populateSpecInstrumentSelect();
-  toggleDrawer(true);
-});
-const originalRenderSpecs=renderSpecs;
-renderSpecs=function(){originalRenderSpecs();populateSpecInstrumentSelect();};
-const originalShowTab=showTab;
-showTab=function(t){originalShowTab(t);if(t==='specs')populateSpecInstrumentSelect();};
+$('specInstrumentSelect').addEventListener('change',e=>{if(specEditorDirty()&&!confirm('Discard unsaved changes to the current instrument specifications?')){e.target.value=activeSpecSymbol;if(window.refreshSelectUI)window.refreshSelectUI();return;}loadSpecEditor(e.target.value);});
 document.addEventListener('click',e=>{
   const info=e.target.closest('[data-cal-info]');
   if(info){e.stopPropagation();const event=info.closest('.calendar-event'),insight=event?.querySelector('.cal-insight');if(insight){$('calDetailTitle').textContent=event.querySelector('.cal-event-title span')?.textContent?.trim()||'Event details';$('calDetailBody').innerHTML=insight.innerHTML;$('calDetailBackdrop').classList.add('open');}return;}
@@ -3316,7 +3374,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCalendarDetail(
 if(savedProfile?.riskMode==='cash'||savedProfile?.riskMode==='percent') $('riskMode').value=savedProfile.riskMode;
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('./sw.js?v=40').catch(() => {});
+  navigator.serviceWorker.register('./sw.js?v=41').catch(() => {});
 }
 
 

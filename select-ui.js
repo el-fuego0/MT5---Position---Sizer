@@ -99,7 +99,7 @@
     if (!layer.open) layer.showModal();
     if (optionsFor(sel).length > 6) {
       search.style.display = 'block';
-      requestAnimationFrame(() => search.focus());
+      // Keep the keyboard closed until the user deliberately taps the search field.
     } else {
       search.style.display = 'none';
     }
@@ -142,7 +142,10 @@
   }
 
   function scan(root = document) {
-    root.querySelectorAll('select').forEach(enhance);
+    root.querySelectorAll('select').forEach(sel => {
+      if (sel.dataset.selectUi === '1') sync(sel);
+      else enhance(sel);
+    });
   }
 
   layer.querySelector('.sui-close').addEventListener('click', close);

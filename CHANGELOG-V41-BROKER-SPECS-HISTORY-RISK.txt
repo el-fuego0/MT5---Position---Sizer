@@ -1,0 +1,31 @@
+EL_FUEGO MT5 Position Sizer — v41 Broker Specifications, History & Risk Check
+
+BROKER SPECIFICATIONS
+- Separated Broker Specifications into a dedicated subpage under Settings.
+- Editing a contract uses an independent editor symbol; it no longer switches the calculator's active instrument, resets Entry, or triggers quote changes.
+- Saved specs are displayed immediately after save; the saved-specification list is searchable and uses compact expandable rows.
+- Saving validates all seven fields and rolls back the in-memory record if localStorage persistence fails.
+- Added an explicit user confirmation control for values checked against the broker's MT5 contract specifications. A saved record without this attestation is clearly shown as Saved · Unverified. This is a user attestation, not a native MT5 bridge.
+- Clear fields now actually clears all editor inputs and resets confirmation state.
+- Calculator status distinguishes Missing, Estimate · Unverified, Saved · Unverified, Saved · Broker confirmed, and Invalid.
+- Risk Check uses the same status interpretation.
+
+RISK CHECK
+- Intended risk is optional. If omitted, the tool calculates actual estimated stop-loss risk and its percentage of account balance without a target comparison.
+- If a positive intended-risk amount is entered, the existing comparison and difference report remain available.
+
+NAVIGATION & HISTORY
+- Main navigation order is Calculator, Calendar, History.
+- History tab text is always exactly History, never includes a record count.
+- History is searchable and paginated in batches of ten to avoid a long, crowded page.
+
+INPUT / UI
+- Account balance displays the account currency suffix beside the amount.
+- Risk mode dropdown has a stable centred width to prevent clipped text.
+- Select-dialog search fields no longer receive automatic focus; the keyboard opens only after a deliberate tap on the search input.
+- Added restrained interaction/focus motion, responsive saved-spec and history rows, and reduced-motion support.
+
+PRESERVATION
+- Local storage key `mt5ps_v1` retained.
+- Existing calculation formula, quote API, calendar API/Worker, PWA assets and data schema retained.
+- No Worker was edited or deployed.

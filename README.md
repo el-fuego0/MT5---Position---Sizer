@@ -1,8 +1,21 @@
-# EL_FUEGO MT5 Position Sizer (v40)
+# EL_FUEGO MT5 Position Sizer (v41)
 
 Mobile-first installable MT5 position-sizing calculator.
 
+## v41 reliability and workflow refinement
+- Broker specifications now have a dedicated management subpage, separated from general Settings.
+- The instrument being edited in Broker Specifications is independent of the active calculator instrument; editing a contract no longer changes the live calculator selection.
+- Saving a specification immediately persists it, refreshes the saved-contract list and updates the calculator status when the saved symbol is active. Failed local-storage writes roll back the in-memory change.
+- Saved specifications are explicitly labelled **Saved · Unverified** until the user confirms the values against the broker's MT5 contract specification. An explicit confirmation checkbox records that user attestation; this is not a live MT5 terminal connection.
+- Clearing specification fields now clears the editor fields. Saved contract records are searchable and compactly expandable, so larger libraries remain manageable.
+- Risk Check no longer requires an intended-risk target. Without one, it reports the estimated actual stop-loss risk and account-balance percentage without a comparison; entering a target enables comparison.
+- Navigation order is Calculator → Calendar → History. The History tab label remains exactly “History”; records are searchable and displayed in batches of ten.
+- Account balance displays the account currency beside the amount. Risk-mode dropdown receives a fixed, centred control width to prevent clipped labels.
+- Searchable select dialogs no longer focus their search field automatically; the user taps the search field to open the keyboard.
+- Service-worker cache and registration advance to v41. Existing calculator formula, local-storage key, Biquote Worker and calendar Worker contracts are preserved.
+
 ## v40 final refinement
+
 - Updated the documented application version to v40.
 - Refined the primary instrument selector with a subtle breathing highlight, slightly stronger emphasis and protected chevron spacing; secondary instrument tiles remain balanced and equal-sized.
 - Excludes the currently selected instrument from secondary quick picks to prevent duplication.
