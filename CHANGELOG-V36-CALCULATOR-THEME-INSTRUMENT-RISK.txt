@@ -1,0 +1,30 @@
+EL_FUEGO MT5 Position Size Calculator — v36 correction pass
+
+BASE
+- Continues from the v34 calculator-home rebuild test. v35 remains discarded.
+- Preserves the existing calculation engine, broker specification model, market-price Worker, economic-calendar Worker, local storage structure, history, Risk Check, settings, and PWA architecture.
+
+CALCULATOR HOME
+- Replaced the fixed quick-symbol row with a compact Recently Used row, populated from locally stored instrument selections.
+- Instrument picker now surfaces Recently Used first when opened without a search query, while retaining built-in/catalog search, Biquote search, and saved custom instruments.
+- Removed the Broker Specs label from the instrument heading and removed one-time-use/category descriptions from the selected instrument display. The broker-specification status remains available separately.
+- Retained account currency because the calculation engine and currency conversion require it; visually integrated it as a compact currency selector rather than a prominent dropdown panel.
+- Risk mode is now labelled Percent / Amount. The existing internal `cash` value is retained for compatibility with saved profiles and calculation logic.
+- Removed the visible preset-risk buttons. Risk is entered manually, with a compact list of up to six previously used values per mode stored locally.
+- Corrected the risk-equivalent display to show the selected account currency without forcing a dollar symbol.
+
+THEME / UI CONSISTENCY
+- Added coordinated light/dark design tokens and overrides for calculator fields, instrument selection, calendar filters, event details, selection dialogs, settings drawers, and bottom navigation.
+- Updated the shared select UI so selection popups use the same neutral/gold theme rather than the previous blue/green treatment.
+- Updated the service-worker cache version to prevent the installed PWA from reusing the older interface assets.
+
+CALENDAR
+- Corrected week-picker active-state feedback when a week is selected.
+- Added an honest empty-state explanation for fully historical weeks because the connected ShowMyTrades public calendar endpoint only returns the previous six hours plus up to 30 days ahead; it does not provide prior-week historical event data.
+- No unverified historical data provider or replacement API was introduced. A genuine previous-week archive requires a different source or a separate historical-data integration.
+
+VALIDATION
+- HTML parsed successfully; no duplicate IDs.
+- Inline application JavaScript and select-ui.js passed Node syntax checks.
+- CSS parsed with no top-level syntax errors.
+- No live Android-device test or deployment was performed.

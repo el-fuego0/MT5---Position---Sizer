@@ -1,0 +1,10 @@
+EL_FUEGO v37 — Categorized Instrument Catalogue
+
+- Restored the full built-in instrument catalogue as the calculator's instrument source of truth instead of relying on the legacy hidden select containing only XAUUSD.
+- Added category tabs for Currencies, Metals, Crypto, Indices and Other, plus an All view.
+- Preserved local catalogue search, online Biquote search, use-once selection, and saving custom instruments into a chosen category.
+- Added a compact 15-symbol quick-access grid to the calculator, seeded with major FX pairs, metals, crypto and indices; recent instruments move to the front based on saved usage history.
+- Removed automatic focus from the instrument search field so opening either calculator or Risk Check picker does not summon the mobile keyboard. The keyboard appears only after the user taps the search field.
+- Historical calendar data remains unchanged/deferred as requested.
+
+Architecture notes: calculation logic, quote worker/API, calendar worker/API, broker-spec handling, settings, local storage schema, and PWA application flow were not intentionally redesigned. The hidden legacy symbol select is populated from the existing catalogue to preserve JS compatibility.

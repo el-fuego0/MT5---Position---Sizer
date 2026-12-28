@@ -1,0 +1,9 @@
+EL_FUEGO Position Size Calculator — v32 calendar layout correction
+
+- Fixed the calendar event grid so the currency/flag column has sufficient reserved width.
+- Added responsive grid widths for narrow mobile screens.
+- Constrained currency content to its own grid column and protected the event title from overflow.
+- Removed duplicate per-button calendar detail click registration; the existing delegated handler remains the single handler.
+- Bumped the service-worker cache key and registration query to v32 so clients do not reuse the previous cached interface.
+
+No calculation logic, Biquote feed, economic-calendar Worker, API endpoint, broker specification, storage key, or data contract was intentionally changed.

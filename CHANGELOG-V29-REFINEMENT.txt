@@ -1,0 +1,19 @@
+EL_FUEGO Position Size Calculator — v29 refinement
+
+Changes in this build:
+- Replaced remaining blue/cyan surfaces and control accents with obsidian, neutral grey and champagne-gold styling.
+- Standardised account balance and other input control sizing/borders.
+- Kept the History bottom-navigation item and its clock/history SVG icon visible in the three-item bottom bar.
+- Added an instrument selector directly to Settings > Broker Contract Specifications so the user can choose the exact symbol being edited before saving values.
+- Calendar rows now use currency flags, bold currency codes and impact-coloured folder icons: red/high, orange/medium, yellow/low, grey/holiday.
+- Removed impact-coloured event row borders/backgrounds. High-impact red markers blink; other impact markers remain static.
+- Event explanations open in a readable bottom-sheet modal instead of expanding inline in a crowded event row.
+- Added a Past 7 Days calendar range and removed the six-hour historical clamp that hid older released events from a selected historical period.
+- Preserved the existing stored accountProfile.riskMode preference (cash or percent) so the last selected mode is restored.
+- Kept existing calculation, price/calendar Worker endpoints, storage key and PWA/deployment files.
+
+Validation:
+- Inline JavaScript syntax checked with Node.js.
+- HTML structure and duplicate IDs checked.
+- ZIP integrity checked after packaging.
+- No live Cloudflare deployment performed. Full browser interaction test was not available in this environment.

@@ -1,0 +1,37 @@
+EL_FUEGO MT5 Position Size Calculator — v38 Specification Review
+
+Instrument catalogue and picker
+- Reduced built-in catalogue to 14 currency pairs, XAUUSD/XAGUSD, BTCUSD/ETHUSD, and US30/NAS100/US500/JPN225.
+- Removed UK100 and GER40 from the built-in catalogue and broker-default specification set.
+- Limited calculator quick-access area to five compact instruments.
+- Quick-access ordering now uses recorded instrument-selection frequency, with the five baseline instruments as fallback. Legacy saved-instrument/favourites data is preserved rather than cleared at startup.
+- Kept the broader picker, online Biquote search, custom instrument saving and category selection.
+- Increased separation between category tabs and search field to address mobile overlap.
+
+Account and risk controls
+- Removed visible account-currency selection from the calculator; retained its underlying state for compatibility.
+- Added account-currency selection to Settings, defaulting to USD, and updated the balance label to show the active currency.
+- Risk field label now changes between RISK PERCENT and RISK AMOUNT.
+- Advanced risk alert now has an ON/OFF setting, threshold display, and an explanatory info control.
+- Raised the risk warning toast stacking level and positioned it above the bottom navigation.
+
+Trade direction and quote side
+- Position direction is inferred from entry and stop-loss: stop below entry = Buy/Long; stop above entry = Sell/Short.
+- Hidden legacy direction state is synchronized for compatibility with existing calculations/history.
+- When inferred direction changes, the market quote is refreshed so Ask/Bid selection follows the inferred side.
+- Risk Check direction is also inferred from actual entry and stop-loss; manual direction selection is hidden.
+
+Broker specifications
+- Generic default specifications can be used without saving them.
+- Generic and manually saved values remain UNVERIFIED; only a brokerVerified=true record can display Verified.
+- Risk Check can use available built-in defaults but labels them as unverified estimates.
+- This browser PWA does not claim to read native MT5 terminal symbol properties; no live terminal bridge was added.
+
+Calendar
+- Replaced the long event detail explanation with a shorter event brief: what happened, actual versus forecast, meaning, market pressure and instruments to watch.
+- Missing actual values are explicitly treated as unreleased/not available, not as confirmed surprises.
+- Historical calendar behaviour and the existing calendar API/worker were not changed.
+
+Preservation
+- Existing Biquote price/search endpoints, economic calendar worker/API, calculation engine, history schema, local storage key, and PWA architecture were retained.
+- No production deployment was performed.

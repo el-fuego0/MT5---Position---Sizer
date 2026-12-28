@@ -1,6 +1,16 @@
-# El_fuego's MT5 Position Sizer (v26)
+# EL_FUEGO MT5 Position Sizer (v40)
 
 Mobile-first installable MT5 position-sizing calculator.
+
+## v40 final refinement
+- Updated the documented application version to v40.
+- Refined the primary instrument selector with a subtle breathing highlight, slightly stronger emphasis and protected chevron spacing; secondary instrument tiles remain balanced and equal-sized.
+- Excludes the currently selected instrument from secondary quick picks to prevent duplication.
+- Improves target-risk amount presentation so the full monetary value and account currency remain legible on narrow screens.
+- Adds clearer focus highlighting to editable input controls.
+- Adds a persisted economic-calendar time-zone preference, defaulting to West Africa Time (Africa/Lagos), with selectable UTC, UK, US, European, Gulf, Asian and Australian time zones. Event times, date grouping and weekly calendar boundaries follow the selected zone.
+- Existing sizing calculations, Biquote and calendar Workers, broker specification logic, history and PWA behaviour are retained.
+
 
 ## v26 changes
 - Refined EF app identity and installed-app icons.
@@ -64,3 +74,48 @@ Do not change `BIQUOTE_WORKER`.
 - Risk alert threshold is available under the discreet Advanced risk alert disclosure.
 
 The sizing engine, Biquote Worker URL, economic-calendar Worker URL and broker specification model are retained from the supplied project.
+
+
+## EL_FUEGO redesign (v28)
+- Premium obsidian / champagne-gold UI with the supplied EF mark used for the app icon.
+- Three primary navigation destinations: Calculator, History and Calendar; broker specifications are managed from Settings.
+- Position Size and Risk Check are two modes within Calculator. Risk Check independently estimates actual stop-loss risk using saved broker specifications and the existing currency-conversion helper.
+- Calendar entries distinguish Upcoming, Live Now, Awaiting Actual, Result Received and Updated states. An optional INFO panel provides concise event context and conditional higher/lower/in-line scenarios.
+- Existing Biquote Worker, calendar Worker, sizing calculation engine, local storage key, broker-spec model, history and PWA offline shell are retained.
+
+Risk Check requires saved and valid broker specifications for the exact instrument. It does not infer missing tick values. The result excludes execution slippage, spread, commissions, swaps and gaps.
+
+## Validation and operating notes
+- `CHANGELOG-V28-REDESIGN.txt` lists the redesign, preserved integrations and validation performed.
+- The calendar Worker and upstream provider may cache the source calendar. A user refresh does not guarantee that an upstream event's actual value has been published yet. The interface therefore keeps elapsed releases in `Awaiting Actual` until a meaningful actual value is present.
+- Risk Check uses only saved broker specifications for the exact instrument; inferred calculator defaults are not treated as broker verification.
+
+
+## v30 correction build
+
+This build applies the black/obsidian and champagne-gold visual correction, visible History navigation icon, compact account input sizing, static Settings specification editor with explicit instrument selection, Settings back navigation, and compact calendar currency/impact filters. Calendar rows use impact-coloured folder icons and country flags; past-week range selection was removed. The existing Biquote and economic-calendar Worker integrations and `mt5ps_v1` local storage contract are retained.
+
+
+## v34 structural refinement
+- Calculator result card moved below instrument, account/risk and trade inputs to follow the supplied structural reference.
+- Added quick instrument shortcuts while retaining the existing searchable instrument catalogue.
+- Market price remains the default; manually editing Entry pauses quote overwrites and marks the price as manual. The refresh control restores the live market reference. An ON/OFF Settings preference controls automatic entry updates, while one-time manual refresh remains available.
+- Broker calculations require saved specifications for the selected instrument; missing specifications are surfaced in the result area rather than silently using generic defaults.
+- Risk Check supports built-in and saved custom instruments through the shared instrument picker and reports actual monetary risk and account-risk percentage.
+- Calendar rows now use compact day headings, folder-coded impact, a right-aligned actual value and per-event expansion for Actual / Forecast / Previous. Currency flags remain in the currency filter only.
+- Past-week selection is enabled within the retained 30-day calendar window. Calendar data is cached locally and refreshed in the background so the last available data remains visible during refresh or transient failure.
+- The existing Biquote Worker, economic-calendar Worker, broker-specification field model, calculation formula, local storage key (`mt5ps_v1`) and PWA shell are retained. The service-worker cache version is v34.
+- No Worker was changed or deployed. Browser end-to-end testing remains a separate required device check.
+
+
+## v37 Instrument Catalogue
+
+See `CHANGELOG-V37-CATEGORIZED-INSTRUMENTS.txt` for the categorized picker, compact quick-access instruments, online search retention, and keyboard-focus behavior.
+
+## v38 Specification Review
+
+See `CHANGELOG-V38-SPEC-REVIEW.txt` for the complete change list. The built-in catalogue is intentionally limited to 14 currency pairs, XAUUSD/XAGUSD, BTCUSD/ETHUSD, and US30/NAS100/US500. The calculator home displays five compact quick picks; the full approved catalogue remains in the categorized picker. Generic broker specifications remain unverified estimates unless confirmed by an actual broker integration.
+
+## v39 Final UX Refinement
+
+See `CHANGELOG-V39-FINAL-UX.txt` for the final focused UI refinement. The instrument row now adapts to actual usage, without hard-coded BTCUSD injection; one-time symbols are not persisted as saved instruments; new symbols can be explicitly saved under a selected category; saved custom instruments are grouped by category; and Target Risk displays the monetary amount first with the equivalent percentage beneath it. The service-worker cache is v39. Existing price and calendar Workers remain unchanged.

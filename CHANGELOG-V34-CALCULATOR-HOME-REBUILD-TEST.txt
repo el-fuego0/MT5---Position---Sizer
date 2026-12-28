@@ -1,0 +1,23 @@
+EL_FUEGO Position Size Calculator — v34 Calculator Home Rebuild Test
+
+BASE
+- Built from v34 Compact Refinement. v34 remains the stable reference/recovery build.
+- Screenshot reference: Library image 1000756981.webp (Screenshot B).
+
+CALCULATOR HOME
+- Replaced the previous multi-panel Position Size input layout with a newly composed, single continuous calculator form.
+- Instrument selector and quick symbols share one compact row.
+- Account balance and risk are aligned in a two-column grid.
+- Entry and stop-loss are aligned in a two-column grid.
+- Optional take-profit and risk/reward are integrated into one compact row.
+- Removed the separate Instrument, Account & Risk, and Trade Details panel containers from the Position Size form.
+- Preserved the existing result card and calculate action.
+- Kept existing calculation-related element IDs and event wiring to retain the v34 calculation engine.
+- Quote feed remains active in the background; the verbose quote strip is not displayed in the calculator form.
+- Kept the existing Risk Check, Settings, History, Calendar, Worker files, APIs, storage key, PWA files and broker-specification model unchanged.
+
+VALIDATION
+- HTML parsed successfully; no duplicate element IDs.
+- Existing JavaScript syntax checked successfully.
+- ZIP archive integrity checked.
+- No live Android browser/device interaction test was available in this build environment.

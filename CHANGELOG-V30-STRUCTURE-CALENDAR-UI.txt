@@ -1,0 +1,15 @@
+EL_FUEGO Position Size Calculator — v30 correction pass
+
+- Replaced the History navigation glyph with a high-contrast archive/history icon and enforced consistent visible SVG sizing/stroke treatment.
+- Applied the black/obsidian and champagne-gold visual system as the final cascade, including calculator fields, pop-ups, select dialogs, and modal surfaces; removed blue styling and dropdown/modal motion.
+- Normalised Account Balance field dimensions and border treatment to match adjacent account inputs while retaining stronger value typography.
+- Kept Settings instrument-specific: choose the exact symbol in the broker specification editor before viewing/editing/saving its contract data. The specification editor is visible without an animated drawer interaction.
+- Added a direct Back control in Settings to return to Calculator.
+- Calendar currency and impact filters are now behind a compact filter control; event date-range controls remain visible.
+- Calendar event rows use impact-coloured folders, country flags, and bold currency codes; high red-impact events alone receive a pulsing red indicator. Event rows no longer use impact-coloured borders or backgrounds.
+- Removed the Past 7 Days shortcut; month/week selection already disables fully elapsed weeks and limits navigation to the current/next month window.
+- Kept detailed event interpretation in a dedicated readable event-detail sheet.
+- Reapplied the previously supplied EF monogram to app branding and icons.
+- Preserved last-selected cash/percentage risk mode in the existing mt5ps_v1 account profile.
+
+Protected integrations and calculation logic were not intentionally changed: Biquote price feed, economic-calendar Worker endpoint, broker sizing engine, and existing storage contract remain in place.

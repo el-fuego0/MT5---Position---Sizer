@@ -1,0 +1,38 @@
+EL_FUEGO MT5 Position Sizer — v39 Final UX Refinement
+
+Scope
+- Focused visual and instrument-picker refinement on top of v38. No calculator formula, quote API, calendar API, Worker, broker-specification contract, local-storage key, history schema, or account-profile schema was intentionally changed.
+
+Calculator instrument row
+- Removed the static “5 quick picks · Browse all” hint.
+- The main instrument selector and up to four secondary quick-pick tiles now share a responsive, equal-cell grid. Tile count adapts to actual available quick picks rather than forcing five secondary instruments.
+- Quick picks are ranked by actual user selection frequency and trade-history frequency, with recency as a tie-breaker. Removed the hard-coded quick-access fallback list that always injected BTCUSD.
+- Quick picks only include built-in or explicitly saved custom instruments.
+- One-time unsaved symbols are not added to persistent Recently Used history. Selecting Use Once does not save the symbol to the library.
+
+Instrument picker
+- Recently Used now displays up to ten entries, without forcing the current symbol to the front; tiles and borders are more compact.
+- Every newly searched symbol offers Use Once and an explicit category selector before Save. This applies to recognized and unclassified symbols.
+- Catalogue suggestions also expose a category selector before saving.
+- Saved custom symbols are grouped under their chosen category rather than a generic “My Instruments” section.
+- Picker selected states, online result cards, category tabs and controls use the app's neutral/gold theme instead of inherited green/blue accents.
+- Save action remains explicit; category selection alone does not save anything.
+
+Risk display and alert icon
+- Target Risk's primary output is now the monetary target amount; the secondary line shows its equivalent percentage of account balance. This keeps the cash amount visually primary regardless of risk input mode.
+- Percentage formatting trims unnecessary trailing zeroes (for example, 1% and 0.25%).
+- Advanced risk alert information icon uses a fixed square box, centered glyph, consistent border and circular radius to remove the uneven ring appearance.
+
+Calendar impact colours
+- Medium folder icon is orange; Low folder icon is yellow.
+
+PWA and preservation
+- Service-worker cache name and registration query bumped to v39 so the revised app shell can be refreshed cleanly.
+- Existing Workers/APIs and the calculator's underlying calculations were not modified.
+- No production deployment was performed.
+
+Validation
+- Inline JavaScript and all project JavaScript files pass Node syntax checks.
+- No duplicate HTML IDs detected.
+- Manual source-level review of quick-pick ranking, use-once/save separation, category save flow, risk output mapping and impact-folder colour overrides.
+- A live browser/device end-to-end test was not completed; Android visual verification remains necessary.

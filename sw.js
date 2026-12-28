@@ -1,4 +1,4 @@
-const CACHE = 'mt5-position-sizer-v27-el-fuego-pwa-launch';
+const CACHE = 'mt5-position-sizer-v40-final-refinement';
 const CORE_ASSETS = [
   '/',
   '/index.html',

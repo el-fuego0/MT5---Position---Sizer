@@ -1,0 +1,42 @@
+EL_FUEGO POSITION SIZE CALCULATOR — V28 REDESIGN
+
+VISUAL / NAVIGATION
+- Applied the supplied EF gold monogram as the app mark and installed-app icon.
+- Replaced the blue/green-heavy skin with an obsidian and champagne-gold design system.
+- Simplified the header to Position Size Calculator, BUILT TO EXECUTE, a live online/offline state and Settings.
+- Reduced primary navigation to Calculator, History and Calendar in a mobile bottom bar.
+- Moved broker specification editing and the saved-specification list into Settings.
+- Added a compact Verified / Missing / Invalid broker-spec indicator beside the selected instrument.
+- Removed the second visible Risk:Reward readout; the trade result telemetry remains the single visible result.
+
+CALCULATOR
+- Added a Position Size / Risk Check mode switch inside Calculator.
+- Risk Check estimates the monetary stop-loss exposure of an already executed MT5 position using its actual lot size, entry and stop-loss.
+- Risk Check uses saved broker specifications and the existing currency-conversion helper. Missing or invalid specifications prevent a risk confirmation.
+- Custom symbols can be saved to My Instruments. Where the symbol cannot be classified confidently, the user must choose a category or explicitly mark it unmapped. Unclassified symbols are not assigned an assumed asset class.
+
+ECONOMIC CALENDAR
+- Preserved the existing calendar Worker and provider.
+- Distinguished Upcoming, Live Now, Awaiting Actual, Result Received and Updated event states. A past event with no actual value remains Awaiting Actual.
+- Added optional concise event explanations covering what the event measures, why it matters, higher/lower/in-line scenarios, actual versus forecast and possible instrument relationships.
+- Added symbol-aware impact mapping for the selected instrument and relevant built-in / saved instruments. Unknown symbols are not guessed.
+- Displayed Worker fetch time separately from the provider server clock when that field is supplied. Server clock is not represented as a data-publication timestamp.
+
+PRESERVATION
+- Existing position-sizing calculation mathematics are retained; only result presentation was adjusted to separate cash risk from percentage risk.
+- Preserved the Biquote price Worker URL and API routes.
+- Preserved the economic-calendar Worker URL and API route.
+- Preserved broker specification field model, account profile, instrument data, history and local-storage key mt5ps_v1.
+- Preserved PWA manifest structure, service-worker behaviour, offline shell and original Wrangler configurations; service-worker cache version was advanced for the redesigned shell.
+
+VALIDATION
+- Inline JavaScript syntax checks passed with Node.js.
+- HTML structure checks found no duplicate IDs; all statically referenced element IDs exist except the existing optional favoritesList lookup, which is guarded in the source.
+- CSS parsing completed with no parser errors.
+- Manifest JSON parsed successfully and all service-worker core assets exist.
+- Existing Worker source files and Wrangler deployment configurations are byte-for-byte unchanged.
+- Full browser interaction testing could not be completed in this environment because the browser runtime blocked local test navigation. Please test the ZIP on the target PWA/browser before production deployment.
+
+NOTES
+- Risk Check excludes execution slippage, spread, commissions, swaps and gaps.
+- The calendar feed's publication timing is still constrained by upstream/provider caching. A refresh request cannot force the upstream source to publish newer values.

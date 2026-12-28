@@ -1,0 +1,14 @@
+EL_FUEGO Position Size Calculator — v34
+
+Refinement based on Android review screenshots.
+
+- Removed the account-check guidance card to reduce unnecessary vertical space.
+- Removed the visible market-order explanatory sentence while retaining quote/update behaviour.
+- Removed the favourites layer and related favourite-only instrument UI. User-added instruments remain managed as custom additions.
+- Reworked Risk Check instrument selection to open the shared searchable instrument picker from the field or search control. Built-in and saved custom instruments remain available.
+- Restored the broker contract specifications disclosure control; it now expands and collapses instead of being forced open.
+- Neutralized the account-currency selector and aligned it with the charcoal/gold theme.
+- Reworked daylight surfaces toward warm neutral/ivory with restrained gold accents and coordinated control styling.
+- Reduced calculator panel padding, gaps and nested visual weight for a more compact mobile layout.
+
+Preserved: existing calculation engine, broker-specification parameters, Biquote Worker integration, economic-calendar Worker, history/storage key (mt5ps_v1), and PWA architecture.

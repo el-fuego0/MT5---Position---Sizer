@@ -1,0 +1,12 @@
+EL_FUEGO Position Size Calculator v31 — Structural Refurbishment
+
+- Retained existing EL_FUEGO logo/header/slogan, palette, API endpoints, Workers, calculation logic, storage key and app functionality.
+- Reorganised calculator hierarchy: instrument panel first, then account/risk, then trade inputs/results.
+- Compressed trade inputs into balanced two-column fields; moved market refresh affordance beside entry price while keeping Biquote data panel hidden and feed active.
+- Kept Market/Limit selection compact and explicit; market/limit placeholder and label update with mode.
+- Corrected History navigation glyph to a recognisable history/clock-arrow icon.
+- Calendar retains compact event rows, impact folders, flags, currency codes, date groups and event detail modal. Removed live/high-impact blinking and event border highlighting.
+- Calendar week selection disallows fully elapsed weeks and clamps current-week display to today, preventing past events from being selected/displayed as future schedule.
+- Corrected duplicate risk-box markup. Existing persisted cash/percentage risk mode remains in mt5ps_v1 account profile.
+
+Validation: JavaScript syntax, HTML duplicate IDs, ZIP integrity and key API/Worker hashes checked. Browser-based end-to-end execution not available in this environment; do not deploy to production without a device smoke test.

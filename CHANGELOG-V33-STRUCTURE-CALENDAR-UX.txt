@@ -1,0 +1,28 @@
+EL_FUEGO Position Size Calculator — v33 structural and calendar refinement
+
+CALCULATOR
+- Repositioned the result card below instrument, account/risk and trade inputs to match the supplied calculator structure reference.
+- Added quick instrument shortcuts; preserved the existing searchable catalogue.
+- Removed the visible Market / Limit choice. Market quote remains the default; manually editing Entry pauses automatic quote updates and marks the value as manual. The entry refresh control restores market pricing.
+- Missing saved broker specifications are shown in the result area; generic defaults are not treated as verified specifications for sizing.
+- Risk Check can select built-in or saved custom instruments using the shared instrument picker and reports actual cash risk and account-risk percentage.
+- Added a dynamic current-year copyright footer and a logo tap action back to Calculator.
+
+CALENDAR
+- Rebuilt event rows as compact time / folder + currency / event title + actual-value rows.
+- Individual events expand to show Actual, Forecast and Previous together; day headings remain static.
+- Removed event-row flags, state/impact labels and the bordered info affordance. Flags remain in the currency filter; impact is communicated by folder colour.
+- Added past-week navigation within a 30-day date window and removed the today-only week clamp.
+- Added local calendar caching and background refresh, retaining the last available data during transient refresh failures.
+- Removed fetched/server-clock display.
+
+PRESERVED
+- Existing Biquote Worker URL and API routes.
+- Existing economic-calendar Worker URL, route and upstream provider.
+- Existing calculation formula, broker-specification parameters, instrument catalogue, history, local storage key mt5ps_v1 and PWA/offline shell.
+- Existing brand mark, header title and BUILT TO EXECUTE slogan.
+
+VALIDATION
+- JavaScript syntax checks, HTML ID uniqueness checks and CSS parsing are performed on the packaged build.
+- Browser navigation is blocked in this execution environment; no claim of live browser/device end-to-end validation is made.
+- No Cloudflare Worker was modified or deployed.

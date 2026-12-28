@@ -1,0 +1,11 @@
+EL_FUEGO MT5 Position Sizer — v40 Final Refinement
+
+- README now identifies the package as v40 and documents this update.
+- Primary instrument selector receives subtle breathing emphasis, stronger weight and additional right padding so the chevron cannot overlap the symbol. Secondary quick-pick tiles are equal-width and balanced.
+- Selected instrument is excluded from secondary quick picks to prevent duplicates.
+- Target Risk amount and currency are separate responsive elements; the complete amount remains visible on narrow screens.
+- Editable input containers receive a clearer accent focus border and restrained glow.
+- Calendar time zone is configurable in Settings, defaults to Africa/Lagos (WAT), persists locally and controls event time/date display, date grouping and weekly calendar boundaries. Options include UTC, London, New York, Chicago, Los Angeles, Paris, Dubai, Tokyo, Singapore, Kolkata, Sydney and Johannesburg.
+- Service worker cache and registration query advanced to v40.
+
+Preservation: no changes to calculator formulas, Biquote Worker endpoints, calendar Worker code/API contract, broker specification calculations, trade history schema or storage key. No deployment performed.
