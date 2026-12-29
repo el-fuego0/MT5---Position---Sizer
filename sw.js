@@ -1,4 +1,4 @@
-const CACHE = 'mt5-position-sizer-v41-broker-specs-history-risk';
+const CACHE = 'ef-lots-calculator-v42';
 const CORE_ASSETS = [
   '/',
   '/index.html',

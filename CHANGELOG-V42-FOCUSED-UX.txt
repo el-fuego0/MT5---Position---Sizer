@@ -1,0 +1,29 @@
+EL_FUEGO v42 — Focused UX and Broker Specification Corrections
+==============================================================
+
+Baseline: EL_FUEGO v41 – Broker Specifications & UX
+
+Changes in this pass:
+- Saving a valid broker specification now marks it confirmed automatically.
+- Removed the separate broker-confirmation checkbox and its instructional copy.
+- Existing valid saved specifications follow the new confirmed-on-save rule.
+- Calculator status distinguishes saved/confirmed broker specifications from unconfirmed system defaults.
+- Added a centred Broker Specifications information modal with the simplified MT5 Market Watch → instrument → Properties/Specification workflow.
+- Added compact saved-contract rows with confirmation state, search and expandable details.
+- Added Settings entrance motion and green ON / muted OFF Advanced Risk state styling.
+- Removed the duplicate circular border around the Advanced Risk information icon.
+- Anchored the copyright footer to the app shell and reserved bottom content space.
+- Updated PWA name to EF Lots Calculator and short name to EF Lots.
+- Bumped the service-worker cache key to ef-lots-calculator-v42.
+- Added a responsive desktop calculator workspace, compact History record styling and account-balance alignment.
+- Improved calendar event title wrapping while preserving the currency/folder column.
+
+Preservation:
+- Price-feed and economic-calendar worker files were not modified.
+- Calculation routines and local-storage key remain unchanged.
+- Existing history progressive loading remains in place.
+
+Validation:
+- Inline JavaScript syntax check passed with Node.js.
+- HTML ID scan found no duplicate IDs.
+- Runtime interaction/browser testing is still required before calling this release complete.
