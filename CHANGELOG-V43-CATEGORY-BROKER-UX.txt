@@ -1,0 +1,19 @@
+EL_FUEGO Position Size Calculator — v43
+
+Focused refinements based on the latest review:
+- Category tabs and group labels now have clearer hierarchy, slightly stronger typography and cleaner spacing. No new symbol-management controls were added inside category tabs.
+- Recently Used is hidden whenever a specific category is selected; it returns in All and is visually secondary with smaller tiles.
+- Broker-spec status messages have clearer typography and distinct confirmed/pending treatments.
+- Broker specification guidance is platform-neutral, with MT5 and Match-Trader not treated as the only supported platforms.
+- Saved broker contracts use a compact, scrollable responsive grid with a responsive auto-fill layout and search.
+- Native alert popups are replaced by a centered EL_FUEGO-styled dialog.
+- Footer restored to normal document flow; it scrolls with page content instead of remaining fixed to the viewport.
+- Service-worker cache version incremented to v43.
+
+Preserved:
+- Calculator calculation logic and instrument defaults.
+- Existing broker specification and history data structures.
+- Existing quote/feed and economic-calendar service code.
+- Existing PWA structure and offline assets.
+
+Validation performed: inline JavaScript syntax checks, ZIP integrity, manifest/asset presence and duplicate HTML ID scan. No production deployment performed.

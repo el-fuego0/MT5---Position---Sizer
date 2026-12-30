@@ -1,4 +1,4 @@
-const CACHE = 'ef-lots-calculator-v42';
+const CACHE = 'ef-lots-calculator-v43';
 const CORE_ASSETS = [
   '/',
   '/index.html',
