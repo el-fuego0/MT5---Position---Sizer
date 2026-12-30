@@ -134,5 +134,5 @@ See `CHANGELOG-V38-SPEC-REVIEW.txt` for the complete change list. The built-in c
 See `CHANGELOG-V39-FINAL-UX.txt` for the final focused UI refinement. The instrument row now adapts to actual usage, without hard-coded BTCUSD injection; one-time symbols are not persisted as saved instruments; new symbols can be explicitly saved under a selected category; saved custom instruments are grouped by category; and Target Risk displays the monetary amount first with the equivalent percentage beneath it. The service-worker cache is v39. Existing price and calendar Workers remain unchanged.
 
 
-## V43 consolidated update
-See `CHANGELOG-V43-COMPLETE-UX.txt` for the complete v43 change summary and validation scope. The calculator now remembers the last working calculator inputs locally and includes a Reset calculator inputs control.
+## V44 consolidated update
+See `CHANGELOG-V44-CATEGORY-LOTS-UX.txt` for the v44 changes and validation scope. The first-launch instrument sequence is XAUUSD, EURUSD, GBPUSD, BTCUSD and NAS100; existing usage and recent-instrument arrangements are preserved. Catalogue and manually entered pairs can be saved into one of the existing categories, with category aliases normalized to prevent duplicate category groupings. The calculated MT5 volume is rounded upward to the broker's actual volume step and displayed as the primary result, with the unrounded mathematical requirement shown smaller beside it. The service-worker cache is v44.

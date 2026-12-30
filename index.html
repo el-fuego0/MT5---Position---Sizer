@@ -833,7 +833,9 @@ body{background:var(--bg);color:var(--txt);padding:0 0 calc(104px + env(safe-are
 .hero-card.is-error{background:linear-gradient(145deg,#28141b,#151217);border-color:#E11D484d}
 .hero-kicker{color:#D9C78F;letter-spacing:.95px}
 .hero-lots{color:#F3D27A;text-shadow:0 0 22px #D4AF3725}
+.hero-lots .hero-lots-original{display:inline-block;margin-left:7px;font:600 12px/1.2 var(--mono);letter-spacing:0;color:var(--muted);opacity:.88;vertical-align:baseline;text-shadow:none}
 .hero-card.is-error .hero-lots{color:#FB7185}
+.hero-card.is-error .hero-lots .hero-lots-original{display:none}
 .telemetry-grid{border-top:1px solid rgba(255,255,255,.09)}
 .tele-label{font-size:9.5px;letter-spacing:.2px}
 .tele-val{font-size:11.5px;white-space:normal;overflow-wrap:anywhere}
@@ -1562,7 +1564,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 .instrument-option-actions .mkt-btn{padding:5px 7px;font-size:9px;}
 .instrument-option:hover{border-color:var(--line-strong)!important;background:var(--surface-3)!important;}
 .instrument-option.selected{border-color:var(--ef-accent)!important;background:var(--ef-accent-soft)!important;color:var(--ef-accent)!important;}
-.picker-category-tabs button{border-color:var(--line)!important;background:var(--surface-2)!important;color:var(--muted)!important;}
+.picker-category-tabs button{border-color:var(--line)!important;background:var(--surface-2)!important;color:var(--txt)!important;font-weight:850!important;letter-spacing:.12px!important;}
 .picker-category-tabs button.active{border-color:var(--ef-accent)!important;background:var(--ef-accent-soft)!important;color:var(--ef-accent)!important;}
 .bq-result{border-color:var(--line)!important;background:var(--surface-2)!important;color:var(--txt)!important;}
 .online-match-card{border-color:var(--line-strong)!important;background:var(--surface-2)!important;}
@@ -1795,8 +1797,8 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 </div>
 <div class="hero-submsg hidden" id="heroSubmsg"></div>
 <div class="mt5-volume-recommendation hidden" id="mt5VolumeRecommendation">
-<div><span class="mt5-volume-label">NEAREST VALID MT5 VOLUME · ROUNDED UP</span><strong class="num" id="mt5RoundedLots">—</strong></div>
-<span class="mt5-volume-note" id="mt5VolumeNote">Estimated loss uses this executable volume.</span>
+<div><span class="mt5-volume-label">RISK INCREASED BY BROKER VOLUME ROUNDING</span></div>
+<span class="mt5-volume-note" id="mt5VolumeNote">Review the estimated loss before placing the trade.</span>
 </div>
 <div class="telemetry-grid">
 <div class="tele-item">
@@ -2030,6 +2032,18 @@ let warnHideTimer = null;
 
 function save() { localStorage.setItem(key, JSON.stringify(store)); }
 
+// Seed the first-launch quick row only when this is genuinely a fresh instrument setup.
+// Existing users keep their saved usage/recent ordering and are never reset by this seed.
+const hadPriorInstrumentArrangement = !!(
+  (Array.isArray(store.recentSymbols) && store.recentSymbols.length) ||
+  (store.instrumentUsage && Object.keys(store.instrumentUsage).length) ||
+  (Array.isArray(store.history) && store.history.length)
+);
+if (!Array.isArray(store.quickInstrumentDefaults) && !hadPriorInstrumentArrangement) {
+  store.quickInstrumentDefaults = ['EURUSD','GBPUSD','BTCUSD','NAS100'];
+  save();
+}
+
 // Theme and account profile preferences are stored locally on this device.
 const savedProfile = store.settings.accountProfile || null;
 if (savedProfile) {
@@ -2120,17 +2134,20 @@ riskAlertInput.addEventListener('change', () => {
 
 /* Instrument Catalog */
 const CATALOG = {
+  // Virgin-install order: XAUUSD is the parent/default; the next four seed the quick row.
+  XAUUSD:{name:'Gold Spot vs USD',kind:'metal'},
   EURUSD:{name:'Euro / US Dollar',kind:'fx'}, GBPUSD:{name:'Pound / US Dollar',kind:'fx'},
+  BTCUSD:{name:'Bitcoin vs USD',kind:'crypto',binance:'BTCUSDT',cg:'bitcoin'},
+  NAS100:{name:'US Tech 100 / Nasdaq',kind:'index'},
   USDJPY:{name:'US Dollar / Japanese Yen',kind:'fx'}, USDCHF:{name:'US Dollar / Swiss Franc',kind:'fx'},
   USDCAD:{name:'US Dollar / Canadian Dollar',kind:'fx'}, AUDUSD:{name:'Australian Dollar / US Dollar',kind:'fx'},
   NZDUSD:{name:'New Zealand Dollar / US Dollar',kind:'fx'}, EURJPY:{name:'Euro / Japanese Yen',kind:'fx'},
   GBPJPY:{name:'Pound / Japanese Yen',kind:'fx'}, EURGBP:{name:'Euro / Pound',kind:'fx'},
   AUDJPY:{name:'Australian Dollar / Japanese Yen',kind:'fx'}, EURAUD:{name:'Euro / Australian Dollar',kind:'fx'},
   GBPAUD:{name:'Pound / Australian Dollar',kind:'fx'}, GBPCHF:{name:'Pound / Swiss Franc',kind:'fx'},
-  XAUUSD:{name:'Gold Spot vs USD',kind:'metal'}, XAGUSD:{name:'Silver Spot vs USD',kind:'metal'},
-  US30:{name:'Wall Street / Dow 30',kind:'index'}, NAS100:{name:'US Tech 100 / Nasdaq',kind:'index'},
-  US500:{name:'US 500 / S&P 500',kind:'index'}, JPN225:{name:'Japan 225 / Nikkei',kind:'index'},
-  BTCUSD:{name:'Bitcoin vs USD',kind:'crypto',binance:'BTCUSDT',cg:'bitcoin'},
+  XAGUSD:{name:'Silver Spot vs USD',kind:'metal'},
+  US30:{name:'Wall Street / Dow 30',kind:'index'}, US500:{name:'US 500 / S&P 500',kind:'index'},
+  JPN225:{name:'Japan 225 / Nikkei',kind:'index'},
   ETHUSD:{name:'Ethereum vs USD',kind:'crypto',binance:'ETHUSDT',cg:'ethereum'}
 };
 
@@ -2138,12 +2155,38 @@ const CATALOG = {
 const BUILTIN_SYMBOLS = Object.keys(CATALOG);
 $('symbol').innerHTML = BUILTIN_SYMBOLS.map(k => `<option value="${k}">${k}</option>`).join('');
 let pickerCategory = 'all';
-function catalogCategory(kind){ return ({fx:'forex',forex:'forex',metal:'metal',crypto:'crypto',index:'index',energy:'other',other:'other',unknown:'other'})[String(kind||'').toLowerCase()] || 'other'; }
-function categoryTitle(kind){ return ({forex:'Currencies',metal:'Metals',crypto:'Crypto',index:'Indices',energy:'Commodities / Energy',other:'Other'})[kind] || 'Other'; }
+function normalizeCategoryKey(value) {
+  const raw = String(value || '').trim().toLowerCase().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ');
+  const aliases = {
+    fx:'forex', forex:'forex', currency:'forex', currencies:'forex',
+    metal:'metal', metals:'metal',
+    crypto:'crypto', cryptocurrency:'crypto', cryptocurrencies:'crypto',
+    index:'index', indices:'index', indexes:'index',
+    energy:'energy', commodity:'energy', commodities:'energy', 'commodities / energy':'energy',
+    other:'other', unknown:'other'
+  };
+  return aliases[raw] || 'other';
+}
+function catalogCategory(kind){ return normalizeCategoryKey(kind); }
+function categoryTitle(kind){ return ({forex:'Currencies',metal:'Metals',crypto:'Crypto',index:'Indices',energy:'Commodities / Energy',other:'Other'})[normalizeCategoryKey(kind)] || 'Other'; }
+function normalizeInstrumentSymbol(value) { return String(value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, ''); }
 
+// Collapse legacy case/label duplicates once, preserving the first (most recently saved) entry.
+if (Array.isArray(store.customPairs)) {
+  const seenCustomSymbols = new Set();
+  store.customPairs = store.customPairs.filter(pair => {
+    if (!pair || typeof pair !== 'object') return false;
+    pair.symbol = normalizeInstrumentSymbol(pair.symbol);
+    if (pair.symbol.length < 3 || seenCustomSymbols.has(pair.symbol)) return false;
+    seenCustomSymbols.add(pair.symbol);
+    if (pair.category || pair.kind) pair.category = normalizeCategoryKey(pair.category || pair.kind);
+    return true;
+  });
+}
 
 function getCustomPairConfig(symbol) {
-  return (store.customPairs || []).find(p => p.symbol === symbol) || null;
+  const clean = normalizeInstrumentSymbol(symbol);
+  return (store.customPairs || []).find(p => normalizeInstrumentSymbol(p.symbol) === clean) || null;
 }
 
 function isSavedInLibrary(symbol) {
@@ -2155,14 +2198,15 @@ function isCustomSavedSymbol(symbol) {
 }
 
 function saveSymbolToLibrary(symbol, alsoFavorite = false, category = '') {
-  const clean = String(symbol || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const clean = normalizeInstrumentSymbol(symbol);
   if (clean.length < 3) return;
   if (!BUILTIN_SYMBOLS.includes(clean)) {
-    const existing = getCustomPairConfig(clean) || { symbol: clean };
-    if (category) existing.category = ({Currencies:'forex',Currency:'forex',Metals:'metal',Crypto:'crypto',Indices:'index','Commodities':'energy','Commodities / Energy':'energy'}[String(category).trim()] || String(category).trim().toLowerCase());
-    store.customPairs = [existing, ...(store.customPairs || []).filter(p => p.symbol !== clean)].slice(0, 40);
+    const existing = { ...(getCustomPairConfig(clean) || {}), symbol: clean };
+    if (category) existing.category = normalizeCategoryKey(category);
+    else if (existing.category || existing.kind) existing.category = normalizeCategoryKey(existing.category || existing.kind);
+    store.customPairs = [existing, ...(store.customPairs || []).filter(p => normalizeInstrumentSymbol(p?.symbol) !== clean)].slice(0, 40);
   }
-  // v34: custom instruments only; no favourites layer.
+  // A pair belongs to one canonical existing category; saving never creates category records.
   save();
   refreshFavorites();
   if(typeof refreshRiskCheckSymbolOptions==='function')refreshRiskCheckSymbolOptions();
@@ -2832,11 +2876,14 @@ function refreshQuickInstruments(){
   const usage=store.instrumentUsage||{}, historyCounts={};
   (store.history||[]).forEach(row=>{const symbol=String(row.symbol||'').toUpperCase();if(symbol)historyCounts[symbol]=(historyCounts[symbol]||0)+1;});
   const recentOrder=store.recentSymbols||[];
-  // Only instruments the user has actually selected or traded qualify. No hard-coded favourites.
   const active=sym();
-  const candidates=[...new Set([...Object.keys(usage),...Object.keys(historyCounts),...recentOrder])].filter(x=>x!==active&&(CATALOG[x]||isCustomSavedSymbol(x)));
+  const starterOrder=Array.isArray(store.quickInstrumentDefaults)?store.quickInstrumentDefaults:[];
+  // Fresh installs start with the requested five-instrument sequence (XAUUSD parent + four quick picks).
+  // Once usage/history accumulates, real user activity naturally moves preferred instruments upward.
+  const candidates=[...new Set([...Object.keys(usage),...Object.keys(historyCounts),...recentOrder,...starterOrder])].filter(x=>x!==active&&(CATALOG[x]||isCustomSavedSymbol(x)));
   const recency=x=>{const i=recentOrder.indexOf(x);return i<0?999:i;};
-  const ranked=candidates.sort((a,b)=>((Number(usage[b])||0)+(historyCounts[b]||0))-((Number(usage[a])||0)+(historyCounts[a]||0))||recency(a)-recency(b));
+  const starterRank=x=>{const i=starterOrder.indexOf(x);return i<0?999:i;};
+  const ranked=candidates.sort((a,b)=>((Number(usage[b])||0)+(historyCounts[b]||0))-((Number(usage[a])||0)+(historyCounts[a]||0))||recency(a)-recency(b)||starterRank(a)-starterRank(b));
   const recent=ranked.slice(0,4);
   host.innerHTML=recent.map(symbol=>`<button type="button" data-quick-symbol="${escapeHTML(symbol)}" class="${symbol===sym()?'active':''}">${escapeHTML(symbol)}</button>`).join('');
   host.querySelectorAll('[data-quick-symbol]').forEach(btn=>btn.addEventListener('click',()=>selectInstrument(btn.dataset.quickSymbol,false)));
@@ -2994,10 +3041,10 @@ function renderPicker(query = '') {
   const qRaw = query.trim();
   const q = qRaw.toLowerCase();
   const qClean = qRaw.toUpperCase().replace(/[^A-Z0-9]/g, '');
-  const customList = (store.customPairs || []).filter(p => p.symbol.toLowerCase().includes(q) && (pickerCategory==='all' || catalogCategory(p.category || p.kind)===pickerCategory));
+  const customList = (store.customPairs || []).filter(p => normalizeInstrumentSymbol(p.symbol).toLowerCase().includes(q) && (pickerCategory==='all' || catalogCategory(p.category || p.kind)===pickerCategory));
   const localList = pickerItems.filter(x => (pickerCategory==='all' || x.category===pickerCategory) && (x.value + ' ' + x.label + ' ' + x.group).toLowerCase().includes(q));
   const savedFavorites=(store.favorites||[]).map(x=>typeof x==='string'?x:x?.symbol).filter(Boolean).map(x=>String(x).toUpperCase());
-  const alreadySavedSet = new Set([...BUILTIN_SYMBOLS, ...(store.customPairs || []).map(p => p.symbol), ...savedFavorites]);
+  const alreadySavedSet = new Set([...BUILTIN_SYMBOLS, ...(store.customPairs || []).map(p => normalizeInstrumentSymbol(p.symbol)), ...savedFavorites]);
   const catalogMatches = qClean.length >= 1 ? getCatalogMatches(qClean, q, alreadySavedSet) : [];
   let html = '';
   if (!q) {
@@ -3020,7 +3067,7 @@ function renderPicker(query = '') {
   if (qClean.length >= 3 && !alreadySavedSet.has(qClean)) {
     const catInfo=CATALOG[qClean], inferredKind=classifyInstrumentForImpact(qClean), customConfig=getCustomPairConfig(qClean);
     const inferredCategory=catalogCategory(inferredKind);
-    const savedCategory=String(customConfig?.category || customConfig?.kind || inferredCategory || 'other').toLowerCase();
+    const savedCategory=normalizeCategoryKey(customConfig?.category || customConfig?.kind || inferredCategory || 'other');
     const categoryNames={forex:'Currencies',metal:'Metals',index:'Indices',crypto:'Crypto',energy:'Commodities / Energy',other:'Other'};
     const categoryUI=`<label class="custom-category-label" for="customInstrumentCategory">SAVE TO CATEGORY</label><select id="customInstrumentCategory" class="ctrl custom-category-select"><option value="forex" ${savedCategory==='forex'?'selected':''}>Currencies</option><option value="metal" ${savedCategory==='metal'?'selected':''}>Metals</option><option value="index" ${savedCategory==='index'?'selected':''}>Indices</option><option value="crypto" ${savedCategory==='crypto'?'selected':''}>Crypto</option><option value="energy" ${savedCategory==='energy'?'selected':''}>Commodities / Energy</option><option value="other" ${savedCategory==='other'?'selected':''}>Other</option></select>`;
     html += `<div class="online-match-card"><div class="online-match-head"><div><strong>${qClean}</strong><div class="online-match-desc">${escapeHTML(catInfo?.name || categoryNames[inferredKind] || 'Unclassified instrument')} · Use once or save it</div></div></div>${categoryUI}<div class="online-match-actions"><button type="button" class="mkt-btn" data-use-once="${qClean}">Use Once</button><button type="button" class="btn-ghost" data-save-use="${qClean}">Save to Selected Category</button></div></div>`;
@@ -3293,13 +3340,11 @@ async function runCalculation(silent = false) {
   const card = $('heroCard');
   card.classList.remove('is-error');
   $('heroKickerText').textContent = 'CALCULATED POSITION SIZE';
-  $('heroLots').innerHTML = `${rawLotText} <small>LOTS</small>`;
+  const originalLotMarkup = rawLotText === lotText ? '' : `<small class="hero-lots-original">(${rawLotText})</small>`;
+  $('heroLots').innerHTML = `${lotText}${originalLotMarkup} <small>LOTS</small>`;
   $('heroSubmsg').classList.add('hidden');
-  $('mt5VolumeRecommendation').classList.remove('hidden');
-  $('mt5RoundedLots').textContent = `${lotText} LOTS`;
-  $('mt5VolumeNote').textContent = roundedAboveTarget
-    ? `Rounded up from ${rawLotText}. This volume exceeds your target risk; review before placing the trade.`
-    : `Rounded up from ${rawLotText} to the nearest valid broker volume step.`;
+  $('mt5VolumeRecommendation').classList.toggle('hidden', !roundedAboveTarget);
+  $('mt5VolumeNote').textContent = `The valid ${lotText}-lot volume exceeds your target risk. Estimated loss is shown below; review before placing the trade.`;
   $('mt5VolumeRecommendation').classList.toggle('over-target', roundedAboveTarget);
   $('teleTarget').innerHTML = `<span class="target-risk-amount">${cash.toFixed(2)}</span><small class="target-risk-currency">${escapeHTML(cur)}</small>`;
   $('teleTargetPct').textContent = `${formatRiskPercent(riskPct)} of balance`;

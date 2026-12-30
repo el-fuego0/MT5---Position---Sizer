@@ -1,0 +1,11 @@
+EF LOTS CALCULATOR V44 — CATEGORY HANDLING, FIRST-LAUNCH ORDER AND LOT DISPLAY
+
+Built as a consolidated continuation of v43. The original v41 archive and v42 working archive remain unchanged. Existing calculation, local-storage key, broker-specification model, Biquote Worker and economic-calendar Worker contracts are retained.
+
+- Catalogue search results and manually entered symbols save into an existing selected category. Category names and legacy aliases are normalized to canonical category keys; custom-pair symbols are normalized and duplicate pair records are collapsed safely. Saving a pair does not create a new category record.
+- The first-launch default instrument is XAUUSD, followed by EURUSD, GBPUSD, BTCUSD and NAS100. The initial quick row shows the four following instruments while XAUUSD remains the selected parent instrument. This seed is added only when no prior instrument usage, recent list or history exists. Existing users' saved arrangement and usage data are not overwritten; usage/history ranking remains active.
+- The main position-size result now displays the broker-valid volume rounded upward to the next actual broker volume step. The precise unrounded mathematical requirement is shown smaller beside it, e.g. 0.20 (0.1995). The separate duplicate volume panel was removed; an exception-only warning appears when upward rounding takes the estimated loss above the target risk.
+- Category wording is visually stronger and slightly bolder without adding decorative symbols or new pair-management controls inside the category tabs.
+- Service-worker cache advanced to v44 so installed PWAs request the updated app shell.
+
+Validation scope for this archive: JavaScript syntax checks, service-worker syntax, manifest JSON parse, duplicate HTML ID scan, required file/asset presence, ZIP integrity, and static checks of category normalization, first-launch seeding, and volume-step rounding. No live Android browser or deployed Worker/device test was performed.
