@@ -1,0 +1,14 @@
+EF LOTS CALCULATOR V43 — CONSOLIDATED UX AND SESSION UPDATE
+
+Built from the v42 working copy. Original v41 archive remains unchanged.
+
+- Refined category tab and section label hierarchy; no new symbol-addition controls were introduced inside category sections.
+- Recently Used is reduced in visual prominence and is displayed only in All; selecting a category filters directly to that category.
+- Broker specification help now describes platform-neutral steps, with MetaTrader 5 as an example and Match-Trader explicitly acknowledged.
+- Broker specification status text and symbol selector presentation refined. Saved specifications remain searchable and are presented in a bounded scroll area for larger libraries.
+- Replaced native browser alert/confirm calls in the application with the centered EL_FUEGO dialog component.
+- Calculator session persistence added for selected instrument, balance, currency, risk mode/value, entry, stop loss, take profit, direction, and market/manual entry mode. A Reset calculator inputs control clears the remembered session and returns calculator defaults; it does not add a History record. Existing account-profile settings remain stored separately.
+- Footer returned to normal document flow. Risk suggestion chips and Enable alert focus treatment refined.
+- Service-worker cache version advanced to v43.
+
+Validation performed: inline JavaScript syntax, service worker syntax, select-ui.js syntax, app.js syntax, manifest JSON parse, HTML duplicate-ID scan, and native alert/confirm/prompt call scan. No live browser/device interaction test was performed in this environment.

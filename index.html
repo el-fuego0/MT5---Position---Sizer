@@ -1505,7 +1505,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 #positionSizeContent .b-instrument-line{grid-template-columns:minmax(108px,.72fr) minmax(0,1.7fr)!important;align-items:start!important;}
 .picker-category-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;}
 .picker-category-tabs::-webkit-scrollbar{display:none;}
-.picker-category-tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);border-radius:8px;padding:7px 10px;font-size:11px;font-weight:700;}
+.picker-category-tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);border-radius:8px;padding:8px 11px;font-size:11.5px;font-weight:800;letter-spacing:.01em;}
 .picker-category-tabs button.active{background:var(--accent-soft,var(--surface-3));border-color:var(--accent,var(--line-strong));color:var(--accent,var(--txt));}
 .instrument-option{cursor:pointer;}
 .instrument-option .mkt-btn,.instrument-option .opt-del-btn{cursor:pointer;}
@@ -1599,7 +1599,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 /* Consistent footer and responsive workspace shell. */
 .app-footer{position:fixed!important;left:50%!important;right:auto!important;bottom:0!important;transform:translateX(-50%)!important;width:min(100%,760px)!important;z-index:100!important;pointer-events:none!important}
 .wrap{padding-bottom:72px!important}
-@media(min-width:900px){.wrap{max-width:1180px!important}.app-footer{width:100%!important}}
+@media(min-width:900px){.wrap{max-width:1180px!important}.app-footer{width:min(100%,1180px)!important}}
 @media(prefers-reduced-motion:reduce){.settings-enter,.broker-info-backdrop.open,.broker-info-dialog{animation:none!important}}
 </style>
 
@@ -1675,28 +1675,6 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 :root[data-theme="light"] .saved-spec-item{background:#F7F8FA;border-color:#E0E5EA}
 :root[data-theme="light"] .saved-spec-symbol{color:#263342}
 @media(min-width:1000px){#specList{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* v43: restrained category hierarchy, broker status and dense saved-contract library */
-.picker-category-tabs{gap:7px;padding:5px 1px 12px;align-items:center}
-.picker-category-tabs button{font-size:11.5px;font-weight:800;letter-spacing:.12px;padding:8px 12px;border-radius:9px;color:var(--txt);background:var(--surface-2);border-color:color-mix(in srgb,var(--line-strong) 72%,transparent)}
-.picker-category-tabs button.active{font-weight:850;border-color:var(--accent,var(--line-strong));background:var(--accent-soft,var(--surface-3));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent,var(--txt)) 12%,transparent)}
-.picker-group{font-size:10.5px;font-weight:850;letter-spacing:1.05px;color:var(--txt);padding:7px 9px;margin:14px 0 7px;border-left:2px solid var(--accent,var(--line-strong));background:linear-gradient(90deg,var(--surface-2),transparent);border-radius:0 6px 6px 0}
-.recent-picker-group{font-size:9px;font-weight:700;letter-spacing:.8px;color:var(--muted);padding:4px 8px;margin-top:9px;border-left-color:var(--line-strong);background:transparent}
-.recent-instrument-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.recent-instrument-grid .instrument-option{min-height:36px;padding:6px 8px;border-radius:8px;opacity:.82}
-.recent-instrument-grid .instrument-option strong{font-size:10.5px;font-weight:750}
-.recent-instrument-grid .instrument-option small{font-size:8.5px;margin-top:1px}
-.spec-editor-status{margin:10px 0 12px;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);font-size:11px;line-height:1.45;font-weight:700;letter-spacing:.05px;color:var(--muted)}
-.spec-editor-status[data-state="confirmed"]{color:#25C982;border-color:rgba(37,201,130,.25);background:rgba(37,201,130,.07)}
-.spec-editor-status[data-state="pending"]{color:var(--txt);border-color:rgba(212,175,55,.24);background:rgba(212,175,55,.055)}
-#specList{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));align-items:start;max-height:560px;overflow:auto;padding:2px 3px 4px 0;overscroll-behavior:contain}
-.saved-spec-item>summary{min-height:43px;padding:8px 10px}
-.saved-spec-values{font-size:9.5px;line-height:1.55}
-.spec-list-count{font-size:10.5px;font-weight:700}
-#specInstrumentSelect{width:100%;min-width:0;display:block;margin:0;}
-#riskAlertEnabled:focus-visible + span{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
-#riskAlertEnabled:focus:not(:focus-visible) + span{outline:none;box-shadow:none}
-@media(max-width:390px){.recent-instrument-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.picker-category-tabs button{padding:7px 10px;font-size:11px}}
 </style>
 
 <style id="v42-calendar-alignment">
@@ -1732,14 +1710,25 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 @media(min-width:1000px){#specs.settings-view{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}#specs.settings-view>.settings-heading{grid-column:1/-1}#specs.settings-view>.panel{margin:0}}
 </style>
 
-<style id="v43-footer-flow">
-.app-footer{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;width:100%!important;z-index:auto!important;pointer-events:none!important;background:transparent!important;border:0!important;backdrop-filter:none!important;padding:20px 8px 8px!important;margin-top:18px!important;text-align:center!important}
+<style id="v43-final-polish">
+.app-footer{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;width:100%!important;z-index:auto!important;padding:20px 8px 8px!important;margin:0!important;background:transparent!important;border:0!important;backdrop-filter:none!important;pointer-events:none!important}
 .wrap{padding-bottom:0!important}
-@media(min-width:900px){.app-footer{width:100%!important}}
+.picker-group{font-size:11px!important;font-weight:850!important;letter-spacing:.055em!important;color:var(--txt)!important;margin:13px 0 7px!important}
+.recent-picker-heading{font-size:9px!important;color:var(--muted)!important;font-weight:750!important;letter-spacing:.07em!important;margin-top:8px!important}
+.recent-instrument-grid .instrument-option{min-height:30px!important;padding:4px 7px!important;opacity:.86}
+.recent-instrument-grid .instrument-option strong{font-size:10px!important}
+.recent-instrument-grid .instrument-option small{font-size:8px!important}
+#specEditorStatus{font-size:11px!important;font-weight:650!important;line-height:1.5!important;letter-spacing:.005em!important;padding:9px 11px!important;border-radius:9px!important}
+#specList{max-height:440px;overflow:auto;padding-right:3px;overscroll-behavior:contain}
+#specListSearch{position:sticky;top:0;z-index:2}
+#riskAlertEnabled:focus{outline:none!important;box-shadow:none!important}
+#positionSizeContent .b-risk-history{max-height:145px!important;overflow:auto!important;padding:6px!important;gap:5px!important;border-radius:8px!important;box-shadow:0 7px 18px #0003!important}
+#positionSizeContent .b-risk-history button{min-height:27px!important;padding:4px 7px!important;font-size:9px!important;border-radius:6px!important}
+#riskAlertEnabled:focus-visible{outline:2px solid var(--accent)!important;outline-offset:3px!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent)!important}
+#specInstrumentSelect{width:100%!important;min-height:42px!important;display:block!important;text-align:left!important;padding:0 38px 0 12px!important;line-height:1.35!important}
+@media(min-width:900px){.app-footer{max-width:100%!important}}
 </style>
-<style id="v43-ef-alert">
-.ef-alert-backdrop{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.68);backdrop-filter:blur(6px)}.ef-alert-backdrop.open{display:flex;animation:brokerFade .16s ease both}.ef-alert-dialog{width:min(100%,360px);padding:22px;border:1px solid rgba(212,175,55,.38);border-radius:16px;background:linear-gradient(155deg,#191916,#0d0e11 70%);color:var(--txt);box-shadow:0 22px 70px #000b;animation:brokerModalIn .18s ease both}.ef-alert-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid #D4AF37;border-radius:10px;color:#E8C65D;font-size:10px;font-weight:900;letter-spacing:.5px}.ef-alert-dialog h2{margin:14px 0 7px;font-size:16px;font-weight:800}.ef-alert-dialog p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}.ef-alert-dialog button{width:100%;min-height:40px;margin-top:18px;border:1px solid #D4AF37;border-radius:9px;background:linear-gradient(135deg,#F3D27A,#C59A2E);color:#17130a;font-weight:850}:root[data-theme="light"] .ef-alert-dialog{background:#fff;color:#263342;border-color:#DCCB9D}
-</style>
+<style id="v43-dialog-style">#appDialogBackdrop{z-index:9000}#appDialogMessage{white-space:pre-line}.app-dialog-actions{display:flex;gap:8px;margin-top:18px}.app-dialog-actions button{flex:1;min-height:40px}.app-dialog-actions #appDialogCancel{display:none}.app-dialog .broker-info-done{margin-top:0}.app-dialog .broker-info-done.btn-danger-ghost{background:#3b1717;border-color:#9b4141;color:#ffdede}</style>
 </head>
 <body>
 <main class="wrap">
@@ -1787,7 +1776,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 <div class="b-field b-risk-field"><label for="risk" id="riskInputLabel">RISK PERCENT</label><div class="b-input-combo"><input class="num" id="risk" autocomplete="off" inputmode="decimal" min="0.00000001" step="any" type="number" value="1"/><select aria-label="Risk input mode" data-compact="1" data-select-title="Risk input mode" id="riskMode"><option value="percent">Percent</option><option value="cash">Amount</option></select></div><div class="b-risk-history hidden" id="riskHistory" role="listbox" aria-label="Previously used risk values"></div><div class="b-risk-equivalent" id="riskEquivalent">$50.00 USD</div><span class="hidden" id="riskUnitBadge">%</span><span class="hidden" id="accountSavedStatus">PROFILE SETTINGS</span></div>
 <div class="b-field"><label for="entry">ENTRY PRICE</label><div class="b-input-combo"><input class="num" id="entry" placeholder="Market price" step="any" type="number"/><button aria-label="Refresh market price" class="b-refresh" id="entryRefreshBtn" type="button">↻</button></div></div>
 <div class="b-field"><label for="sl">STOP LOSS</label><div class="b-input-combo"><input class="num" id="sl" placeholder="Stop price" step="any" type="number"/><span class="b-direction-auto" id="autoDirectionLabel">AUTO · WAITING</span><button class="b-more" id="dirToggleBtn" type="button">BUY / LONG</button></div></div>
-<div class="b-field b-field-wide"><label for="tp">TAKE PROFIT <span>OPTIONAL</span></label><div class="b-input-combo"><input class="num" id="tp" placeholder="Target price (optional)" step="any" type="number"/><span class="b-rr" id="rrBadge">Enter TP + SL</span></div></div>
+<div class="b-field b-field-wide"><label for="tp">TAKE PROFIT <span>OPTIONAL</span></label><div class="b-input-combo"><input class="num" id="tp" placeholder="Target price (optional)" step="any" type="number"/><span class="b-rr" id="rrBadge">Enter TP + SL</span></div></div><div class="b-field b-field-wide"><button type="button" class="btn-ghost" id="resetCalculatorSession" style="width:100%;min-height:34px;font-size:10px">Reset calculator inputs</button></div>
 </div>
 <details class="b-advanced-risk"><summary>Advanced risk alert <span id="riskAlertSummaryWrap">ON · <b id="riskAlertSummary">0.80%</b> <span role="button" tabindex="0" class="risk-alert-info" id="riskAlertInfo" aria-label="What does this alert do?" aria-expanded="false">ⓘ</span></span></summary><div class="risk-alert-controls"><label class="risk-alert-toggle"><input type="checkbox" id="riskAlertEnabled" checked/><span>Enable alert</span></label><p class="note" id="riskAlertHelp">Warns when the estimated loss after MT5 volume rounding exceeds your chosen percentage of account balance. It does not block calculation.</p></div><div class="b-field"><label for="riskAlertThreshold">RISK ALERT THRESHOLD (%)</label><input class="num" id="riskAlertThreshold" inputmode="decimal" max="10" min="0.05" step="0.05" type="number" value="0.8"/></div></details><div class="risk-alert-info-popover hidden" id="riskAlertInfoPopover">This alert compares estimated stop-loss loss after valid MT5 volume rounding with your chosen percentage of account balance. It warns you when the rounded position risks more than your threshold; it does not block calculation or change your selected risk.</div>
 <div aria-hidden="true" class="hidden"><label id="riskLabel">RISK PRESETS</label><div id="dirPill"></div><span id="entryLabelTag">Entry Price:</span><select id="symbol"><option value="XAUUSD">XAUUSD</option></select><select id="direction"><option value="long">Buy / Long</option><option value="short">Sell / Short</option></select><button id="marketModeBtn" type="button"></button><button id="limitModeBtn" type="button"></button><div id="quoteStrip"><span id="quoteStatus"></span><strong id="quoteBid"></strong><strong id="quoteAsk"></strong><span id="quoteDetails"></span><button id="refreshQuoteBtn" type="button"></button><strong id="quoteHeadline"></strong></div><button id="prevInst" type="button"></button><button id="nextInst" type="button"></button><button id="deleteActiveCustomBtn" type="button"></button></div>
@@ -1877,7 +1866,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 <div class="spec-instrument-select field">
 <label for="specInstrumentSelect">INSTRUMENT BEING EDITED</label>
 <select aria-label="Choose instrument for broker specifications" class="ctrl" id="specInstrumentSelect"></select>
-<p class="note">Open your trading platform, select the instrument, then view its Properties or Specification details. In MT5, this is available from Market Watch. Other platforms may use different menu names.</p>
+<p class="note">MT5: Market Watch → select the instrument → open Properties / Specification.</p>
 </div>
 <div class="drawer-summary num" id="specSummary">
 <span>Tick Size: <b id="sumTickSize">—</b></span>
@@ -2014,12 +2003,15 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 </div>
 <button class="mild-warn-close" id="dismissLotWarning" type="button">OK</button>
 </div>
-<div class="broker-info-backdrop" id="brokerSpecsInfoModal" aria-hidden="true"><section class="broker-info-dialog" role="dialog" aria-modal="true" aria-labelledby="brokerInfoTitle"><div class="broker-info-head"><span class="broker-info-icon">i</span><button type="button" class="broker-info-close" id="closeBrokerSpecsInfo" aria-label="Close information">×</button></div><h2 id="brokerInfoTitle">About Broker Specifications</h2><p>These are the contract rules your broker assigns to an instrument. The calculator uses them to calculate position size and verify actual trade risk.</p><div class="broker-info-steps-title">Where to find the values</div><ol class="broker-info-steps"><li>Open the trading platform you use.</li><li>Find the instrument, for example <b>EURUSD</b>, in its market/watchlist.</li><li>Open the instrument’s <b>Properties</b>, <b>Specification</b> or contract-details screen.</li><li>Copy the tick, contract-size and volume limits shown by your broker into the fields here.</li></ol><p class="broker-info-footnote">In MT5, open Market Watch, right-click the instrument and choose Specification. Match-Trader and other platforms may use a different route. Always use your own broker’s values.</p><button type="button" class="broker-info-done" id="brokerSpecsInfoDone">Got it</button></section></div>
-<div class="ef-alert-backdrop" id="efAlertBackdrop" aria-hidden="true"><section class="ef-alert-dialog" role="alertdialog" aria-modal="true" aria-labelledby="efAlertTitle"><div class="ef-alert-mark">EF</div><h2 id="efAlertTitle">Notice</h2><p id="efAlertMessage"></p><button id="efAlertOk" type="button">Continue</button></section></div>
-<script>
+<div class="broker-info-backdrop" id="appDialogBackdrop" aria-hidden="true"><section class="broker-info-dialog app-dialog" role="dialog" aria-modal="true" aria-labelledby="appDialogTitle"><div class="broker-info-head"><span class="broker-info-icon" id="appDialogIcon">i</span><button type="button" class="broker-info-close" id="appDialogClose" aria-label="Close dialog">×</button></div><h2 id="appDialogTitle">Notice</h2><p id="appDialogMessage"></p><div class="app-dialog-actions"><button type="button" class="btn-ghost" id="appDialogCancel">Cancel</button><button type="button" class="broker-info-done" id="appDialogOk">OK</button></div></section></div>
+<div class="broker-info-backdrop" id="brokerSpecsInfoModal" aria-hidden="true"><section class="broker-info-dialog" role="dialog" aria-modal="true" aria-labelledby="brokerInfoTitle"><div class="broker-info-head"><span class="broker-info-icon">i</span><button type="button" class="broker-info-close" id="closeBrokerSpecsInfo" aria-label="Close information">×</button></div><h2 id="brokerInfoTitle">About Broker Specifications</h2><p>These are the contract rules your broker assigns to an instrument. The calculator uses them to calculate position size and verify actual trade risk.</p><div class="broker-info-steps-title">Find them in your trading platform</div><ol class="broker-info-steps"><li>Open your platform’s instrument list or Market Watch.</li><li>Select the instrument, such as <b>EURUSD</b>.</li><li>Open its <b>Properties</b>, <b>Specification</b> or contract-details panel.</li><li>Read the contract and volume values, then enter the matching details here.</li></ol><p class="broker-info-footnote">In MetaTrader 5, this is usually under Market Watch → right-click the instrument → Specification. Other platforms, including Match-Trader, may use different menu names.</p><p class="broker-info-footnote">Use the values shown by your own broker. Contract details can differ between brokers.</p><button type="button" class="broker-info-done" id="brokerSpecsInfoDone">Got it</button></section></div><script>
 
 
 const $ = id => document.getElementById(id);
+function appDialog(message,{confirm=false,title='',danger=false}={}){return new Promise(resolve=>{const back=$('appDialogBackdrop'),ok=$('appDialogOk'),cancel=$('appDialogCancel');if(!back){resolve(!confirm);return;} $('appDialogTitle').textContent=title||(confirm?'Please confirm':'Notice');$('appDialogMessage').textContent=String(message||'');$('appDialogIcon').textContent=confirm?'?':'i';ok.textContent=confirm?(danger?'Clear':'Continue'):'Got it';ok.classList.toggle('btn-danger-ghost',!!danger);cancel.style.display=confirm?'':'none';const finish=value=>{back.classList.remove('open');back.setAttribute('aria-hidden','true');ok.onclick=cancel.onclick=null;$('appDialogClose').onclick=null;document.removeEventListener('keydown',key);resolve(value);};const key=e=>{if(e.key==='Escape')finish(false);};ok.onclick=()=>finish(true);cancel.onclick=()=>finish(false);$('appDialogClose').onclick=()=>finish(false);back.onclick=e=>{if(e.target===back)finish(false);};document.addEventListener('keydown',key);back.classList.add('open');back.setAttribute('aria-hidden','false');ok.focus();});}
+function appAlert(message,title='Notice'){return appDialog(message,{title});}
+function appConfirm(message,title='Please confirm',danger=false){return appDialog(message,{confirm:true,title,danger});}
+
 const fields = ['tickSize','tickValue','tickCurrency','contractSize','step','minVol','maxVol'];
 const key = 'mt5ps_v1';
 
@@ -2037,17 +2029,6 @@ let lastWarnKey = '';
 let warnHideTimer = null;
 
 function save() { localStorage.setItem(key, JSON.stringify(store)); }
-let efAlertReturnFocus=null;
-function efAlert(message,title='Notice'){
-  const back=$('efAlertBackdrop'); if(!back){console.warn(message);return;}
-  $('efAlertTitle').textContent=title;$('efAlertMessage').textContent=String(message||'');
-  efAlertReturnFocus=document.activeElement;back.classList.add('open');back.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('efAlertOk').focus();
-}
-function closeEfAlert(){const back=$('efAlertBackdrop');if(!back)return;back.classList.remove('open');back.setAttribute('aria-hidden','true');document.body.style.overflow='';efAlertReturnFocus?.focus?.();}
-$('efAlertOk').addEventListener('click',closeEfAlert);
-$('efAlertBackdrop').addEventListener('click',e=>{if(e.target===$('efAlertBackdrop'))closeEfAlert();});
-window.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('efAlertBackdrop')?.classList.contains('open'))closeEfAlert();});
-window.alert=message=>efAlert(message);
 
 // Theme and account profile preferences are stored locally on this device.
 const savedProfile = store.settings.accountProfile || null;
@@ -2073,6 +2054,9 @@ $('autoUpdateEntryPrice').checked=store.settings.autoUpdateEntryPrice;
 $('autoUpdateEntryState').textContent=store.settings.autoUpdateEntryPrice?'ON':'OFF';
 $('autoUpdateEntryPrice').addEventListener('change',()=>{store.settings.autoUpdateEntryPrice=$('autoUpdateEntryPrice').checked;save();$('autoUpdateEntryState').textContent=store.settings.autoUpdateEntryPrice?'ON':'OFF';if(entryMode==='market'){if(store.settings.autoUpdateEntryPrice&&currentQuote&&!manualEntryOverride)setEntryFromQuote();}});
 
+const CALC_SESSION_KEY='ef_lots_calculator_session_v1';
+function restoreCalculatorSession(){try{const v=JSON.parse(localStorage.getItem(CALC_SESSION_KEY)||'null');if(!v||typeof v!=='object')return;const map={symbol:'symbol',balance:'balance',currency:'currency',riskMode:'riskMode',risk:'risk',entry:'entry',sl:'sl',tp:'tp',direction:'direction'};Object.entries(map).forEach(([k,id])=>{if(v[k]!==undefined&&$(id))$(id).value=String(v[k]);});if(v.entryMode==='limit'||v.entryMode==='market')entryMode=v.entryMode;if(typeof v.manualEntryOverride==='boolean')manualEntryOverride=v.manualEntryOverride;if(v.activeSymbol)activeSymbol=String(v.activeSymbol);if(v.activeSymbol&&$('symbol').querySelector(`option[value="${CSS.escape(v.activeSymbol)}"]`))$('symbol').value=v.activeSymbol; if(window.refreshSelectUI)window.refreshSelectUI();}catch(_){}}
+function persistCalculatorSession(){try{const v={symbol:$('symbol')?.value,balance:$('balance')?.value,currency:$('currency')?.value,riskMode:$('riskMode')?.value,risk:$('risk')?.value,entry:$('entry')?.value,sl:$('sl')?.value,tp:$('tp')?.value,direction:$('direction')?.value,entryMode:typeof entryMode!=='undefined'?entryMode:'market',manualEntryOverride:typeof manualEntryOverride!=='undefined'?manualEntryOverride:false,activeSymbol:typeof activeSymbol!=='undefined'?activeSymbol:$('symbol')?.value};localStorage.setItem(CALC_SESSION_KEY,JSON.stringify(v));}catch(_){}}
 function persistAccountProfile() {
   store.settings.accountProfile = {
     balance: $('balance').value,
@@ -2175,7 +2159,7 @@ function saveSymbolToLibrary(symbol, alsoFavorite = false, category = '') {
   if (clean.length < 3) return;
   if (!BUILTIN_SYMBOLS.includes(clean)) {
     const existing = getCustomPairConfig(clean) || { symbol: clean };
-    if (category) existing.category = category;
+    if (category) existing.category = ({Currencies:'forex',Currency:'forex',Metals:'metal',Crypto:'crypto',Indices:'index','Commodities':'energy','Commodities / Energy':'energy'}[String(category).trim()] || String(category).trim().toLowerCase());
     store.customPairs = [existing, ...(store.customPairs || []).filter(p => p.symbol !== clean)].slice(0, 40);
   }
   // v34: custom instruments only; no favourites layer.
@@ -2893,8 +2877,8 @@ function loadSpec() {
   refreshFavorites();
 }
 
-function showTab(t) {
-  if(t==='calc' && activeSpecSymbol){if(specEditorDirty()&&!confirm('Discard unsaved broker specification changes and return to the calculator?'))return;loadSpec();activeSpecSymbol=null;}
+async function showTab(t) {
+  if(t==='calc' && activeSpecSymbol){if(specEditorDirty()&&!await appConfirm('Discard unsaved broker specification changes and return to the calculator?'))return;loadSpec();activeSpecSymbol=null;}
   document.querySelectorAll('.tab').forEach(b => {
     const active = b.dataset.tab === t;
     b.classList.toggle('active', active);
@@ -3020,7 +3004,7 @@ function renderPicker(query = '') {
     const visibleFavorites=savedFavorites.filter(symbol=>!BUILTIN_SYMBOLS.includes(symbol)&&!getCustomPairConfig(symbol)&&(pickerCategory==='all'||catalogCategory(classifyInstrumentForImpact(symbol))===pickerCategory));
     if(visibleFavorites.length) html += '<div class="picker-group">Saved Instruments</div><div class="instrument-grid">' + visibleFavorites.map(symbol=>`<button type="button" class="instrument-option ${symbol===sym()?'selected':''}" data-pick="${escapeHTML(symbol)}"><div><strong>${escapeHTML(symbol)}</strong><small>Saved instrument</small></div></button>`).join('') + '</div>';
     const recent=[...new Set((store.recentSymbols||[]).filter(Boolean))].slice(0,10);
-    if(recent.length && pickerCategory==='all') html += '<div class="picker-group recent-picker-group">Recently Used</div><div class="instrument-grid recent-instrument-grid">' + recent.map(symbol=>`<button type="button" class="instrument-option ${symbol===sym()?'selected':''}" data-pick="${escapeHTML(symbol)}"><div><strong>${escapeHTML(symbol)}</strong><small>${escapeHTML(instrumentGroup(symbol))}</small></div></button>`).join('') + '</div>';
+    if(recent.length && pickerCategory==='all') html += '<div class="picker-group recent-picker-heading">Recently Used</div><div class="instrument-grid recent-instrument-grid">' + recent.map(symbol=>`<button type="button" class="instrument-option ${symbol===sym()?'selected':''}" data-pick="${escapeHTML(symbol)}"><div><strong>${escapeHTML(symbol)}</strong><small>${escapeHTML(instrumentGroup(symbol))}</small></div></button>`).join('') + '</div>'; 
   } else {
     const favoriteMatches=savedFavorites.filter(symbol=>symbol.includes(qClean)&&!BUILTIN_SYMBOLS.includes(symbol)&&!getCustomPairConfig(symbol)&&(pickerCategory==='all'||catalogCategory(classifyInstrumentForImpact(symbol))===pickerCategory));
     if(favoriteMatches.length) html += '<div class="picker-group">Saved Instruments</div><div class="instrument-grid">' + favoriteMatches.map(symbol=>`<button type="button" class="instrument-option ${symbol===sym()?'selected':''}" data-pick="${escapeHTML(symbol)}"><div><strong>${escapeHTML(symbol)}</strong><small>Saved instrument</small></div></button>`).join('') + '</div>';
@@ -3057,10 +3041,10 @@ function renderPicker(query = '') {
   $('instrumentChoices').innerHTML=html;
   $('instrumentChoices').querySelectorAll('[data-pick]').forEach(el=>el.onclick=e=>{if(e.target.dataset.delOpt)return;selectInstrument(el.dataset.pick,false);});
   $('instrumentChoices').querySelectorAll('[data-use-once]').forEach(el=>el.onclick=e=>{if(e.target.closest('button,select,input,a'))return;selectInstrument(el.dataset.useOnce,false);});
-  $('instrumentChoices').querySelectorAll('[data-save-use]').forEach(btn=>btn.onclick=e=>{e.stopPropagation();const symbol=btn.dataset.saveUse;const category=btn.closest('.instrument-option')?.querySelector('[data-save-category]')?.value || $('customInstrumentCategory')?.value || '';if(!category){alert('Choose a category before saving this instrument.');return;}selectInstrument(symbol,true,category);});
+  $('instrumentChoices').querySelectorAll('[data-save-use]').forEach(btn=>btn.onclick=async e=>{e.stopPropagation();const symbol=btn.dataset.saveUse;const category=btn.closest('.instrument-option')?.querySelector('[data-save-category]')?.value || $('customInstrumentCategory')?.value || '';if(!category){appAlert('Choose a category before saving this instrument.');return;}selectInstrument(symbol,true,category);});
   $('instrumentChoices').querySelectorAll('[data-del-opt]').forEach(btn=>btn.onclick=e=>{e.stopPropagation();deleteCustomSymbol(btn.dataset.delOpt);renderPicker($('instrumentSearch').value);});
   $('instrumentChoices').querySelectorAll('[data-bq-use]').forEach(btn=>btn.onclick=()=>selectInstrument(btn.dataset.bqUse,false));
-  $('instrumentChoices').querySelectorAll('[data-bq-save]').forEach(btn=>btn.onclick=e=>{e.stopPropagation();const category=btn.closest('.bq-result')?.querySelector('[data-bq-category]')?.value||'';if(!category){alert('Choose a category before saving this instrument.');return;}selectInstrument(btn.dataset.bqSave,true,category);});
+  $('instrumentChoices').querySelectorAll('[data-bq-save]').forEach(btn=>btn.onclick=async e=>{e.stopPropagation();const category=btn.closest('.bq-result')?.querySelector('[data-bq-category]')?.value||'';if(!category){appAlert('Choose a category before saving this instrument.');return;}selectInstrument(btn.dataset.bqSave,true,category);});
 }
 
 async function searchBiquoteLibrary(query) {
@@ -3122,6 +3106,7 @@ function selectInstrument(v, persistCustom = false, category = '') {
   if (entryMode === 'market') refreshBiquoteQuote();
   else setQuoteStatus('Limit order · manual entry', 'Enter your intended limit price manually');
   runCalculation(true);
+  persistCalculatorSession();
 }
 
 $('openPicker').onclick = () => {
@@ -3148,14 +3133,8 @@ $('entry').oninput = () => { updateSlGauge(); runCalculation(true); };
 $('sl').oninput = () => { const d=inferTradeDirection(Number($('entry').value),Number($('sl').value)); if(d && d!==$('direction').value){$('direction').value=d;if(!manualEntryOverride)refreshBiquoteQuote();} updateSlGauge(); runCalculation(true); };
 $('entry').addEventListener('input',()=>{const d=inferTradeDirection(Number($('entry').value),Number($('sl').value));if(d)$('direction').value=d;});
 $('tp').oninput = () => { updateSlGauge(); };
-fields.forEach(k => $(k).addEventListener('input', () => { updateSpecSummary(); if(activeSpecSymbol){const changed=JSON.stringify(getSpec())!==activeSpecOriginalSignature;setSpecEditorStatus(changed?'Unsaved changes · save to apply these broker values.':brokerSpecStateLabel(activeSpecSymbol),changed?'pending':'confirmed');} }));
-fields.forEach(k => $(k).addEventListener('change', () => { updateSpecSummary(); if(activeSpecSymbol){const changed=JSON.stringify(getSpec())!==activeSpecOriginalSignature;setSpecEditorStatus(changed?'Unsaved changes · save to apply these broker values.':brokerSpecStateLabel(activeSpecSymbol),changed?'pending':'confirmed');} }));
-
-function setSpecEditorStatus(message, state='neutral') {
-  const el=$('specEditorStatus'); if(!el)return;
-  el.textContent=message;
-  el.dataset.state=state;
-}
+fields.forEach(k => $(k).addEventListener('input', () => { updateSpecSummary(); if(activeSpecSymbol){const changed=JSON.stringify(getSpec())!==activeSpecOriginalSignature;$('specEditorStatus').textContent=changed?'Unsaved changes · save to apply these broker values.':brokerSpecStateLabel(activeSpecSymbol);} }));
+fields.forEach(k => $(k).addEventListener('change', () => { updateSpecSummary(); if(activeSpecSymbol){const changed=JSON.stringify(getSpec())!==activeSpecOriginalSignature;$('specEditorStatus').textContent=changed?'Unsaved changes · save to apply these broker values.':brokerSpecStateLabel(activeSpecSymbol);} }));
 
 function loadSpecEditor(symbol) {
   const clean=String(symbol||sym()).trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -3171,35 +3150,35 @@ function loadSpecEditor(symbol) {
   activeSpecOriginalSignature=JSON.stringify(getSpec());
     if(window.refreshSelectUI)window.refreshSelectUI();
   updateSpecSummary();
-  setSpecEditorStatus(saved?brokerSpecStateLabel(clean):(getDefaultSpecForSymbol(clean)?'System defaults · not saved':'No saved specification · enter broker values.'), saved?'confirmed':'pending');
+  $('specEditorStatus').textContent=saved?brokerSpecStateLabel(clean):(getDefaultSpecForSymbol(clean)?'System defaults · not saved':'No saved specification · enter broker values');
 }
 fields.forEach(id=>$(id).addEventListener('input',()=>{
   const changed=JSON.stringify(getSpec())!==activeSpecOriginalSignature;
-  if(activeSpecSymbol)setSpecEditorStatus(specEditorDirty()?'Unsaved changes · save to apply these broker values.':brokerSpecStateLabel(activeSpecSymbol),specEditorDirty()?'pending':'confirmed');
+  if(activeSpecSymbol)$('specEditorStatus').textContent=specEditorDirty()?'Unsaved changes · save to apply these broker values.':brokerSpecStateLabel(activeSpecSymbol);
 }));
 $('clearSpecFields').onclick = () => {
   fields.forEach(k=>$(k).value='');
   if(window.refreshSelectUI)window.refreshSelectUI();
-  setSpecEditorStatus('Fields cleared · unsaved changes.','pending');
+  $('specEditorStatus').textContent='Fields cleared · unsaved changes.';
   updateSpecSummary();
   resetHeroIdle();
 };
-$('saveSpec').onclick = () => {
+$('saveSpec').onclick = async () => {
   const symbol=activeSpecSymbol||sym();
-  if (!symbol) return alert('Select a valid instrument first.');
+  if (!symbol) return appAlert('Select a valid instrument first.');
   const spec = getSpec();
-  if (fields.some(k => String(spec[k]).trim() === '')) return alert('Complete all broker specification fields first.');
+  if (fields.some(k => String(spec[k]).trim() === '')) return appAlert('Complete all broker specification fields first.');
   if (!Number.isFinite(Number(spec.tickSize)) || Number(spec.tickSize) < 0 || ['contractSize','step','minVol','maxVol'].some(k => !Number.isFinite(Number(spec[k])) || Number(spec[k]) <= 0) || !Number.isFinite(Number(spec.tickValue)) || Number(spec.tickValue) < 0) {
-    return alert('Tick size and tick value may be zero, but not negative. Contract size, volume step, minimum volume and maximum volume must be positive.');
+    return appAlert('Tick size and tick value may be zero, but not negative. Contract size, volume step, minimum volume and maximum volume must be positive.');
   }
-  if (Number(spec.maxVol) < Number(spec.minVol)) return alert('Maximum volume must be greater than or equal to minimum volume.');
+  if (Number(spec.maxVol) < Number(spec.minVol)) return appAlert('Maximum volume must be greater than or equal to minimum volume.');
   const previous=store.specs[symbol];
   const next={...spec,brokerVerified:true};
   store.specs[symbol]=next;
   try { save(); }
-  catch (e) { if(previous)store.specs[symbol]=previous;else delete store.specs[symbol]; return alert('Could not save: browser storage is blocked or full. Your previous saved specification has been preserved.'); }
+  catch (e) { if(previous)store.specs[symbol]=previous;else delete store.specs[symbol]; return appAlert('Could not save: browser storage is blocked or full. Your previous saved specification has been preserved.'); }
   activeSpecOriginalSignature=JSON.stringify(getSpec());
-  setSpecEditorStatus(brokerSpecStateLabel(symbol),'confirmed');
+  $('specEditorStatus').textContent=brokerSpecStateLabel(symbol);
   updateSpecSummary();
   renderSpecs();
   if(symbol===sym())runCalculation(true);
@@ -3473,11 +3452,11 @@ function renderSpecs() {
     const verified=state==='Confirmed',invalid=state==='Invalid';
     return `<details class="saved-spec-item"><summary><span class="saved-spec-symbol">${escapeHTML(symbol)}</span><span class="saved-spec-state ${verified?'confirmed':invalid?'invalid':''}">${escapeHTML(state)}</span><span class="saved-spec-chevron">⌄</span></summary><div class="saved-spec-detail"><div class="saved-spec-values">Tick ${escapeHTML(v.tickSize)} · Value ${escapeHTML(v.tickValue)} ${escapeHTML(v.tickCurrency)} · Contract ${escapeHTML(v.contractSize)} · Step ${escapeHTML(v.step)} · Min/Max ${escapeHTML(v.minVol)}–${escapeHTML(v.maxVol)}</div><div class="spec-row-actions"><button class="btn-ghost" type="button" data-edit-spec="${escapeHTML(symbol)}">Edit</button><button class="btn-danger-ghost" type="button" data-clear-spec="${escapeHTML(symbol)}">Clear</button></div></div></details>`;
   }).join(''):'<div class="empty">'+(entries.length?'No specifications match this search.':'No saved broker specifications yet.')+'</div>';
-  $('specList').querySelectorAll('[data-edit-spec]').forEach(btn=>btn.onclick=()=>{const next=btn.dataset.editSpec;if(specEditorDirty()&&!confirm('Discard unsaved changes to the current instrument specifications?'))return;activeSpecSymbol=next;populateSpecInstrumentSelect();loadSpecEditor(activeSpecSymbol);$('specsDrawer').scrollIntoView({behavior:'smooth',block:'start'});});
-  $('specList').querySelectorAll('[data-clear-spec]').forEach(btn=>btn.onclick=()=>{
-    const symbol=btn.dataset.clearSpec;if(activeSpecSymbol===symbol&&specEditorDirty()&&!confirm('Discard unsaved edits before clearing this saved specification?'))return;if(!confirm(`Clear saved broker specifications for ${symbol}?`))return;
+  $('specList').querySelectorAll('[data-edit-spec]').forEach(btn=>btn.onclick=async()=>{const next=btn.dataset.editSpec;if(specEditorDirty()&&!await appConfirm('Discard unsaved changes to the current instrument specifications?'))return;activeSpecSymbol=next;populateSpecInstrumentSelect();loadSpecEditor(activeSpecSymbol);$('specsDrawer').scrollIntoView({behavior:'smooth',block:'start'});});
+  $('specList').querySelectorAll('[data-clear-spec]').forEach(btn=>btn.onclick=async()=>{
+    const symbol=btn.dataset.clearSpec;if(activeSpecSymbol===symbol&&specEditorDirty()&&!await appConfirm('Discard unsaved edits before clearing this saved specification?'))return;if(!await appConfirm(`Clear saved broker specifications for ${symbol}?`,'Clear saved specification',true))return;
     const previous=store.specs[symbol];delete store.specs[symbol];
-    try{save();}catch(e){store.specs[symbol]=previous;alert('Could not clear the saved specification.');return;}
+    try{save();}catch(e){store.specs[symbol]=previous;appAlert('Could not clear the saved specification.');return;}
     if(activeSpecSymbol===symbol)loadSpecEditor(symbol);
     if(sym()===symbol){loadSpec();resetHeroIdle();}
     renderSpecs();
@@ -3502,8 +3481,8 @@ function renderHistory() {
 }
 $('historySearch')?.addEventListener('input',()=>{historyVisibleCount=10;renderHistory();});
 $('historyShowMoreBtn')?.addEventListener('click',()=>{historyVisibleCount+=10;renderHistory();});
-$('clearHistory').onclick = () => {
-  if (confirm('Delete all calculation history?')) {
+$('clearHistory').onclick = async () => {
+  if (await appConfirm('Delete all calculation history?','Delete history',true)) {
     store.history = [];
     historyVisibleCount=10;
     save();
@@ -3514,15 +3493,20 @@ $('clearHistory').onclick = () => {
 
 $('symbol').value = 'XAUUSD';
 activeSymbol = 'XAUUSD';
+restoreCalculatorSession();
 loadSpec();
 updateRiskLabel();
 refreshFavorites();
 updateHistoryBadge();
 refreshBiquoteQuote();
+['symbol','balance','currency','riskMode','risk','entry','sl','tp','direction'].forEach(id=>{const el=$(id);if(el){el.addEventListener('input',persistCalculatorSession);el.addEventListener('change',persistCalculatorSession);}});
+window.addEventListener('pagehide',persistCalculatorSession);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persistCalculatorSession();});
+$('resetCalculatorSession')?.addEventListener('click',async()=>{if(!await appConfirm('Reset the remembered calculator inputs to the default starting values?','Reset calculator'))return;try{localStorage.removeItem(CALC_SESSION_KEY);}catch(_){}$('symbol').value='XAUUSD';activeSymbol='XAUUSD';$('balance').value='5000';$('currency').value='USD';$('riskMode').value='percent';$('risk').value='1';$('entry').value='';$('sl').value='';$('tp').value='';$('direction').value='long';manualEntryOverride=false;entryMode='market';syncCurrencySetting();syncEntryModeLabel();updateRiskLabel();refreshFavorites();persistAccountProfile();if(window.refreshSelectUI)window.refreshSelectUI();loadSpec();resetHeroIdle();persistCalculatorSession();});
 
 // v31: compact entry workflow; Biquote remains active in the background.
 $('entryRefreshBtn').addEventListener('click',()=>{manualEntryOverride=false;$('entry').value='';resetHeroIdle();setEntryMode('market');});
-function syncEntryModeLabel(){const market=entryMode==='market';$('entry').placeholder=market?'Market price':'Manual entry price';$('entryLabelTag').textContent=market?'Entry Price:':'Manual Entry Price:';}
+function syncEntryModeLabel(){const market=entryMode==='market';$('entry').placeholder=market?'Market price':'Manual entry price';$('entryLabelTag').textContent=market?'Entry Price:':'Manual Entry Price:';$('marketModeBtn').classList.toggle('active',market);$('limitModeBtn').classList.toggle('active',!market);}
 syncEntryModeLabel();
 
 // v29: instrument-scoped broker specification editor and readable calendar detail sheet.
@@ -3544,7 +3528,7 @@ function populateSpecInstrumentSelect(){
   if(list.includes(current))sel.value=current;
   if(window.refreshSelectUI)window.refreshSelectUI();
 }
-$('specInstrumentSelect').addEventListener('change',e=>{if(specEditorDirty()&&!confirm('Discard unsaved changes to the current instrument specifications?')){e.target.value=activeSpecSymbol;if(window.refreshSelectUI)window.refreshSelectUI();return;}loadSpecEditor(e.target.value);});
+$('specInstrumentSelect').addEventListener('change',async e=>{if(specEditorDirty()&&!await appConfirm('Discard unsaved changes to the current instrument specifications?')){e.target.value=activeSpecSymbol;if(window.refreshSelectUI)window.refreshSelectUI();return;}loadSpecEditor(e.target.value);});
 document.addEventListener('click',e=>{
   const info=e.target.closest('[data-cal-info]');
   if(info){e.stopPropagation();const event=info.closest('.calendar-event'),insight=event?.querySelector('.cal-insight');if(insight){$('calDetailTitle').textContent=event.querySelector('.cal-event-title span')?.textContent?.trim()||'Event details';$('calDetailBody').innerHTML=insight.innerHTML;$('calDetailBackdrop').classList.add('open');}return;}
@@ -3560,7 +3544,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCalendarDetail(
 if(savedProfile?.riskMode==='cash'||savedProfile?.riskMode==='percent') $('riskMode').value=savedProfile.riskMode;
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('./sw.js?v=41').catch(() => {});
+  navigator.serviceWorker.register('./sw.js?v=43').catch(() => {});
 }
 
 
@@ -3568,4 +3552,3 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 <script src="select-ui.js"></script>
 </body>
 </html>
-

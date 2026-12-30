@@ -132,3 +132,7 @@ See `CHANGELOG-V38-SPEC-REVIEW.txt` for the complete change list. The built-in c
 ## v39 Final UX Refinement
 
 See `CHANGELOG-V39-FINAL-UX.txt` for the final focused UI refinement. The instrument row now adapts to actual usage, without hard-coded BTCUSD injection; one-time symbols are not persisted as saved instruments; new symbols can be explicitly saved under a selected category; saved custom instruments are grouped by category; and Target Risk displays the monetary amount first with the equivalent percentage beneath it. The service-worker cache is v39. Existing price and calendar Workers remain unchanged.
+
+
+## V43 consolidated update
+See `CHANGELOG-V43-COMPLETE-UX.txt` for the complete v43 change summary and validation scope. The calculator now remembers the last working calculator inputs locally and includes a Reset calculator inputs control.
