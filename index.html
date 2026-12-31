@@ -1498,6 +1498,15 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 @media(min-width:900px){.wrap{max-width:1180px!important}.app-footer{width:min(100%,1180px)}.broker-specs-view{max-width:900px;margin-inline:auto}}
 @media(prefers-reduced-motion:reduce){.settings-enter,.broker-info-backdrop.open,.broker-info-dialog{animation:none!important}.broker-info-trigger{transition:none}}
 
+
+/* V44 focused RR control: keep the original V44 theme and layout. */
+#positionSizeContent .b-rr{cursor:pointer;user-select:none;border-left:1px solid var(--line);min-height:32px;display:flex;align-items:center;justify-content:center;font-weight:750;white-space:nowrap;}
+#positionSizeContent .b-rr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:6px;}
+.rr-target-dialog .rr-target-label{display:block;margin:14px 0 6px;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.rr-target-input-wrap{display:flex;align-items:center;gap:8px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface-2);padding:0 12px;min-height:48px}
+.rr-target-input-wrap span{font-size:14px;font-weight:800;color:var(--accent)}.rr-target-input-wrap input{width:100%;height:46px;border:0;background:transparent;color:var(--txt);font:700 18px var(--mono);outline:none}
+.rr-target-presets{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}.rr-target-presets button{border:1px solid var(--line-strong);border-radius:7px;background:var(--surface-2);color:var(--txt);padding:7px 10px;font-size:11px;font-weight:700}.rr-target-presets button.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+
 </style>
 
 <style id="v37-instrument-catalogue">
@@ -2006,6 +2015,7 @@ input:focus,select:focus,textarea:focus,.input-combo:focus-within,.b-input-combo
 <button class="mild-warn-close" id="dismissLotWarning" type="button">OK</button>
 </div>
 <div class="broker-info-backdrop" id="appDialogBackdrop" aria-hidden="true"><section class="broker-info-dialog app-dialog" role="dialog" aria-modal="true" aria-labelledby="appDialogTitle"><div class="broker-info-head"><span class="broker-info-icon" id="appDialogIcon">i</span><button type="button" class="broker-info-close" id="appDialogClose" aria-label="Close dialog">×</button></div><h2 id="appDialogTitle">Notice</h2><p id="appDialogMessage"></p><div class="app-dialog-actions"><button type="button" class="btn-ghost" id="appDialogCancel">Cancel</button><button type="button" class="broker-info-done" id="appDialogOk">OK</button></div></section></div>
+<div class="broker-info-backdrop" id="rrTargetModal" aria-hidden="true"><section class="broker-info-dialog rr-target-dialog" role="dialog" aria-modal="true" aria-labelledby="rrTargetTitle"><div class="broker-info-head"><span class="broker-info-icon">↗</span><button type="button" class="broker-info-close" id="rrTargetClose" aria-label="Close risk reward settings">×</button></div><h2 id="rrTargetTitle">Set risk-to-reward</h2><p>Choose the reward multiple for your current stop-loss distance. Take-profit will update with your entry and stop-loss.</p><label for="rrTargetInput" class="rr-target-label">TARGET RR</label><div class="rr-target-input-wrap"><span>1 :</span><input id="rrTargetInput" class="num" type="number" min="0.1" max="100" step="0.1" inputmode="decimal" placeholder="3"/></div><div class="rr-target-presets"><button type="button" data-rr="1">1:1</button><button type="button" data-rr="1.5">1:1.5</button><button type="button" data-rr="2">1:2</button><button type="button" data-rr="2.5">1:2.5</button><button type="button" data-rr="3">1:3</button><button type="button" data-rr="4">1:4</button></div><div class="app-dialog-actions"><button type="button" class="btn-ghost" id="rrTargetCancel">Cancel</button><button type="button" class="broker-info-done" id="rrTargetApply">Apply RR</button></div></section></div>
 <div class="broker-info-backdrop" id="brokerSpecsInfoModal" aria-hidden="true"><section class="broker-info-dialog" role="dialog" aria-modal="true" aria-labelledby="brokerInfoTitle"><div class="broker-info-head"><span class="broker-info-icon">i</span><button type="button" class="broker-info-close" id="closeBrokerSpecsInfo" aria-label="Close information">×</button></div><h2 id="brokerInfoTitle">About Broker Specifications</h2><p>These are the contract rules your broker assigns to an instrument. The calculator uses them to calculate position size and verify actual trade risk.</p><div class="broker-info-steps-title">Find them in your trading platform</div><ol class="broker-info-steps"><li>Open your platform’s instrument list or Market Watch.</li><li>Select the instrument, such as <b>EURUSD</b>.</li><li>Open its <b>Properties</b>, <b>Specification</b> or contract-details panel.</li><li>Read the contract and volume values, then enter the matching details here.</li></ol><p class="broker-info-footnote">In MetaTrader 5, this is usually under Market Watch → right-click the instrument → Specification. Other platforms, including Match-Trader, may use different menu names.</p><p class="broker-info-footnote">Use the values shown by your own broker. Contract details can differ between brokers.</p><button type="button" class="broker-info-done" id="brokerSpecsInfoDone">Got it</button></section></div><script>
 
 
@@ -2069,8 +2079,9 @@ $('autoUpdateEntryState').textContent=store.settings.autoUpdateEntryPrice?'ON':'
 $('autoUpdateEntryPrice').addEventListener('change',()=>{store.settings.autoUpdateEntryPrice=$('autoUpdateEntryPrice').checked;save();$('autoUpdateEntryState').textContent=store.settings.autoUpdateEntryPrice?'ON':'OFF';if(entryMode==='market'){if(store.settings.autoUpdateEntryPrice&&currentQuote&&!manualEntryOverride)setEntryFromQuote();}});
 
 const CALC_SESSION_KEY='ef_lots_calculator_session_v1';
-function restoreCalculatorSession(){try{const v=JSON.parse(localStorage.getItem(CALC_SESSION_KEY)||'null');if(!v||typeof v!=='object')return;const map={symbol:'symbol',balance:'balance',currency:'currency',riskMode:'riskMode',risk:'risk',entry:'entry',sl:'sl',tp:'tp',direction:'direction'};Object.entries(map).forEach(([k,id])=>{if(v[k]!==undefined&&$(id))$(id).value=String(v[k]);});if(v.entryMode==='limit'||v.entryMode==='market')entryMode=v.entryMode;if(typeof v.manualEntryOverride==='boolean')manualEntryOverride=v.manualEntryOverride;if(v.activeSymbol)activeSymbol=String(v.activeSymbol);if(v.activeSymbol&&$('symbol').querySelector(`option[value="${CSS.escape(v.activeSymbol)}"]`))$('symbol').value=v.activeSymbol; if(window.refreshSelectUI)window.refreshSelectUI();}catch(_){}}
-function persistCalculatorSession(){try{const v={symbol:$('symbol')?.value,balance:$('balance')?.value,currency:$('currency')?.value,riskMode:$('riskMode')?.value,risk:$('risk')?.value,entry:$('entry')?.value,sl:$('sl')?.value,tp:$('tp')?.value,direction:$('direction')?.value,entryMode:typeof entryMode!=='undefined'?entryMode:'market',manualEntryOverride:typeof manualEntryOverride!=='undefined'?manualEntryOverride:false,activeSymbol:typeof activeSymbol!=='undefined'?activeSymbol:$('symbol')?.value};localStorage.setItem(CALC_SESSION_KEY,JSON.stringify(v));}catch(_){}}
+let rrTargetMultiple=null, updatingTpFromRr=false;
+function restoreCalculatorSession(){try{const v=JSON.parse(localStorage.getItem(CALC_SESSION_KEY)||'null');if(!v||typeof v!=='object')return;rrTargetMultiple=Number(v.rrTargetMultiple)>0?Number(v.rrTargetMultiple):null;const map={symbol:'symbol',balance:'balance',currency:'currency',riskMode:'riskMode',risk:'risk',entry:'entry',sl:'sl',tp:'tp',direction:'direction'};Object.entries(map).forEach(([k,id])=>{if(v[k]!==undefined&&$(id))$(id).value=String(v[k]);});if(v.entryMode==='limit'||v.entryMode==='market')entryMode=v.entryMode;if(typeof v.manualEntryOverride==='boolean')manualEntryOverride=v.manualEntryOverride;if(v.activeSymbol)activeSymbol=String(v.activeSymbol);if(v.activeSymbol&&$('symbol').querySelector(`option[value="${CSS.escape(v.activeSymbol)}"]`))$('symbol').value=v.activeSymbol; if(window.refreshSelectUI)window.refreshSelectUI();}catch(_){}}
+function persistCalculatorSession(){try{const v={symbol:$('symbol')?.value,balance:$('balance')?.value,currency:$('currency')?.value,riskMode:$('riskMode')?.value,risk:$('risk')?.value,entry:$('entry')?.value,sl:$('sl')?.value,tp:$('tp')?.value,direction:$('direction')?.value,entryMode:typeof entryMode!=='undefined'?entryMode:'market',manualEntryOverride:typeof manualEntryOverride!=='undefined'?manualEntryOverride:false,activeSymbol:typeof activeSymbol!=='undefined'?activeSymbol:$('symbol')?.value,rrTargetMultiple};localStorage.setItem(CALC_SESSION_KEY,JSON.stringify(v));}catch(_){}}
 function persistAccountProfile() {
   store.settings.accountProfile = {
     balance: $('balance').value,
@@ -2741,47 +2752,41 @@ function updateSpecSummary() {
 }
 
 function inferTradeDirection(entry,sl){ if(!(entry>0)||!(sl>0)||entry===sl)return ''; return sl<entry?'long':'short'; }
+function applyRrTargetPrice(){
+  if(!(rrTargetMultiple>0))return;
+  const entry=Number($('entry').value),sl=Number($('sl').value);
+  if(!(entry>0)||!(sl>0)||entry===sl)return;
+  const direction=inferTradeDirection(entry,sl);
+  if(!direction)return;
+  const distance=Math.abs(entry-sl);
+  const target=direction==='long'?entry+distance*rrTargetMultiple:entry-distance*rrTargetMultiple;
+  const tick=Number($('tickSize')?.value)||0;
+  const precision=Math.min(10,Math.max(2,((String(tick).split('.')[1]||'').length)));
+  const roundedTarget=tick>0?(direction==='long'?Math.ceil((target/tick)-1e-10)*tick:Math.floor((target/tick)+1e-10)*tick):target;
+  updatingTpFromRr=true;$('tp').value=Number(roundedTarget.toFixed(precision)).toString();updatingTpFromRr=false;
+  persistCalculatorSession();
+}
 function updateSlGauge() {
+  if(rrTargetMultiple>0)applyRrTargetPrice();
   const entry = Number($('entry').value);
   const sl = Number($('sl').value);
   const tp = Number($('tp').value);
   const direction = inferTradeDirection(entry,sl);
   if(direction) $('direction').value=direction;
   const autoLabel=$('autoDirectionLabel'); if(autoLabel){autoLabel.textContent=direction?`AUTO · ${direction==='long'?'BUY':'SELL'}`:'AUTO · WAITING';autoLabel.classList.toggle('sell',direction==='short');autoLabel.classList.toggle('buy',direction==='long');}
-  const badge = $('rrBadge');
-  const tele = $('teleRR');
-  badge.classList.remove('invalid');
-  if (!(entry > 0) || !(sl > 0) || entry === sl) {
-    badge.textContent = 'Enter TP + SL';
-    tele.textContent = 'Enter TP + SL';
-    return;
-  }
+  const badge = $('rrBadge'); const tele = $('teleRR'); badge.classList.remove('invalid');
+  if (!(entry > 0) || !(sl > 0) || entry === sl) {badge.textContent = rrTargetMultiple>0?`Set · 1:${rrTargetMultiple}`:'Set RR';tele.textContent='Enter TP + SL';return;}
   const slOnCorrectSide = direction === 'long' ? sl < entry : sl > entry;
-  if (!slOnCorrectSide) {
-    badge.textContent = 'Check SL side';
-    badge.classList.add('invalid');
-    tele.textContent = 'Invalid SL';
-    return;
-  }
-  if (!(tp > 0)) {
-    badge.textContent = 'Enter TP to calculate';
-    tele.textContent = 'TP not set';
-    return;
-  }
+  if (!slOnCorrectSide) {badge.textContent='Check SL side';badge.classList.add('invalid');tele.textContent='Invalid SL';return;}
+  if (!(tp > 0)) {badge.textContent=rrTargetMultiple>0?`1:${rrTargetMultiple}`:'Set RR';tele.textContent='TP not set';return;}
   const tpOnCorrectSide = direction === 'long' ? tp > entry : tp < entry;
-  if (!tpOnCorrectSide) {
-    badge.textContent = direction === 'long' ? 'TP must be above entry' : 'TP must be below entry';
-    badge.classList.add('invalid');
-    tele.textContent = 'Invalid TP';
-    return;
-  }
-  const risk = Math.abs(entry - sl);
-  const reward = Math.abs(tp - entry);
-  const rr = reward / risk;
-  const rrText = `1 : ${rr.toFixed(2)}`;
-  badge.textContent = rrText;
-  tele.textContent = rrText;
+  if (!tpOnCorrectSide) {badge.textContent=direction==='long'?'TP must be above entry':'TP must be below entry';badge.classList.add('invalid');tele.textContent='Invalid TP';return;}
+  const rr=Math.abs(tp-entry)/Math.abs(entry-sl);const rrText=`1 : ${rr.toFixed(2)}`;badge.textContent=rrTargetMultiple>0?`1:${rrTargetMultiple} · Edit`:`${rrText} · Set RR`;tele.textContent=rrText;
 }
+function openRrTargetDialog(){const back=$('rrTargetModal');$('rrTargetInput').value=rrTargetMultiple||3;$('rrTargetModal').classList.add('open');back.setAttribute('aria-hidden','false');$('rrTargetInput').focus();$('rrTargetInput').select();}
+function closeRrTargetDialog(){const back=$('rrTargetModal');back.classList.remove('open');back.setAttribute('aria-hidden','true');}
+function applyRrTarget(){const value=Number($('rrTargetInput').value);if(!Number.isFinite(value)||value<0.1||value>100){$('rrTargetInput').focus();return;}rrTargetMultiple=Number(value.toFixed(2));applyRrTargetPrice();updateSlGauge();persistCalculatorSession();closeRrTargetDialog();}
+
 
 const fxDefaults = {
   EURUSD:['0.00001','1','USD'], GBPUSD:['0.00001','1','USD'], USDJPY:['0.001','100','JPY'],
@@ -3179,7 +3184,9 @@ $('currency').onchange = () => { syncCurrencySetting(); updateRiskLabel(); runCa
 $('entry').oninput = () => { updateSlGauge(); runCalculation(true); };
 $('sl').oninput = () => { const d=inferTradeDirection(Number($('entry').value),Number($('sl').value)); if(d && d!==$('direction').value){$('direction').value=d;if(!manualEntryOverride)refreshBiquoteQuote();} updateSlGauge(); runCalculation(true); };
 $('entry').addEventListener('input',()=>{const d=inferTradeDirection(Number($('entry').value),Number($('sl').value));if(d)$('direction').value=d;});
-$('tp').oninput = () => { updateSlGauge(); };
+$('tp').oninput = () => { if(!updatingTpFromRr)rrTargetMultiple=null; updateSlGauge(); persistCalculatorSession(); };
+$('rrBadge').setAttribute('role','button');$('rrBadge').setAttribute('tabindex','0');$('rrBadge').setAttribute('aria-label','Set target risk to reward ratio');$('rrBadge').addEventListener('click',openRrTargetDialog);$('rrBadge').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openRrTargetDialog();}});
+$('rrTargetApply').addEventListener('click',applyRrTarget);$('rrTargetCancel').addEventListener('click',closeRrTargetDialog);$('rrTargetClose').addEventListener('click',closeRrTargetDialog);$('rrTargetModal').addEventListener('click',e=>{if(e.target===$('rrTargetModal'))closeRrTargetDialog();});$('rrTargetInput').addEventListener('keydown',e=>{if(e.key==='Enter')applyRrTarget();if(e.key==='Escape')closeRrTargetDialog();});$('rrTargetModal').querySelectorAll('[data-rr]').forEach(b=>b.addEventListener('click',()=>{$('rrTargetInput').value=b.dataset.rr;$('rrTargetModal').querySelectorAll('[data-rr]').forEach(x=>x.classList.toggle('active',x===b));}));
 fields.forEach(k => $(k).addEventListener('input', () => { updateSpecSummary(); if(activeSpecSymbol){const changed=JSON.stringify(getSpec())!==activeSpecOriginalSignature;$('specEditorStatus').textContent=changed?'Unsaved changes · save to apply these broker values.':brokerSpecStateLabel(activeSpecSymbol);} }));
 fields.forEach(k => $(k).addEventListener('change', () => { updateSpecSummary(); if(activeSpecSymbol){const changed=JSON.stringify(getSpec())!==activeSpecOriginalSignature;$('specEditorStatus').textContent=changed?'Unsaved changes · save to apply these broker values.':brokerSpecStateLabel(activeSpecSymbol);} }));
 
@@ -3344,7 +3351,7 @@ async function runCalculation(silent = false) {
   $('heroLots').innerHTML = `${lotText}${originalLotMarkup} <small>LOTS</small>`;
   $('heroSubmsg').classList.add('hidden');
   $('mt5VolumeRecommendation').classList.toggle('hidden', !roundedAboveTarget);
-  $('mt5VolumeNote').textContent = `The valid ${lotText}-lot volume exceeds your target risk. Estimated loss is shown below; review before placing the trade.`;
+  $('mt5VolumeNote').textContent = `Broker step raises risk above target. Est. loss: ${actual.toFixed(2)} ${cur} (target ${cash.toFixed(2)} ${cur}).`;
   $('mt5VolumeRecommendation').classList.toggle('over-target', roundedAboveTarget);
   $('teleTarget').innerHTML = `<span class="target-risk-amount">${cash.toFixed(2)}</span><small class="target-risk-currency">${escapeHTML(cur)}</small>`;
   $('teleTargetPct').textContent = `${formatRiskPercent(riskPct)} of balance`;
@@ -3547,7 +3554,7 @@ refreshBiquoteQuote();
 ['symbol','balance','currency','riskMode','risk','entry','sl','tp','direction'].forEach(id=>{const el=$(id);if(el){el.addEventListener('input',persistCalculatorSession);el.addEventListener('change',persistCalculatorSession);}});
 window.addEventListener('pagehide',persistCalculatorSession);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persistCalculatorSession();});
-$('resetCalculatorSession')?.addEventListener('click',async()=>{if(!await appConfirm('Reset the remembered calculator inputs to the default starting values?','Reset calculator'))return;try{localStorage.removeItem(CALC_SESSION_KEY);}catch(_){}$('symbol').value='XAUUSD';activeSymbol='XAUUSD';$('balance').value='5000';$('currency').value='USD';$('riskMode').value='percent';$('risk').value='1';$('entry').value='';$('sl').value='';$('tp').value='';$('direction').value='long';manualEntryOverride=false;entryMode='market';syncCurrencySetting();syncEntryModeLabel();updateRiskLabel();refreshFavorites();persistAccountProfile();if(window.refreshSelectUI)window.refreshSelectUI();loadSpec();resetHeroIdle();persistCalculatorSession();});
+$('resetCalculatorSession')?.addEventListener('click',async()=>{if(!await appConfirm('Reset the remembered calculator inputs to the default starting values?','Reset calculator'))return;try{localStorage.removeItem(CALC_SESSION_KEY);}catch(_){}$('symbol').value='XAUUSD';activeSymbol='XAUUSD';$('balance').value='5000';$('currency').value='USD';$('riskMode').value='percent';$('risk').value='1';$('entry').value='';$('sl').value='';$('tp').value='';rrTargetMultiple=null;$('direction').value='long';manualEntryOverride=false;entryMode='market';syncCurrencySetting();syncEntryModeLabel();updateRiskLabel();refreshFavorites();persistAccountProfile();if(window.refreshSelectUI)window.refreshSelectUI();loadSpec();resetHeroIdle();persistCalculatorSession();});
 
 // v31: compact entry workflow; Biquote remains active in the background.
 $('entryRefreshBtn').addEventListener('click',()=>{manualEntryOverride=false;$('entry').value='';resetHeroIdle();setEntryMode('market');});

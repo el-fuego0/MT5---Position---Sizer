@@ -1,0 +1,13 @@
+EF LOTS CALCULATOR — V44 BASELINE + FOCUSED RR UPDATE
+
+This archive restores the original V44 visual design and changes only the requested calculator behaviour and concise broker-rounding warning. No colour/theme, logo, header, global layout, or unrelated feature redesign was carried forward from V45/V46.
+
+- The Take Profit price remains a normal editable input. The RR value beside it is a separate compact control that opens a centered, V44-styled dialog with a numeric RR entry and quick presets.
+- Applying an RR calculates the TP price from the current Entry and Stop Loss. While RR mode is active, subsequent Entry/Stop Loss changes recalculate TP and retain the selected RR.
+- Manually editing TP exits RR mode and preserves the manually entered TP when Entry/Stop Loss changes. The trader can re-enter RR mode at any time.
+- RR target is included in calculator session persistence; Reset clears it. TP is rounded outward to the instrument tick size so the selected reward multiple is not undershot.
+- Broker-volume warning is shortened to: “Broker step raises risk above target. Est. loss: [actual] (target [target]).”
+- Existing V44 field order and visual hierarchy are preserved. No additional sections or decorative UI have been introduced.
+- Service-worker cache advanced to ef-lots-calculator-v44-rr1. Existing worker scripts, calculation model, storage key, broker specs and history model remain unchanged.
+
+Validation performed: main inline JavaScript syntax, service-worker syntax, manifest JSON, duplicate-ID scan, RR BUY/SELL price calculations and ZIP integrity. No live Android browser or deployed Worker test was performed.
